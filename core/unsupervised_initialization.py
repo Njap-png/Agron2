@@ -3,10 +3,12 @@
     unsupervised_learning_registry,
 )
 from core.learning.clustering import KMeansClustering
+from core.learning.autoencoder import Autoencoder
 
 
 BUILTIN_UNSUPERVISED_COMPONENTS = (
-    KMeansClustering,
+    ("kmeans", KMeansClustering),
+    ("autoencoder", Autoencoder),
 )
 
 
@@ -15,14 +17,7 @@ def initialize_builtin_unsupervised_components(
 ) -> UnsupervisedLearningRegistry:
     """Register Agron's built-in unsupervised learning components."""
 
-    for component in BUILTIN_UNSUPERVISED_COMPONENTS:
-        name = "kmeans" if component is KMeansClustering else None
-
-        if name is None:
-            raise ValueError(
-                f"No registry name defined for {component.__name__}."
-            )
-
+    for name, component in BUILTIN_UNSUPERVISED_COMPONENTS:
         if not registry.is_registered(name):
             registry.register(name, component)
 

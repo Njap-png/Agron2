@@ -503,3 +503,28 @@ Limitations:
 - No real dataset evaluation has been performed.
 - No model training or GPU training has started.
 - Autoencoders, representation learning, and anomaly detection remain pending.
+
+## UNSUPERVISED LEARNING — AUTOENCODER MILESTONE
+
+Status: IMPLEMENTED AND TESTED
+
+Completed:
+- Implemented a PyTorch encoder and decoder.
+- Added configurable input, hidden, and latent dimensions.
+- Added encode, decode, and reconstruction operations.
+- Added mean squared error reconstruction loss.
+- Verified gradient flow and optimizer parameter updates.
+- Registered Autoencoder alongside K-Means.
+- Added configurable component construction through get().
+- Added get_builder() to retrieve component classes.
+
+Tests:
+- Autoencoder unit tests: 9 passed.
+- Registry and initialization tests: 19 passed.
+- Full project regression suite: 182 passed, 0 failed.
+
+Limitations:
+- Tests use synthetic data.
+- No real dataset evaluation has been performed.
+- No GPU training has started.
+- Variational autoencoders (VAE), representation learning, and anomaly detection remain pending.

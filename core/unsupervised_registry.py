@@ -1,7 +1,7 @@
 ﻿from typing import Callable, Any
 
 
-UnsupervisedLearningBuilder = Callable[[], Any]
+UnsupervisedLearningBuilder = Callable[..., Any]
 
 
 class UnsupervisedLearningRegistry:
@@ -29,7 +29,8 @@ class UnsupervisedLearningRegistry:
 
         self._components[name] = builder
 
-    def get(self, name: str) -> Any:
+    def get_builder(self, name: str) -> type:
+        """Return a registered component class without constructing it."""
         if not isinstance(name, str):
             raise TypeError("Component name must be a string.")
 
@@ -42,7 +43,12 @@ class UnsupervisedLearningRegistry:
                 f"Available components: {available}"
             )
 
-        return self._components[name]()
+        return self._components[name]
+
+    def get(self, name: str, **kwargs: Any) -> Any:
+        """Construct a registered component with optional arguments."""
+        builder = self.get_builder(name)
+        return builder(**kwargs)
 
     def list_components(self) -> list[str]:
         return sorted(self._components.keys())
