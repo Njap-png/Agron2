@@ -51,6 +51,17 @@ DATASETS = {
         "context_field": None,
         "answer_field": "RESPONSE",
     },
+    "heimdall_cybersecurity": {
+        "repo": "AlicanKiraz0/Cybersecurity-Dataset-Heimdall-v1.1",
+        "config": None,
+        "split": "train",
+        "subject": "cybersecurity",
+        "license": "Apache-2.0",
+        "system_field": "system",
+        "question_field": "user",
+        "context_field": None,
+        "answer_field": "assistant",
+    },
 }
 
 
@@ -71,20 +82,27 @@ def load_manifest(path):
 
 def format_example(example, config):
     question = str(
-        example.get(config["question_field"], "")
+        example.get(config["question_field"], "") or ""
     ).strip()
 
     answer = str(
-        example.get(config["answer_field"], "")
+        example.get(config["answer_field"], "") or ""
     ).strip()
 
     if not question or not answer:
         return None
 
-    parts = ["User: " + question]
+    parts = []
 
-    context_field = config["context_field"]
+    system_field = config.get("system_field")
+    if system_field:
+        system = str(example.get(system_field, "") or "").strip()
+        if system:
+            parts.append("System: " + system)
 
+    parts.append("User: " + question)
+
+    context_field = config.get("context_field")
     if context_field:
         context = str(example.get(context_field, "") or "").strip()
         if context:

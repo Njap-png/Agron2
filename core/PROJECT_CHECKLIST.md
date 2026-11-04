@@ -102,6 +102,7 @@ Create a modular registry so algorithms can be tested and selected according to 
 - [x] Download and verify 10 mathematics examples (GSM8K).
 - [x] Download and verify 10 Python examples (Nan-Do).
 - [x] Download and verify 10 JavaScript examples (Nan-Do).
+- [x] Download and verify 10 defensive cybersecurity examples (Heimdall v1.1).
 - [ ] Implement dataset cleaning, quality filtering and validation.
 - [ ] Implement pretraining.
 - [ ] Implement fine-tuning.
@@ -219,4 +220,18 @@ Create a modular registry so algorithms can be tested and selected according to 
 9. Keep this checklist updated as tasks are completed.
 10. Do not mark a task complete until it has actually been implemented and tested.
 
-**Current milestone:** Build and verify the initial multi-subject dataset collection. Four subjects have 10 downloaded examples each. Dataset cleaning, expansion and validation remain in progress.
+**Previous milestone:** Initial collection of four pilot datasets (40 examples). Superseded by the five-subject collection recorded below.
+
+## CURRENT MILESTONE
+
+Build and verify the initial multi-subject dataset collection.
+
+- 10 English examples (Alpaca Cleaned).
+- 10 mathematics examples (GSM8K).
+- 10 Python examples (Nan-Do).
+- 10 JavaScript examples (Nan-Do).
+- 10 defensive cybersecurity examples (Heimdall v1.1).
+
+**Total: 50 pilot examples across five subject areas.**
+
+Dataset expansion, cleaning, quality filtering and validation remain unfinished. Model training has not started.
