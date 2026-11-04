@@ -1,15 +1,15 @@
-# AGRON 2.0 Ã¢â‚¬â€ MASTER PROJECT CHECKLIST
+# AGRON 2.0 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â MASTER PROJECT CHECKLIST
 
 **Project:** Agron 2.0  
 **Status:** Foundation and repository setup  
-**Main repository:** GitHub Ã¢â‚¬â€ Agron2
-**Original model:** `teddyoas/Agron` Ã¢â‚¬â€ protected; never overwrite its weights.
+**Main repository:** GitHub ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Agron2
+**Original model:** `teddyoas/Agron` ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â protected; never overwrite its weights.
 
 ## Project mission
 
 Build a new, independent, modular, deep-learning-based AI system that can learn, reason, communicate, write code, conduct research, use tools and improve its own systems through controlled experiments.
 
-## PHASE 1 Ã¢â‚¬â€ Project foundation
+## PHASE 1 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Project foundation
 
 - [x] Create the Agron2 project folder.
 - [x] Initialize Git.
@@ -23,7 +23,7 @@ Build a new, independent, modular, deep-learning-based AI system that can learn,
 - [ ] Commit and push the cleaned project foundation.
 - [ ] Create this master checklist.
 
-## PHASE 2 Ã¢â‚¬â€ Core system
+## PHASE 2 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Core system
 
 - [x] Build the core interfaces.
 - [x] Build the architecture registry.
@@ -35,11 +35,11 @@ Build a new, independent, modular, deep-learning-based AI system that can learn,
 - [ ] Add system logging and error handling.
 - [x] Write automated tests.
 
-## PHASE 3 Ã¢â‚¬â€ Neural architecture modules
+## PHASE 3 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Neural architecture modules
 
 Build each architecture as an independent, replaceable module.
 
-- [x] Transformer Ã¢â‚¬â€ first language-model architecture.
+- [x] Transformer ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â first language-model architecture.
 - [x] RNN.
 - [x] LSTM.
 - [x] GRU.
@@ -51,7 +51,7 @@ Build each architecture as an independent, replaceable module.
 - [ ] Diffusion models.
 - [ ] Experimental hybrid architectures.
 
-## PHASE 4 Ã¢â‚¬â€ Algorithm library
+## PHASE 4 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Algorithm library
 
 Create a modular registry so algorithms can be tested and selected according to the task.
 
@@ -76,7 +76,7 @@ Create a modular registry so algorithms can be tested and selected according to 
 - [ ] Statistical and numerical methods.
 - [ ] Training optimization techniques.
 
-## PHASE 5 Ã¢â‚¬â€ Agron language model
+## PHASE 5 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Agron language model
 
 - [ ] Design the new tokenizer.
 - [ ] Train the tokenizer.
@@ -92,7 +92,7 @@ Create a modular registry so algorithms can be tested and selected according to 
 - [ ] Evaluate mathematics and reasoning.
 - [ ] Evaluate programming and cybersecurity knowledge.
 
-## PHASE 6 Ã¢â‚¬â€ Training infrastructure
+## PHASE 6 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Training infrastructure
 
 - [ ] Build the dataset pipeline.
 - [ ] Build data cleaning and validation.
@@ -115,7 +115,7 @@ Create a modular registry so algorithms can be tested and selected according to 
 - [ ] Test recovery after a disconnected session.
 - [ ] Record experiments and training results.
 
-## PHASE 7 Ã¢â‚¬â€ Persistent memory
+## PHASE 7 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Persistent memory
 
 - [ ] Implement working memory.
 - [ ] Implement long-term memory.
@@ -126,7 +126,7 @@ Create a modular registry so algorithms can be tested and selected according to 
 - [ ] Implement memory updates and organization.
 - [ ] Test memory across separate sessions.
 
-## PHASE 8 Ã¢â‚¬â€ Autonomous agents
+## PHASE 8 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Autonomous agents
 
 - [ ] Build the Executive Controller.
 - [ ] Build the planning agent.
@@ -140,7 +140,7 @@ Create a modular registry so algorithms can be tested and selected according to 
 - [ ] Implement tool-use permissions.
 - [ ] Test multi-step autonomous tasks.
 
-## PHASE 9 Ã¢â‚¬â€ ARIE: Agron Recursive Improvement Engine
+## PHASE 9 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â ARIE: Agron Recursive Improvement Engine
 
 - [ ] Implement system inspection.
 - [ ] Detect model and software weaknesses.
@@ -155,7 +155,7 @@ Create a modular registry so algorithms can be tested and selected according to 
 - [ ] Implement rollback.
 - [ ] Protect stable releases and original weights.
 
-## PHASE 10 Ã¢â‚¬â€ Security and autonomy
+## PHASE 10 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Security and autonomy
 
 - [ ] Implement sandbox execution.
 - [ ] Implement permission controls.
@@ -167,7 +167,7 @@ Create a modular registry so algorithms can be tested and selected according to 
 - [ ] Test autonomous behavior safely.
 - [ ] Verify that experiments cannot overwrite protected releases.
 
-## PHASE 11 Ã¢â‚¬â€ Evaluation and improvement
+## PHASE 11 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Evaluation and improvement
 
 - [ ] Create an evaluation framework.
 - [ ] Create an English conversation benchmark.
@@ -180,7 +180,7 @@ Create a modular registry so algorithms can be tested and selected according to 
 - [ ] Compare new versions against previous versions.
 - [ ] Publish experiment reports.
 
-## PHASE 12 Ã¢â‚¬â€ Deployment and Hugging Face
+## PHASE 12 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Deployment and Hugging Face
 
 - [ ] Complete the first working Agron 2.0 model.
 - [ ] Complete the first successful training run.
@@ -193,7 +193,7 @@ Create a modular registry so algorithms can be tested and selected according to 
 - [ ] Test downloading and running the model.
 - [ ] Keep the original Agron repository untouched.
 
-## PHASE 13 Ã¢â‚¬â€ Long-term development
+## PHASE 13 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Long-term development
 
 - [ ] Improve language ability.
 - [ ] Improve reasoning.
@@ -478,7 +478,7 @@ Limitations:
 - No real dataset training has been performed.
 - No GPU training has started.
 
-## UNSUPERVISED LEARNING Ã¢â‚¬â€ CLUSTERING MILESTONE
+## UNSUPERVISED LEARNING ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â CLUSTERING MILESTONE
 
 Status: IMPLEMENTED AND TESTED
 
@@ -504,7 +504,7 @@ Limitations:
 - No model training or GPU training has started.
 - Autoencoders, representation learning, and anomaly detection remain pending.
 
-## UNSUPERVISED LEARNING Ã¢â‚¬â€ AUTOENCODER MILESTONE
+## UNSUPERVISED LEARNING ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â AUTOENCODER MILESTONE
 
 Status: IMPLEMENTED AND TESTED
 
@@ -529,7 +529,7 @@ Limitations:
 - No GPU training has started.
 - Variational autoencoders (VAE), representation learning, and anomaly detection remain pending.
 
-## UNSUPERVISED LEARNING Ã¢â‚¬â€ REPRESENTATION LEARNING MILESTONE
+## UNSUPERVISED LEARNING ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â REPRESENTATION LEARNING MILESTONE
 
 Status: IMPLEMENTED AND TESTED
 
@@ -700,7 +700,7 @@ Current limitations:
 - Tests use synthetic vector data only.
 - No real-world dataset evaluation has been performed.
 - No GPU training has started.
-- Automatic discovery of the latest checkpoint and a convenient resume workflow are not yet implemented.
+- Automatic checkpoint discovery and resume are now implemented and tested.
 - Generated sample quality and GAN convergence have not been benchmarked.
 
 
@@ -723,5 +723,290 @@ Current limitations:
 - Tests use synthetic vector data only.
 - No real-world dataset evaluation has been performed.
 - No GPU training has started.
-- Automatic resume from the discovered checkpoint is the next implementation task.
+- Automatic resume from the newest valid checkpoint is now implemented and tested.
 - Generated sample quality and GAN convergence have not been benchmarked.
+
+
+## Automatic GAN checkpoint resume milestone
+
+Status: IMPLEMENTED AND TESTED
+
+Completed:
+- Added `GANCheckpointManager.load_latest()`.
+- Finds the newest valid checkpoint in the selected directory.
+- Restores model weights and both optimizer states.
+- Restores trainer steps and training history.
+- Returns `None` when no valid checkpoint exists.
+- Added three automatic-resume tests.
+- Resume tests: 3 passed.
+- Full project regression suite: 338 passed, 0 failed.
+
+Current limitations:
+- Tests use synthetic vector data only.
+- No real-world dataset evaluation has been performed.
+- No GPU training has started.
+- GAN convergence and generated sample quality have not been benchmarked.
+
+
+## GAN training monitor milestone
+
+Status: IMPLEMENTED AND TESTED
+
+Completed:
+- Added `core/learning/gan_monitor.py`.
+- Added latest completed epoch reporting.
+- Added training progress summaries.
+- Added generator and discriminator loss history.
+- Added validation for missing and non-finite metrics.
+- Monitor does not modify the runner's original history.
+- Focused monitor tests: 8 passed.
+- Full project regression suite: 347 passed, 0 failed.
+
+Current limitations:
+- Monitoring currently reports recorded metrics; it does not provide live terminal dashboards or charts.
+- Tests use synthetic vector data only.
+- No real-world dataset evaluation or GPU training has started.
+- GAN convergence and generated sample quality have not been benchmarked.
+
+
+## GAN live training progress milestone
+
+Status: IMPLEMENTED AND TESTED
+
+Completed:
+- Added an optional progress callback to `GANTrainingRunner.fit()`.
+- Reports current epoch and total epochs.
+- Reports current batch and total batches.
+- Reports generator and discriminator losses.
+- Reports training steps and samples processed.
+- Preserves existing training behavior when no callback is supplied.
+- Added six live-progress tests.
+- Focused live-progress tests: 6 passed.
+- Full project regression suite: passed.
+
+Current limitations:
+- Progress is delivered through a callback; a live terminal dashboard has not yet been implemented.
+- Tests use synthetic vector data only.
+- No real-world dataset evaluation or GPU training has started.
+- GAN convergence and generated sample quality have not been benchmarked.
+
+
+## GAN live terminal dashboard milestone
+
+Status: IMPLEMENTED AND TESTED
+
+Completed:
+- Added `GANLiveDashboard` using the Rich library.
+- Displays live epoch and batch progress.
+- Displays generator and discriminator losses.
+- Displays training steps and samples processed.
+- Displays percentage completion.
+- Connected the dashboard to `GANTrainingRunner` through its progress callback.
+- Added 9 dashboard tests and 1 integration test.
+- Dashboard integration verified using synthetic GAN training data.
+- Full project regression suite: 363 passed, 0 failed.
+
+Limitations:
+- Uses synthetic vector data for testing.
+- No real-world dataset evaluation.
+- No GPU training has started.
+- No GAN convergence or generated-quality benchmark has been performed.
+
+
+## GAN training history CSV export milestone
+
+Status: IMPLEMENTED AND TESTED
+
+Completed:
+- Added `GANTrainingHistoryExporter`.
+- Exports epoch, generator loss, discriminator loss, steps, and samples.
+- Supports empty histories.
+- Creates missing parent directories.
+- Validates history entries and metric values.
+- Uses atomic file replacement to protect existing exports.
+- Added 10 automated CSV exporter tests.
+- Full project regression suite passed.
+
+Limitations:
+- Exports epoch-level metrics only.
+- No training charts or experiment comparison reports yet.
+- No real-world dataset evaluation or GPU training has started.
+
+
+## GAN training-loss visualization milestone
+
+Status: IMPLEMENTED AND TESTED
+
+Completed:
+- Added `GANTrainingVisualizer`.
+- Reads exported GAN training-history CSV files.
+- Plots generator loss and discriminator loss against epochs.
+- Generates PNG charts using Matplotlib.
+- Creates missing output directories.
+- Validates CSV headers, numeric values, finite values, and epochs.
+- Added 11 automated visualization tests.
+- Verified generated PNG files.
+- Full project regression suite passed.
+
+Limitations:
+- Visualizes epoch-level losses only.
+- No experiment comparison dashboard yet.
+- Synthetic data only; no real-world GAN evaluation.
+- No GPU training has started.
+
+
+## GAN experiment comparison milestone
+
+Status: IMPLEMENTED AND TESTED
+
+Completed:
+- Added `GANExperimentComparator`.
+- Compares multiple exported GAN training-history CSV files.
+- Calculates final and best generator/discriminator losses.
+- Reports completed epochs, total steps, and total samples.
+- Ranks experiments separately by final generator and discriminator losses.
+- Validates CSV files, required fields, and metric values.
+- Added 10 automated tests.
+- Full project regression suite: 394 passed.
+
+Limitations:
+- Compares training metrics only.
+- Lower losses do not necessarily mean better generated samples.
+- No real-world dataset or GPU training has started.
+
+
+## GAN experiment configuration management milestone
+
+Status: IMPLEMENTED AND TESTED
+
+Completed:
+- Added `GANExperimentConfig`.
+- Captures GAN architecture and dimensions.
+- Captures generator and discriminator optimizer types and settings.
+- Records experiment name, description, batch size, and epochs.
+- Saves configurations as JSON.
+- Loads and validates saved configuration files.
+- Added 13 automated tests.
+- Full project regression suite: 407 passed.
+
+Limitations:
+- Configuration capture and persistence only; loading does not automatically rebuild a trainer.
+- Exact reproducibility also depends on random seeds, data, software versions, and runtime environment.
+- No real-data or GPU training has started.
+
+## Reproducibility Management
+
+- [x] Central reproducibility manager implemented in `core/reproducibility.py`.
+- [x] Python, NumPy and PyTorch random seeds supported.
+- [x] CUDA seed support when CUDA is available.
+- [x] Optional deterministic PyTorch algorithms.
+- [x] Runtime metadata collection for Python, NumPy, PyTorch and device information.
+- [x] Focused reproducibility tests: 11 passed.
+- [x] Full regression suite: 418 passed.
+
+Limitations:
+- Deterministic execution can reduce performance.
+- Identical results are not guaranteed across different hardware, PyTorch versions or platforms.
+- Reproducibility settings are integrated into GAN experiment configuration and the GAN training runner.
+- No real-data or GPU training has started.
+
+## GAN Experiment Reproducibility Integration
+
+- [x] GAN experiment configurations record the random seed.
+- [x] Deterministic execution setting is recorded.
+- [x] Python, NumPy and PyTorch versions are recorded.
+- [x] Runtime platform and CPU/CUDA information are recorded.
+- [x] Invalid seed and deterministic settings are rejected.
+- [x] Eight reproducibility integration tests passed.
+- [x] Existing GAN configuration tests passed.
+- [x] Full project regression suite passed.
+
+Limitations:
+- Configuration records reproducibility metadata but does not restore random generator states.
+- Exact reproducibility across different hardware and software versions is not guaranteed.
+- No real-data or GPU training has started.
+
+
+## GAN Training Reproducibility Integration
+
+- [x] GAN training runner accepts an optional random seed.
+- [x] Python, NumPy and PyTorch random generators are seeded before training.
+- [x] Optional deterministic execution is supported.
+- [x] Invalid seed and deterministic settings are rejected.
+- [x] Batch shuffling is repeatable with the same seed.
+- [x] Cumulative epoch progress is correct after continuation.
+- [x] Existing checkpoint, resume and progress tests passed.
+- [x] Nine new reproducibility integration tests passed.
+- [x] Full project regression suite: 435 passed.
+
+Limitations:
+- Model initialization must also occur after setting the seed for reproducible initial weights.
+- Exact reproducibility across different hardware and software versions is not guaranteed.
+- No real-data or GPU training has started.
+
+## GAN Checkpoint Random-State Persistence
+
+- [x] Checkpoints save Python random-number-generator state.
+- [x] Checkpoints save NumPy random-number-generator state.
+- [x] Checkpoints save PyTorch CPU random-number-generator state.
+- [x] CUDA random states are saved when CUDA is available.
+- [x] Loading restores the saved random states.
+- [x] Tests verify that Python, NumPy and PyTorch CPU random sequences continue correctly.
+- [x] Older checkpoints without random-state data remain compatible.
+- [x] Dedicated tests: 3 passed, 1 skipped (CUDA unavailable).
+- [x] Full project regression suite passed.
+
+Limitations:
+- CUDA restoration has not been exercised on this CPU-only Windows environment.
+- Exact reproducibility across different hardware and software versions is not guaranteed.
+- No real-data or GPU training has started.
+
+## GAN Checkpoint Random-State Recovery Validation
+
+- [x] Validate random-state data during checkpoint discovery.
+- [x] Reject checkpoints with malformed random-state data.
+- [x] Fall back to the previous valid checkpoint.
+- [x] Preserve compatibility with legacy checkpoints.
+- [x] Dedicated discovery tests: 3 passed.
+- [x] Full regression suite: 441 passed.
+
+## GAN Evaluation Module
+
+- [x] Validate real and generated feature tensors.
+- [x] Evaluate discriminator scores for real and generated data.
+- [x] Calculate real/fake classification accuracy.
+- [x] Compare feature means and standard deviations.
+- [x] Calculate a basic feature-diversity ratio.
+- [x] Generate fake samples when none are supplied.
+- [x] Restore generator and discriminator training modes.
+- [x] Verify evaluation does not change model parameters.
+- [x] GAN evaluator tests passed.
+- [x] Full regression suite: 459 passed, 1 skipped.
+
+Limitations:
+- These are basic feature-space diagnostics, not FID/KID or proof of sample quality.
+- No real dataset or GPU training has been performed.
+
+## GAN Evaluation Reporting and Comparison
+
+- [x] Export evaluation metrics to a separate CSV history.
+- [x] Preserve the existing GAN training-history format.
+- [x] Compare evaluation histories across experiments.
+- [x] Rank feature-mean distances.
+- [x] Rank feature-standard-deviation distances.
+- [x] Rank diversity ratios by closeness to 1.
+- [x] Validate evaluation CSV structure and metric values.
+- [x] Preserve existing training experiment comparison.
+- [x] Evaluation exporter tests passed: 20.
+- [x] Evaluation comparison and existing comparator tests passed: 38.
+- [x] Full regression suite passed: 507 passed, 1 skipped.
+
+Limitations:
+- Evaluation rankings are diagnostic, not definitive measures of GAN quality.
+- No real-data or GPU training has been performed.
+- [x] Integrate GANEvaluator into GANTrainingRunner.
+- [x] Support configurable evaluation intervals.
+- [x] Export evaluation history during training.
+- [x] Preserve evaluation history in checkpoints.
+- [x] Verify evaluation integration tests: 9 passed.
+- [x] Full regression suite: 520 passed, 1 skipped.
