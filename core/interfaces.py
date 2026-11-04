@@ -142,3 +142,22 @@ class SequenceEncoderInterface(ABC):
     def output_dimension(self) -> int:
         """Return the hidden representation dimension."""
         raise NotImplementedError
+
+class LearningAlgorithmInterface(ABC):
+    """Common interface for algorithms that train or adapt neural models."""
+
+    learning_algorithm_name: str = "base"
+
+    @abstractmethod
+    def train_step(
+        self,
+        model: nn.Module,
+        batch: dict[str, torch.Tensor],
+        optimizer: torch.optim.Optimizer,
+    ) -> dict[str, float]:
+        """
+        Perform one learning step.
+
+        Return numerical metrics such as loss.
+        """
+        raise NotImplementedError
