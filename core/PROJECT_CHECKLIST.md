@@ -17,7 +17,7 @@ Build a new, independent, modular, deep-learning-based AI system that can learn,
 - [x] Create the initial project structure.
 - [x] Create the initial model configuration.
 - [x] Create the Python virtual environment.
-- [ ] Confirm PyTorch works correctly on Windows.
+- [x] Confirm PyTorch works correctly on Windows.
 - [ ] Verify all project dependencies.
 - [ ] Finalize `.gitignore`.
 - [ ] Commit and push the cleaned project foundation.
@@ -25,24 +25,24 @@ Build a new, independent, modular, deep-learning-based AI system that can learn,
 
 ## PHASE 2 — Core system
 
-- [ ] Build the core interfaces.
-- [ ] Build the architecture registry.
-- [ ] Build the algorithm registry.
+- [x] Build the core interfaces.
+- [x] Build the architecture registry.
+- [x] Build the algorithm registry.
 - [ ] Build the algorithm selector.
-- [ ] Build the architecture router.
+- [x] Build the architecture router.
 - [ ] Create the central model interface.
-- [ ] Implement configuration validation.
+- [x] Implement configuration validation.
 - [ ] Add system logging and error handling.
-- [ ] Write automated tests.
+- [x] Write automated tests.
 
 ## PHASE 3 — Neural architecture modules
 
 Build each architecture as an independent, replaceable module.
 
-- [ ] Transformer — first language-model architecture.
-- [ ] RNN.
-- [ ] LSTM.
-- [ ] GRU.
+- [x] Transformer — first language-model architecture.
+- [x] RNN.
+- [x] LSTM.
+- [x] GRU.
 - [ ] Mamba / state-space models.
 - [ ] Mixture of Experts.
 - [ ] CNN.
@@ -334,5 +334,33 @@ Model training has not started.
 **Result:** 42 automated tests passed, 0 failed.
 
 **Remaining:** Integration with the training pipeline and automatic algorithm selection.
+
+Model training has not started.
+
+## ARCHITECTURE AND ALGORITHM INTEGRATION MILESTONE
+
+- [x] Created the central architecture initialization module.
+- [x] Automatically registered Transformer, RNN, LSTM and GRU.
+- [x] Connected automatic registration to the architecture router.
+- [x] Verified that the router discovers all four architectures.
+- [x] Verified that the router builds all four PyTorch models.
+- [x] Updated the neural coordinator to construct encoders through the architecture registry.
+- [x] Preserved specialist operation mode.
+- [x] Preserved collaborative operation mode.
+- [x] Verified learned, attention and combined fusion.
+- [x] Verified gradient flow through all four encoders.
+- [x] Verified gradient flow through fusion and the collaborative output head.
+- [x] Verified Transformer input/output embedding weight tying.
+- [x] Ran the complete existing automated test suite.
+
+**Results:**
+- 42 automated tests passed, 0 failed.
+- 4 architectures successfully constructed through the router.
+- 4 specialist architecture tests passed.
+- 3 collaborative fusion tests passed.
+- Gradient-flow checks passed.
+- Transformer weight-tying check passed.
+
+**Remaining:** Algorithm implementations and automatic algorithm selection, additional architecture registration tests, and broader training-pipeline integration.
 
 Model training has not started.

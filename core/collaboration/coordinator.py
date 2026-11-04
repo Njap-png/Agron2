@@ -1,30 +1,35 @@
-from typing import Optional
+﻿from typing import Optional
 
 import torch
 from torch import nn
 
 from core.interfaces import ModelOutput
-from core.architectures.transformer import TransformerArchitecture
-from core.architectures.rnn import RNNArchitecture
-from core.architectures.lstm import LSTMArchitecture
-from core.architectures.gru import GRUArchitecture
+from core.registry import architecture_registry
+from core.initialization import initialize_architecture_registry
 from core.collaboration.fusion import NeuralFusion
 
 
 class NeuralNetworkCoordinator(nn.Module):
     """
-    Coordinates Agron's Transformer, RNN, LSTM and GRU encoders.
+    Coordinates registered neural sequence encoders.
 
     Modes:
         specialist: execute one selected architecture.
-        collaborative: execute all registered encoders and fuse them.
+        collaborative: execute all supported encoders and fuse them.
 
     Fusion:
         learned, attention or both.
     """
 
     SUPPORTED_MODES = {"specialist", "collaborative"}
-    SUPPORTED_ARCHITECTURES = {"transformer", "rnn", "lstm", "gru"}
+
+    # Registry names mapped to coordinator-facing names.
+    ENCODER_NAMES = {
+        "transformer": "decoder_transformer",
+        "rnn": "rnn",
+        "lstm": "lstm",
+        "gru": "gru",
+    }
 
     def __init__(
         self,
@@ -37,27 +42,33 @@ class NeuralNetworkCoordinator(nn.Module):
         if mode not in self.SUPPORTED_MODES:
             raise ValueError(f"Unsupported operation mode: {mode}")
 
+        initialize_architecture_registry()
+
         self.vocab_size = config.get("vocab_size")
         self.d_model = config.get("d_model")
         self.context_length = config.get("context_length")
 
         if not all(
             isinstance(value, int) and value > 0
-            for value in (self.vocab_size, self.d_model, self.context_length)
+            for value in (
+                self.vocab_size,
+                self.d_model,
+                self.context_length,
+            )
         ):
             raise ValueError("Invalid vocabulary, model or context dimensions.")
 
         self.mode = mode
 
-        # Each architecture owns its own parameters.
+        # Build every supported encoder through the central registry.
         self.encoders = nn.ModuleDict({
-            "transformer": TransformerArchitecture().build_model(config),
-            "rnn": RNNArchitecture().build_model(config),
-            "lstm": LSTMArchitecture().build_model(config),
-            "gru": GRUArchitecture().build_model(config),
+            coordinator_name: architecture_registry.build_model(
+                registry_name,
+                config,
+            )
+            for coordinator_name, registry_name in self.ENCODER_NAMES.items()
         })
 
-        # Combines the hidden representations in collaborative mode.
         self.fusion_method = fusion_method
 
         self.fusion = NeuralFusion(
@@ -131,7 +142,6 @@ class NeuralNetworkCoordinator(nn.Module):
 
             return self.encoders[name].encode(token_ids)
 
-        # Collaborative mode: every architecture contributes.
         representations = {
             name: encoder.encode(token_ids)
             for name, encoder in self.encoders.items()
@@ -155,7 +165,6 @@ class NeuralNetworkCoordinator(nn.Module):
 
         if selected_mode == "collaborative":
             logits = self.output_head(hidden_states)
-
         else:
             name = specialist or self.default_specialist
 
