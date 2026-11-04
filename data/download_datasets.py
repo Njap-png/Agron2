@@ -1,4 +1,4 @@
-import argparse
+﻿import argparse
 import json
 from datetime import datetime, timezone
 from pathlib import Path
@@ -35,7 +35,7 @@ DATASETS = {
         "repo": "Nan-Do/instructional_code-search-net-python",
         "config": None,
         "split": "train",
-        "subject": "programming",
+        "subject": "python",
         "license": "Apache-2.0",
         "question_field": "INSTRUCTION",
         "context_field": None,
@@ -95,6 +95,17 @@ def load_manifest(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def count_saved_examples(path):
+    if not path.exists():
+        return 0
+
+    content = path.read_text(encoding="utf-8")
+    return sum(
+        1 for line in content.splitlines()
+        if line.startswith("User: ")
+    )
+
+
 def format_example(example, config):
     question = str(
         example.get(config["question_field"], "") or ""
@@ -137,6 +148,9 @@ def download_dataset(dataset_name, max_examples):
     if dataset_name not in DATASETS:
         raise ValueError(f"Unknown dataset: {dataset_name}")
 
+    if max_examples <= 0:
+        raise ValueError("max_examples must be positive.")
+
     config = DATASETS[dataset_name]
 
     subject_dir = RAW_DIR / config["subject"]
@@ -169,34 +183,38 @@ def download_dataset(dataset_name, max_examples):
     else:
         saved_count = int(manifest.get("examples_saved", 0))
 
+        if manifest.get("repository") != config["repo"]:
+            raise RuntimeError("Dataset repository does not match manifest.")
+
         if saved_count > 0 and not output_path.exists():
             raise RuntimeError(
                 "Manifest exists but its dataset file is missing."
             )
 
-        if manifest.get("status") == "completed":
-            if saved_count >= max_examples:
-                print("Requested dataset size already downloaded.")
-                print("Examples:", saved_count)
-                print("File:", output_path)
-                return
+    actual_count = count_saved_examples(output_path)
 
-            print(
-                "Dataset previously completed with "
-                f"{saved_count} examples."
-            )
-            print("No automatic extension will be attempted.")
-            return
+    if actual_count != saved_count:
+        raise RuntimeError(
+            "Dataset/manifest mismatch. "
+            f"Manifest says {saved_count}; file contains {actual_count}. "
+            "No changes were made. Investigate before continuing."
+        )
+
+    if actual_count >= max_examples:
+        print("Requested dataset size already available.")
+        print("Examples:", actual_count)
+        print("File:", output_path)
+        return
 
     print("=" * 55)
     print("AGRON 2.0 DATASET DOWNLOADER")
     print("=" * 55)
     print("Dataset:", dataset_name)
     print("Repository:", config["repo"])
-    print("Configuration:", config["config"])
     print("Subject:", config["subject"])
     print("License:", config["license"])
     print("Existing examples:", saved_count)
+    print("New examples required:", max_examples - saved_count)
     print("Target examples:", max_examples)
 
     print("\nConnecting to Hugging Face...")
@@ -210,8 +228,7 @@ def download_dataset(dataset_name, max_examples):
     if config["config"]:
         arguments["name"] = config["config"]
 
-    dataset = load_dataset(**arguments)
-    dataset = dataset.skip(saved_count)
+    dataset = load_dataset(**arguments).skip(saved_count)
 
     current_count = saved_count
     mode = "a" if saved_count else "w"
