@@ -19,6 +19,7 @@ class GANTrainingRunner:
         epochs: int,
         batch_size: int,
         shuffle: bool = True,
+        checkpoint_path=None,
     ) -> list[dict[str, float]]:
         if not isinstance(data, torch.Tensor):
             raise TypeError("data must be a torch.Tensor")
@@ -49,6 +50,14 @@ class GANTrainingRunner:
 
         if not isinstance(shuffle, bool):
             raise TypeError("shuffle must be a boolean")
+
+        if checkpoint_path is not None:
+            from core.learning.gan_checkpoint import GANCheckpointManager
+
+            if not isinstance(checkpoint_path, (str, bytes)) and not hasattr(
+                checkpoint_path, "__fspath__"
+            ):
+                raise TypeError("checkpoint_path must be a valid filesystem path")
 
         parameter = next(self.trainer.model.generator.parameters())
 
@@ -97,5 +106,8 @@ class GANTrainingRunner:
             }
 
             self.history.append(epoch_metrics)
+
+            if checkpoint_path is not None:
+                GANCheckpointManager.save(self, checkpoint_path)
 
         return self.history

@@ -680,6 +680,25 @@ Limitations:
 - Tests use synthetic vector data only.
 - No real-world dataset evaluation has been performed.
 - No GPU training has started.
-- Checkpoints are saved when the checkpoint manager is explicitly called; automatic per-epoch checkpoint saving is not yet integrated.
+- The training runner now automatically saves a checkpoint after every completed epoch when `checkpoint_path` is supplied.
 - Automatic discovery of the latest checkpoint is not yet implemented.
+- Generated sample quality and GAN convergence have not been benchmarked.
+
+
+## Automatic per-epoch GAN checkpoint milestone
+
+Status: IMPLEMENTED AND TESTED
+
+Completed:
+- Added an optional `checkpoint_path` argument to `GANTrainingRunner.fit()`.
+- The runner saves a checkpoint after each successfully completed epoch when a path is supplied.
+- Existing training behavior remains unchanged when no checkpoint path is supplied.
+- Added tests verifying save frequency, completed-epoch history, and checkpoint restoration.
+- GAN runner, checkpoint manager, and automatic-save tests: 42 passed.
+
+Current limitations:
+- Tests use synthetic vector data only.
+- No real-world dataset evaluation has been performed.
+- No GPU training has started.
+- Automatic discovery of the latest checkpoint and a convenient resume workflow are not yet implemented.
 - Generated sample quality and GAN convergence have not been benchmarked.
