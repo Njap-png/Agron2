@@ -555,3 +555,29 @@ Limitations:
 - No GPU training has started.
 - Representation quality has not yet been benchmarked.
 - Anomaly detection remains pending.
+
+## UNSUPERVISED LEARNING - ANOMALY DETECTION MILESTONE
+
+Status: IMPLEMENTED AND TESTED
+
+Completed:
+- Implemented ReconstructionAnomalyDetector using a PyTorch autoencoder.
+- Added automatic reconstruction-error threshold configuration.
+- Added configurable percentile threshold, defaulting to the 95th percentile.
+- Added per-sample reconstruction error scoring.
+- Added fit(), predict(), and fit_predict() operations.
+- Added input validation and model training-state preservation.
+- Registered anomaly detection alongside K-Means, Autoencoder, and RepresentationLearner.
+- Verified configurable construction through the unsupervised registry.
+
+Tests:
+- Anomaly detection unit tests: 13 passed.
+- Anomaly detection and registry integration tests: 20 passed.
+- Full project regression suite: 216 passed, 0 failed.
+
+Limitations:
+- Tests use synthetic data.
+- No real-world dataset evaluation has been performed.
+- The 95th-percentile threshold has not been validated on production data.
+- No GPU training has started.
+- Anomaly detection performance has not yet been benchmarked.
