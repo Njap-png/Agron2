@@ -6,6 +6,7 @@ from core.learning.clustering import KMeansClustering
 from core.learning.autoencoder import Autoencoder
 from core.learning.representation import RepresentationLearner
 from core.learning.anomaly_detection import ReconstructionAnomalyDetector
+from core.learning.vae import VariationalAutoencoder
 
 
 BUILTIN_UNSUPERVISED_COMPONENTS = (
@@ -13,6 +14,7 @@ BUILTIN_UNSUPERVISED_COMPONENTS = (
     ("autoencoder", Autoencoder),
     ("representation", RepresentationLearner),
     ("anomaly_detection", ReconstructionAnomalyDetector),
+    ("vae", VariationalAutoencoder),
 )
 
 
