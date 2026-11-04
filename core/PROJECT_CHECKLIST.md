@@ -285,3 +285,19 @@ Model training has not started.
 
 Model training has not started.
 
+
+
+## PYTHON FUNCTIONAL TESTING ? INITIAL MILESTONE
+- [x] Tested rectangle coordinate conversion.
+- [x] Tested image boundary clipping.
+- [x] Tested face-distance calculations and edge cases.
+- [x] Tested RGB and grayscale image loading.
+- [x] Tested Pillow text rendering with textbbox.
+- [x] Tested missing and corrupted image handling.
+- [x] Generated the functional testing report.
+
+**Result:** 17 controlled functional tests passed; 0 failed.
+
+**Remaining:** Test the complete face-recognition functions, verify dependencies, review logical correctness, and expand Python dataset coverage.
+
+Downloaded dataset code was not executed. Model training has not started.
