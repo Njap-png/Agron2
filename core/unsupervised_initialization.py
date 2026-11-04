@@ -4,11 +4,13 @@
 )
 from core.learning.clustering import KMeansClustering
 from core.learning.autoencoder import Autoencoder
+from core.learning.representation import RepresentationLearner
 
 
 BUILTIN_UNSUPERVISED_COMPONENTS = (
     ("kmeans", KMeansClustering),
     ("autoencoder", Autoencoder),
+    ("representation", RepresentationLearner),
 )
 
 

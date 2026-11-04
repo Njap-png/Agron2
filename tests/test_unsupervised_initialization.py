@@ -1,4 +1,4 @@
-﻿from core.unsupervised_registry import UnsupervisedLearningRegistry
+from core.unsupervised_registry import UnsupervisedLearningRegistry
 from core.unsupervised_initialization import (
     initialize_builtin_unsupervised_components,
 )
@@ -21,7 +21,7 @@ def test_initialization_is_idempotent():
     initialize_builtin_unsupervised_components(registry)
     initialize_builtin_unsupervised_components(registry)
 
-    assert registry.list_components() == ["autoencoder", "kmeans"]
+    assert registry.list_components() == ["autoencoder", "kmeans", "representation"]
 
 
 def test_custom_registry_initialization():
