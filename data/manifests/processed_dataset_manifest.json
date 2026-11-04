@@ -1,0 +1,363 @@
+{
+  "generated_at": "2026-11-04T08:23:47.435100+00:00",
+  "source_directory": "data/raw",
+  "output_directory": "data/processed",
+  "originals_modified": false,
+  "improvements": [
+    {
+      "subject": "javascript",
+      "source_file": "programming/nan_do_javascript.txt",
+      "record": 2,
+      "change": "Replaced answer with approved improvement"
+    },
+    {
+      "subject": "javascript",
+      "source_file": "programming/nan_do_javascript.txt",
+      "record": 9,
+      "change": "Replaced answer with approved improvement"
+    }
+  ],
+  "subjects": {
+    "english": {
+      "examples": 10,
+      "output_file": "data\\processed\\english.txt",
+      "sources": [
+        {
+          "source_file": "english/alpaca_cleaned.txt",
+          "record": 1,
+          "improved": false
+        },
+        {
+          "source_file": "english/alpaca_cleaned.txt",
+          "record": 2,
+          "improved": false
+        },
+        {
+          "source_file": "english/alpaca_cleaned.txt",
+          "record": 3,
+          "improved": false
+        },
+        {
+          "source_file": "english/alpaca_cleaned.txt",
+          "record": 4,
+          "improved": false
+        },
+        {
+          "source_file": "english/alpaca_cleaned.txt",
+          "record": 5,
+          "improved": false
+        },
+        {
+          "source_file": "english/alpaca_cleaned.txt",
+          "record": 6,
+          "improved": false
+        },
+        {
+          "source_file": "english/alpaca_cleaned.txt",
+          "record": 7,
+          "improved": false
+        },
+        {
+          "source_file": "english/alpaca_cleaned.txt",
+          "record": 8,
+          "improved": false
+        },
+        {
+          "source_file": "english/alpaca_cleaned.txt",
+          "record": 9,
+          "improved": false
+        },
+        {
+          "source_file": "english/alpaca_cleaned.txt",
+          "record": 10,
+          "improved": false
+        }
+      ]
+    },
+    "mathematics": {
+      "examples": 10,
+      "output_file": "data\\processed\\mathematics.txt",
+      "sources": [
+        {
+          "source_file": "mathematics/gsm8k.txt",
+          "record": 1,
+          "improved": false
+        },
+        {
+          "source_file": "mathematics/gsm8k.txt",
+          "record": 2,
+          "improved": false
+        },
+        {
+          "source_file": "mathematics/gsm8k.txt",
+          "record": 3,
+          "improved": false
+        },
+        {
+          "source_file": "mathematics/gsm8k.txt",
+          "record": 4,
+          "improved": false
+        },
+        {
+          "source_file": "mathematics/gsm8k.txt",
+          "record": 5,
+          "improved": false
+        },
+        {
+          "source_file": "mathematics/gsm8k.txt",
+          "record": 6,
+          "improved": false
+        },
+        {
+          "source_file": "mathematics/gsm8k.txt",
+          "record": 7,
+          "improved": false
+        },
+        {
+          "source_file": "mathematics/gsm8k.txt",
+          "record": 8,
+          "improved": false
+        },
+        {
+          "source_file": "mathematics/gsm8k.txt",
+          "record": 9,
+          "improved": false
+        },
+        {
+          "source_file": "mathematics/gsm8k.txt",
+          "record": 10,
+          "improved": false
+        }
+      ]
+    },
+    "python": {
+      "examples": 10,
+      "output_file": "data\\processed\\python.txt",
+      "sources": [
+        {
+          "source_file": "programming/nan_do_python.txt",
+          "record": 1,
+          "improved": false
+        },
+        {
+          "source_file": "programming/nan_do_python.txt",
+          "record": 2,
+          "improved": false
+        },
+        {
+          "source_file": "programming/nan_do_python.txt",
+          "record": 3,
+          "improved": false
+        },
+        {
+          "source_file": "programming/nan_do_python.txt",
+          "record": 4,
+          "improved": false
+        },
+        {
+          "source_file": "programming/nan_do_python.txt",
+          "record": 5,
+          "improved": false
+        },
+        {
+          "source_file": "programming/nan_do_python.txt",
+          "record": 6,
+          "improved": false
+        },
+        {
+          "source_file": "programming/nan_do_python.txt",
+          "record": 7,
+          "improved": false
+        },
+        {
+          "source_file": "programming/nan_do_python.txt",
+          "record": 8,
+          "improved": false
+        },
+        {
+          "source_file": "programming/nan_do_python.txt",
+          "record": 9,
+          "improved": false
+        },
+        {
+          "source_file": "programming/nan_do_python.txt",
+          "record": 10,
+          "improved": false
+        }
+      ]
+    },
+    "javascript": {
+      "examples": 10,
+      "output_file": "data\\processed\\javascript.txt",
+      "sources": [
+        {
+          "source_file": "programming/nan_do_javascript.txt",
+          "record": 1,
+          "improved": false
+        },
+        {
+          "source_file": "programming/nan_do_javascript.txt",
+          "record": 2,
+          "improved": true
+        },
+        {
+          "source_file": "programming/nan_do_javascript.txt",
+          "record": 3,
+          "improved": false
+        },
+        {
+          "source_file": "programming/nan_do_javascript.txt",
+          "record": 4,
+          "improved": false
+        },
+        {
+          "source_file": "programming/nan_do_javascript.txt",
+          "record": 5,
+          "improved": false
+        },
+        {
+          "source_file": "programming/nan_do_javascript.txt",
+          "record": 6,
+          "improved": false
+        },
+        {
+          "source_file": "programming/nan_do_javascript.txt",
+          "record": 7,
+          "improved": false
+        },
+        {
+          "source_file": "programming/nan_do_javascript.txt",
+          "record": 8,
+          "improved": false
+        },
+        {
+          "source_file": "programming/nan_do_javascript.txt",
+          "record": 9,
+          "improved": true
+        },
+        {
+          "source_file": "programming/nan_do_javascript.txt",
+          "record": 10,
+          "improved": false
+        }
+      ]
+    },
+    "cybersecurity": {
+      "examples": 10,
+      "output_file": "data\\processed\\cybersecurity.txt",
+      "sources": [
+        {
+          "source_file": "cybersecurity/heimdall_cybersecurity.txt",
+          "record": 1,
+          "improved": false
+        },
+        {
+          "source_file": "cybersecurity/heimdall_cybersecurity.txt",
+          "record": 2,
+          "improved": false
+        },
+        {
+          "source_file": "cybersecurity/heimdall_cybersecurity.txt",
+          "record": 3,
+          "improved": false
+        },
+        {
+          "source_file": "cybersecurity/heimdall_cybersecurity.txt",
+          "record": 4,
+          "improved": false
+        },
+        {
+          "source_file": "cybersecurity/heimdall_cybersecurity.txt",
+          "record": 5,
+          "improved": false
+        },
+        {
+          "source_file": "cybersecurity/heimdall_cybersecurity.txt",
+          "record": 6,
+          "improved": false
+        },
+        {
+          "source_file": "cybersecurity/heimdall_cybersecurity.txt",
+          "record": 7,
+          "improved": false
+        },
+        {
+          "source_file": "cybersecurity/heimdall_cybersecurity.txt",
+          "record": 8,
+          "improved": false
+        },
+        {
+          "source_file": "cybersecurity/heimdall_cybersecurity.txt",
+          "record": 9,
+          "improved": false
+        },
+        {
+          "source_file": "cybersecurity/heimdall_cybersecurity.txt",
+          "record": 10,
+          "improved": false
+        }
+      ]
+    },
+    "science_physics": {
+      "examples": 10,
+      "output_file": "data\\processed\\science_physics.txt",
+      "sources": [
+        {
+          "source_file": "science_physics/physgym.txt",
+          "record": 1,
+          "improved": false
+        },
+        {
+          "source_file": "science_physics/physgym.txt",
+          "record": 2,
+          "improved": false
+        },
+        {
+          "source_file": "science_physics/physgym.txt",
+          "record": 3,
+          "improved": false
+        },
+        {
+          "source_file": "science_physics/physgym.txt",
+          "record": 4,
+          "improved": false
+        },
+        {
+          "source_file": "science_physics/physgym.txt",
+          "record": 5,
+          "improved": false
+        },
+        {
+          "source_file": "science_physics/physgym.txt",
+          "record": 6,
+          "improved": false
+        },
+        {
+          "source_file": "science_physics/physgym.txt",
+          "record": 7,
+          "improved": false
+        },
+        {
+          "source_file": "science_physics/physgym.txt",
+          "record": 8,
+          "improved": false
+        },
+        {
+          "source_file": "science_physics/physgym.txt",
+          "record": 9,
+          "improved": false
+        },
+        {
+          "source_file": "science_physics/physgym.txt",
+          "record": 10,
+          "improved": false
+        }
+      ]
+    }
+  },
+  "summary": {
+    "total_examples": 60,
+    "improved_examples": 2,
+    "unchanged_examples": 58
+  }
+}

@@ -1,0 +1,736 @@
+{
+  "generated_at": "2026-11-04T08:20:50.298911+00:00",
+  "scoring_type": "Heuristic; not factual accuracy verification",
+  "subjects": {
+    "english": {
+      "examples": 10,
+      "average_score": 98.0,
+      "high_quality": 10,
+      "medium_quality": 0,
+      "low_quality": 0,
+      "records": [
+        {
+          "file": "english/alpaca_cleaned.txt",
+          "record": 1,
+          "score": 100,
+          "rating": "High",
+          "issues": [],
+          "features": [
+            "Numbered steps"
+          ],
+          "question_characters": 36,
+          "answer_characters": 754
+        },
+        {
+          "file": "english/alpaca_cleaned.txt",
+          "record": 2,
+          "score": 100,
+          "rating": "High",
+          "issues": [],
+          "features": [],
+          "question_characters": 34,
+          "answer_characters": 309
+        },
+        {
+          "file": "english/alpaca_cleaned.txt",
+          "record": 3,
+          "score": 90,
+          "rating": "High",
+          "issues": [
+            "Unusually repetitive wording"
+          ],
+          "features": [],
+          "question_characters": 34,
+          "answer_characters": 1199
+        },
+        {
+          "file": "english/alpaca_cleaned.txt",
+          "record": 4,
+          "score": 100,
+          "rating": "High",
+          "issues": [],
+          "features": [
+            "Numbered steps"
+          ],
+          "question_characters": 32,
+          "answer_characters": 1413
+        },
+        {
+          "file": "english/alpaca_cleaned.txt",
+          "record": 5,
+          "score": 100,
+          "rating": "High",
+          "issues": [],
+          "features": [],
+          "question_characters": 119,
+          "answer_characters": 750
+        },
+        {
+          "file": "english/alpaca_cleaned.txt",
+          "record": 6,
+          "score": 100,
+          "rating": "High",
+          "issues": [],
+          "features": [],
+          "question_characters": 760,
+          "answer_characters": 418
+        },
+        {
+          "file": "english/alpaca_cleaned.txt",
+          "record": 7,
+          "score": 90,
+          "rating": "High",
+          "issues": [
+            "Unusually repetitive wording"
+          ],
+          "features": [],
+          "question_characters": 55,
+          "answer_characters": 696
+        },
+        {
+          "file": "english/alpaca_cleaned.txt",
+          "record": 8,
+          "score": 100,
+          "rating": "High",
+          "issues": [],
+          "features": [],
+          "question_characters": 111,
+          "answer_characters": 1474
+        },
+        {
+          "file": "english/alpaca_cleaned.txt",
+          "record": 9,
+          "score": 100,
+          "rating": "High",
+          "issues": [],
+          "features": [],
+          "question_characters": 56,
+          "answer_characters": 128
+        },
+        {
+          "file": "english/alpaca_cleaned.txt",
+          "record": 10,
+          "score": 100,
+          "rating": "High",
+          "issues": [],
+          "features": [],
+          "question_characters": 26,
+          "answer_characters": 672
+        }
+      ]
+    },
+    "mathematics": {
+      "examples": 10,
+      "average_score": 97.0,
+      "high_quality": 10,
+      "medium_quality": 0,
+      "low_quality": 0,
+      "records": [
+        {
+          "file": "mathematics/gsm8k.txt",
+          "record": 1,
+          "score": 100,
+          "rating": "High",
+          "issues": [],
+          "features": [],
+          "question_characters": 155,
+          "answer_characters": 126
+        },
+        {
+          "file": "mathematics/gsm8k.txt",
+          "record": 2,
+          "score": 90,
+          "rating": "High",
+          "issues": [
+            "Answer may lack detail"
+          ],
+          "features": [],
+          "question_characters": 113,
+          "answer_characters": 116
+        },
+        {
+          "file": "mathematics/gsm8k.txt",
+          "record": 3,
+          "score": 100,
+          "rating": "High",
+          "issues": [],
+          "features": [],
+          "question_characters": 260,
+          "answer_characters": 193
+        },
+        {
+          "file": "mathematics/gsm8k.txt",
+          "record": 4,
+          "score": 90,
+          "rating": "High",
+          "issues": [
+            "Unusually repetitive wording"
+          ],
+          "features": [],
+          "question_characters": 219,
+          "answer_characters": 308
+        },
+        {
+          "file": "mathematics/gsm8k.txt",
+          "record": 5,
+          "score": 100,
+          "rating": "High",
+          "issues": [],
+          "features": [],
+          "question_characters": 103,
+          "answer_characters": 162
+        },
+        {
+          "file": "mathematics/gsm8k.txt",
+          "record": 6,
+          "score": 90,
+          "rating": "High",
+          "issues": [
+            "Unusually repetitive wording"
+          ],
+          "features": [],
+          "question_characters": 277,
+          "answer_characters": 379
+        },
+        {
+          "file": "mathematics/gsm8k.txt",
+          "record": 7,
+          "score": 100,
+          "rating": "High",
+          "issues": [],
+          "features": [],
+          "question_characters": 217,
+          "answer_characters": 185
+        },
+        {
+          "file": "mathematics/gsm8k.txt",
+          "record": 8,
+          "score": 100,
+          "rating": "High",
+          "issues": [],
+          "features": [],
+          "question_characters": 445,
+          "answer_characters": 363
+        },
+        {
+          "file": "mathematics/gsm8k.txt",
+          "record": 9,
+          "score": 100,
+          "rating": "High",
+          "issues": [],
+          "features": [],
+          "question_characters": 400,
+          "answer_characters": 257
+        },
+        {
+          "file": "mathematics/gsm8k.txt",
+          "record": 10,
+          "score": 100,
+          "rating": "High",
+          "issues": [],
+          "features": [],
+          "question_characters": 232,
+          "answer_characters": 832
+        }
+      ]
+    },
+    "python": {
+      "examples": 10,
+      "average_score": 95.0,
+      "high_quality": 10,
+      "medium_quality": 0,
+      "low_quality": 0,
+      "records": [
+        {
+          "file": "programming/nan_do_python.txt",
+          "record": 1,
+          "score": 90,
+          "rating": "High",
+          "issues": [
+            "Answer may lack detail"
+          ],
+          "features": [],
+          "question_characters": 1830,
+          "answer_characters": 62
+        },
+        {
+          "file": "programming/nan_do_python.txt",
+          "record": 2,
+          "score": 90,
+          "rating": "High",
+          "issues": [
+            "Answer may lack detail"
+          ],
+          "features": [],
+          "question_characters": 1532,
+          "answer_characters": 55
+        },
+        {
+          "file": "programming/nan_do_python.txt",
+          "record": 3,
+          "score": 100,
+          "rating": "High",
+          "issues": [],
+          "features": [],
+          "question_characters": 96,
+          "answer_characters": 1132
+        },
+        {
+          "file": "programming/nan_do_python.txt",
+          "record": 4,
+          "score": 90,
+          "rating": "High",
+          "issues": [
+            "Unusually repetitive wording"
+          ],
+          "features": [],
+          "question_characters": 106,
+          "answer_characters": 318
+        },
+        {
+          "file": "programming/nan_do_python.txt",
+          "record": 5,
+          "score": 90,
+          "rating": "High",
+          "issues": [
+            "Answer may lack detail"
+          ],
+          "features": [],
+          "question_characters": 205,
+          "answer_characters": 52
+        },
+        {
+          "file": "programming/nan_do_python.txt",
+          "record": 6,
+          "score": 100,
+          "rating": "High",
+          "issues": [],
+          "features": [],
+          "question_characters": 154,
+          "answer_characters": 597
+        },
+        {
+          "file": "programming/nan_do_python.txt",
+          "record": 7,
+          "score": 100,
+          "rating": "High",
+          "issues": [],
+          "features": [],
+          "question_characters": 69,
+          "answer_characters": 437
+        },
+        {
+          "file": "programming/nan_do_python.txt",
+          "record": 8,
+          "score": 100,
+          "rating": "High",
+          "issues": [],
+          "features": [],
+          "question_characters": 113,
+          "answer_characters": 787
+        },
+        {
+          "file": "programming/nan_do_python.txt",
+          "record": 9,
+          "score": 100,
+          "rating": "High",
+          "issues": [],
+          "features": [],
+          "question_characters": 96,
+          "answer_characters": 966
+        },
+        {
+          "file": "programming/nan_do_python.txt",
+          "record": 10,
+          "score": 90,
+          "rating": "High",
+          "issues": [
+            "Answer may lack detail"
+          ],
+          "features": [],
+          "question_characters": 488,
+          "answer_characters": 98
+        }
+      ]
+    },
+    "javascript": {
+      "examples": 10,
+      "average_score": 94.0,
+      "high_quality": 8,
+      "medium_quality": 2,
+      "low_quality": 0,
+      "records": [
+        {
+          "file": "programming/nan_do_javascript.txt",
+          "record": 1,
+          "score": 100,
+          "rating": "High",
+          "issues": [],
+          "features": [],
+          "question_characters": 68,
+          "answer_characters": 1020
+        },
+        {
+          "file": "programming/nan_do_javascript.txt",
+          "record": 2,
+          "score": 80,
+          "rating": "Medium",
+          "issues": [
+            "Answer is very short"
+          ],
+          "features": [],
+          "question_characters": 2050,
+          "answer_characters": 41
+        },
+        {
+          "file": "programming/nan_do_javascript.txt",
+          "record": 3,
+          "score": 100,
+          "rating": "High",
+          "issues": [],
+          "features": [],
+          "question_characters": 58,
+          "answer_characters": 5221
+        },
+        {
+          "file": "programming/nan_do_javascript.txt",
+          "record": 4,
+          "score": 90,
+          "rating": "High",
+          "issues": [
+            "Answer may lack detail"
+          ],
+          "features": [],
+          "question_characters": 634,
+          "answer_characters": 50
+        },
+        {
+          "file": "programming/nan_do_javascript.txt",
+          "record": 5,
+          "score": 100,
+          "rating": "High",
+          "issues": [],
+          "features": [],
+          "question_characters": 67,
+          "answer_characters": 852
+        },
+        {
+          "file": "programming/nan_do_javascript.txt",
+          "record": 6,
+          "score": 100,
+          "rating": "High",
+          "issues": [],
+          "features": [],
+          "question_characters": 56,
+          "answer_characters": 195
+        },
+        {
+          "file": "programming/nan_do_javascript.txt",
+          "record": 7,
+          "score": 100,
+          "rating": "High",
+          "issues": [],
+          "features": [],
+          "question_characters": 183,
+          "answer_characters": 1326
+        },
+        {
+          "file": "programming/nan_do_javascript.txt",
+          "record": 8,
+          "score": 90,
+          "rating": "High",
+          "issues": [
+            "Answer may lack detail"
+          ],
+          "features": [],
+          "question_characters": 576,
+          "answer_characters": 53
+        },
+        {
+          "file": "programming/nan_do_javascript.txt",
+          "record": 9,
+          "score": 80,
+          "rating": "Medium",
+          "issues": [
+            "Answer is very short"
+          ],
+          "features": [],
+          "question_characters": 445,
+          "answer_characters": 33
+        },
+        {
+          "file": "programming/nan_do_javascript.txt",
+          "record": 10,
+          "score": 100,
+          "rating": "High",
+          "issues": [],
+          "features": [
+            "Mathematical notation"
+          ],
+          "question_characters": 158,
+          "answer_characters": 1652
+        }
+      ]
+    },
+    "cybersecurity": {
+      "examples": 10,
+      "average_score": 100.0,
+      "high_quality": 10,
+      "medium_quality": 0,
+      "low_quality": 0,
+      "records": [
+        {
+          "file": "cybersecurity/heimdall_cybersecurity.txt",
+          "record": 1,
+          "score": 100,
+          "rating": "High",
+          "issues": [],
+          "features": [
+            "Bullet list"
+          ],
+          "question_characters": 92,
+          "answer_characters": 3762
+        },
+        {
+          "file": "cybersecurity/heimdall_cybersecurity.txt",
+          "record": 2,
+          "score": 100,
+          "rating": "High",
+          "issues": [],
+          "features": [],
+          "question_characters": 85,
+          "answer_characters": 3705
+        },
+        {
+          "file": "cybersecurity/heimdall_cybersecurity.txt",
+          "record": 3,
+          "score": 100,
+          "rating": "High",
+          "issues": [],
+          "features": [],
+          "question_characters": 69,
+          "answer_characters": 3313
+        },
+        {
+          "file": "cybersecurity/heimdall_cybersecurity.txt",
+          "record": 4,
+          "score": 100,
+          "rating": "High",
+          "issues": [],
+          "features": [],
+          "question_characters": 83,
+          "answer_characters": 3466
+        },
+        {
+          "file": "cybersecurity/heimdall_cybersecurity.txt",
+          "record": 5,
+          "score": 100,
+          "rating": "High",
+          "issues": [],
+          "features": [
+            "Bullet list"
+          ],
+          "question_characters": 81,
+          "answer_characters": 3544
+        },
+        {
+          "file": "cybersecurity/heimdall_cybersecurity.txt",
+          "record": 6,
+          "score": 100,
+          "rating": "High",
+          "issues": [],
+          "features": [],
+          "question_characters": 80,
+          "answer_characters": 3858
+        },
+        {
+          "file": "cybersecurity/heimdall_cybersecurity.txt",
+          "record": 7,
+          "score": 100,
+          "rating": "High",
+          "issues": [],
+          "features": [
+            "Code block",
+            "Bullet list"
+          ],
+          "question_characters": 88,
+          "answer_characters": 3489
+        },
+        {
+          "file": "cybersecurity/heimdall_cybersecurity.txt",
+          "record": 8,
+          "score": 100,
+          "rating": "High",
+          "issues": [],
+          "features": [],
+          "question_characters": 89,
+          "answer_characters": 3174
+        },
+        {
+          "file": "cybersecurity/heimdall_cybersecurity.txt",
+          "record": 9,
+          "score": 100,
+          "rating": "High",
+          "issues": [],
+          "features": [],
+          "question_characters": 70,
+          "answer_characters": 3525
+        },
+        {
+          "file": "cybersecurity/heimdall_cybersecurity.txt",
+          "record": 10,
+          "score": 100,
+          "rating": "High",
+          "issues": [],
+          "features": [],
+          "question_characters": 70,
+          "answer_characters": 2578
+        }
+      ]
+    },
+    "science_physics": {
+      "examples": 10,
+      "average_score": 96.0,
+      "high_quality": 10,
+      "medium_quality": 0,
+      "low_quality": 0,
+      "records": [
+        {
+          "file": "science_physics/physgym.txt",
+          "record": 1,
+          "score": 100,
+          "rating": "High",
+          "issues": [],
+          "features": [
+            "Mathematical notation"
+          ],
+          "question_characters": 2263,
+          "answer_characters": 5756
+        },
+        {
+          "file": "science_physics/physgym.txt",
+          "record": 2,
+          "score": 100,
+          "rating": "High",
+          "issues": [],
+          "features": [
+            "Mathematical notation"
+          ],
+          "question_characters": 593,
+          "answer_characters": 1950
+        },
+        {
+          "file": "science_physics/physgym.txt",
+          "record": 3,
+          "score": 90,
+          "rating": "High",
+          "issues": [
+            "Unusually repetitive wording"
+          ],
+          "features": [
+            "Mathematical notation"
+          ],
+          "question_characters": 1139,
+          "answer_characters": 1492
+        },
+        {
+          "file": "science_physics/physgym.txt",
+          "record": 4,
+          "score": 100,
+          "rating": "High",
+          "issues": [],
+          "features": [
+            "Mathematical notation"
+          ],
+          "question_characters": 518,
+          "answer_characters": 2355
+        },
+        {
+          "file": "science_physics/physgym.txt",
+          "record": 5,
+          "score": 90,
+          "rating": "High",
+          "issues": [
+            "Unusually repetitive wording"
+          ],
+          "features": [
+            "Mathematical notation"
+          ],
+          "question_characters": 1128,
+          "answer_characters": 2797
+        },
+        {
+          "file": "science_physics/physgym.txt",
+          "record": 6,
+          "score": 90,
+          "rating": "High",
+          "issues": [
+            "Unusually repetitive wording"
+          ],
+          "features": [
+            "Mathematical notation"
+          ],
+          "question_characters": 549,
+          "answer_characters": 1198
+        },
+        {
+          "file": "science_physics/physgym.txt",
+          "record": 7,
+          "score": 100,
+          "rating": "High",
+          "issues": [],
+          "features": [
+            "Mathematical notation"
+          ],
+          "question_characters": 410,
+          "answer_characters": 2102
+        },
+        {
+          "file": "science_physics/physgym.txt",
+          "record": 8,
+          "score": 100,
+          "rating": "High",
+          "issues": [],
+          "features": [
+            "Mathematical notation"
+          ],
+          "question_characters": 843,
+          "answer_characters": 2919
+        },
+        {
+          "file": "science_physics/physgym.txt",
+          "record": 9,
+          "score": 100,
+          "rating": "High",
+          "issues": [],
+          "features": [
+            "Mathematical notation"
+          ],
+          "question_characters": 469,
+          "answer_characters": 1172
+        },
+        {
+          "file": "science_physics/physgym.txt",
+          "record": 10,
+          "score": 90,
+          "rating": "High",
+          "issues": [
+            "Unusually repetitive wording"
+          ],
+          "features": [
+            "Mathematical notation"
+          ],
+          "question_characters": 2068,
+          "answer_characters": 2401
+        }
+      ]
+    }
+  },
+  "summary": {
+    "total_examples": 60,
+    "average_score": 96.67,
+    "high_quality": 58,
+    "medium_quality": 2,
+    "low_quality": 0
+  }
+}
