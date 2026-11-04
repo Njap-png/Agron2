@@ -103,6 +103,7 @@ Create a modular registry so algorithms can be tested and selected according to 
 - [x] Download and verify 10 Python examples (Nan-Do).
 - [x] Download and verify 10 JavaScript examples (Nan-Do).
 - [x] Download and verify 10 defensive cybersecurity examples (Heimdall v1.1).
+- [x] Download and verify 10 science and physics examples (PhysGym).
 - [ ] Implement dataset cleaning, quality filtering and validation.
 - [ ] Implement pretraining.
 - [ ] Implement fine-tuning.
@@ -231,7 +232,8 @@ Build and verify the initial multi-subject dataset collection.
 - 10 Python examples (Nan-Do).
 - 10 JavaScript examples (Nan-Do).
 - 10 defensive cybersecurity examples (Heimdall v1.1).
+- 10 science and physics examples (PhysGym).
 
-**Total: 50 pilot examples across five subject areas.**
+**Total: 60 pilot examples across six subject areas.**
 
 Dataset expansion, cleaning, quality filtering and validation remain unfinished. Model training has not started.

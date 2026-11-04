@@ -62,6 +62,21 @@ DATASETS = {
         "context_field": None,
         "answer_field": "assistant",
     },
+    "physgym": {
+        "repo": "YimengChen/PhysGym",
+        "config": None,
+        "split": "train",
+        "subject": "science_physics",
+        "license": "CC0-1.0",
+        "question_field": "content",
+        "context_field": "tag",
+        "answer_field": "solution",
+        "additional_fields": {
+            "Final answer": "answer",
+            "Equation": "equation",
+            "Python simulation": "python_code",
+        },
+    },
 }
 
 
@@ -109,6 +124,11 @@ def format_example(example, config):
             parts.append("Additional context: " + context)
 
     parts.append("Assistant: " + answer)
+
+    for label, field in config.get("additional_fields", {}).items():
+        value = example.get(field)
+        if value is not None and str(value).strip():
+            parts.append(label + ": " + str(value).strip())
 
     return "\n".join(parts)
 
