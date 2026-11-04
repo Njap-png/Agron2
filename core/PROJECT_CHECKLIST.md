@@ -364,3 +364,27 @@ Model training has not started.
 **Remaining:** Algorithm implementations and automatic algorithm selection, additional architecture registration tests, and broader training-pipeline integration.
 
 Model training has not started.
+
+
+## ALGORITHM SELECTOR AND RANKING MILESTONE
+
+Status: IMPLEMENTATION AND TESTING PASSED
+
+Completed:
+- Created metadata-driven algorithm selector.
+- Added task and category matching.
+- Added architecture compatibility checks.
+- Added CPU/CUDA device compatibility checks.
+- Added minimum memory requirements.
+- Added explainable selection results.
+- Added priority-based candidate ranking.
+- Added alphabetical tie-breaking for equal priorities.
+- Added selected algorithm construction through the algorithm registry.
+- Added automated tests for ranking and tie-breaking.
+- Full regression suite: 59 tests passed.
+
+Limitations:
+- Selection currently uses configured metadata and priority values.
+- Priority values are not evidence of measured algorithm performance.
+- Real optimizer benchmarking and integration with the training pipeline remain outstanding.
+- No model training on text has been performed.
