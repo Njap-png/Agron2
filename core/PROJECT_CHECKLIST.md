@@ -1,0 +1,216 @@
+# AGRON 2.0 — MASTER PROJECT CHECKLIST
+
+**Project:** Agron 2.0  
+**Status:** Foundation and repository setup  
+**Main repository:** GitHub — Agron2  
+**Original model:** `teddyoas/Agron` — protected; never overwrite its weights.
+
+## Project mission
+
+Build a new, independent, modular, deep-learning-based AI system that can learn, reason, communicate, write code, conduct research, use tools and improve its own systems through controlled experiments.
+
+## PHASE 1 — Project foundation
+
+- [x] Create the Agron2 project folder.
+- [x] Initialize Git.
+- [x] Connect the GitHub repository.
+- [x] Create the initial project structure.
+- [x] Create the initial model configuration.
+- [x] Create the Python virtual environment.
+- [ ] Confirm PyTorch works correctly on Windows.
+- [ ] Verify all project dependencies.
+- [ ] Finalize `.gitignore`.
+- [ ] Commit and push the cleaned project foundation.
+- [ ] Create this master checklist.
+
+## PHASE 2 — Core system
+
+- [ ] Build the core interfaces.
+- [ ] Build the architecture registry.
+- [ ] Build the algorithm registry.
+- [ ] Build the algorithm selector.
+- [ ] Build the architecture router.
+- [ ] Create the central model interface.
+- [ ] Implement configuration validation.
+- [ ] Add system logging and error handling.
+- [ ] Write automated tests.
+
+## PHASE 3 — Neural architecture modules
+
+Build each architecture as an independent, replaceable module.
+
+- [ ] Transformer — first language-model architecture.
+- [ ] RNN.
+- [ ] LSTM.
+- [ ] GRU.
+- [ ] Mamba / state-space models.
+- [ ] Mixture of Experts.
+- [ ] CNN.
+- [ ] Graph Neural Networks.
+- [ ] Autoencoders and VAE.
+- [ ] Diffusion models.
+- [ ] Experimental hybrid architectures.
+
+## PHASE 4 — Algorithm library
+
+Create a modular registry so algorithms can be tested and selected according to the task.
+
+- [ ] Optimizers.
+- [ ] Supervised learning.
+- [ ] Self-supervised learning.
+- [ ] Unsupervised learning.
+- [ ] Reinforcement learning.
+- [ ] Imitation learning.
+- [ ] Contrastive learning.
+- [ ] Curriculum learning.
+- [ ] Continual learning.
+- [ ] Symbolic reasoning.
+- [ ] Search algorithms.
+- [ ] Tree search and Monte Carlo Tree Search.
+- [ ] Constraint solving and SAT/SMT.
+- [ ] Evolutionary algorithms.
+- [ ] Bayesian optimization.
+- [ ] Neural architecture search.
+- [ ] Retrieval and memory algorithms.
+- [ ] Generation and decoding strategies.
+- [ ] Statistical and numerical methods.
+- [ ] Training optimization techniques.
+
+## PHASE 5 — Agron language model
+
+- [ ] Design the new tokenizer.
+- [ ] Train the tokenizer.
+- [ ] Implement a new Transformer language model.
+- [ ] Initialize completely new random weights.
+- [ ] Calculate and record parameter count.
+- [ ] Implement text tokenization and decoding.
+- [ ] Implement text generation.
+- [ ] Test CPU inference.
+- [ ] Test GPU inference.
+- [ ] Evaluate basic instruction-following.
+- [ ] Evaluate English conversation.
+- [ ] Evaluate mathematics and reasoning.
+- [ ] Evaluate programming and cybersecurity knowledge.
+
+## PHASE 6 — Training infrastructure
+
+- [ ] Build the dataset pipeline.
+- [ ] Build data cleaning and validation.
+- [ ] Prepare training datasets.
+- [ ] Implement pretraining.
+- [ ] Implement fine-tuning.
+- [ ] Implement training evaluation.
+- [ ] Implement checkpoint saving.
+- [ ] Implement automatic checkpoint recovery.
+- [ ] Save checkpoints and logs to Google Drive.
+- [ ] Configure Google Colab GPU training.
+- [ ] Test recovery after a disconnected session.
+- [ ] Record experiments and training results.
+
+## PHASE 7 — Persistent memory
+
+- [ ] Implement working memory.
+- [ ] Implement long-term memory.
+- [ ] Implement episodic memory.
+- [ ] Implement semantic memory.
+- [ ] Store useful development history.
+- [ ] Implement memory retrieval.
+- [ ] Implement memory updates and organization.
+- [ ] Test memory across separate sessions.
+
+## PHASE 8 — Autonomous agents
+
+- [ ] Build the Executive Controller.
+- [ ] Build the planning agent.
+- [ ] Build the research agent.
+- [ ] Build the coding agent.
+- [ ] Build the testing agent.
+- [ ] Build the evaluation agent.
+- [ ] Build the resource manager.
+- [ ] Connect agents through defined interfaces.
+- [ ] Implement task planning and execution.
+- [ ] Implement tool-use permissions.
+- [ ] Test multi-step autonomous tasks.
+
+## PHASE 9 — ARIE: Agron Recursive Improvement Engine
+
+- [ ] Implement system inspection.
+- [ ] Detect model and software weaknesses.
+- [ ] Analyze training and evaluation results.
+- [ ] Generate improvement hypotheses.
+- [ ] Generate proposed code changes.
+- [ ] Run experiments in isolated environments.
+- [ ] Test changes automatically.
+- [ ] Benchmark against the previous baseline.
+- [ ] Accept or reject changes using defined criteria.
+- [ ] Record experiment history.
+- [ ] Implement rollback.
+- [ ] Protect stable releases and original weights.
+
+## PHASE 10 — Security and autonomy
+
+- [ ] Implement sandbox execution.
+- [ ] Implement permission controls.
+- [ ] Implement resource limits.
+- [ ] Protect credentials and secrets.
+- [ ] Protect important project files.
+- [ ] Create automatic backups.
+- [ ] Restrict destructive operations.
+- [ ] Test autonomous behavior safely.
+- [ ] Verify that experiments cannot overwrite protected releases.
+
+## PHASE 11 — Evaluation and improvement
+
+- [ ] Create an evaluation framework.
+- [ ] Create an English conversation benchmark.
+- [ ] Create an instruction-following benchmark.
+- [ ] Create a mathematics benchmark.
+- [ ] Create a programming benchmark.
+- [ ] Create a cybersecurity benchmark.
+- [ ] Create a reasoning benchmark.
+- [ ] Track model performance over time.
+- [ ] Compare new versions against previous versions.
+- [ ] Publish experiment reports.
+
+## PHASE 12 — Deployment and Hugging Face
+
+- [ ] Complete the first working Agron 2.0 model.
+- [ ] Complete the first successful training run.
+- [ ] Save a verified model checkpoint.
+- [ ] Complete initial evaluation.
+- [ ] Create model documentation.
+- [ ] Prepare a model card.
+- [ ] Create a separate Hugging Face repository for Agron2.
+- [ ] Upload the new tokenizer and model.
+- [ ] Test downloading and running the model.
+- [ ] Keep the original Agron repository untouched.
+
+## PHASE 13 — Long-term development
+
+- [ ] Improve language ability.
+- [ ] Improve reasoning.
+- [ ] Improve mathematics.
+- [ ] Improve programming ability.
+- [ ] Improve cybersecurity knowledge.
+- [ ] Improve tool use.
+- [ ] Improve autonomous planning.
+- [ ] Expand architecture and algorithm libraries.
+- [ ] Improve efficiency and memory usage.
+- [ ] Continue measured, benchmark-driven self-improvement.
+
+---
+
+## Important project rules
+
+1. Agron 2.0 is a completely new model with new weights and a new tokenizer.
+2. Never overwrite or delete the original Agron weights.
+3. Keep architectures and algorithms modular and replaceable.
+4. Use free services wherever practical.
+5. Use Google Colab for GPU training and Google Drive for persistent checkpoints.
+6. Every important improvement must be tested and measured.
+7. Run autonomous experiments in isolated environments.
+8. Protect stable releases, backups, credentials and security boundaries.
+9. Keep this checklist updated as tasks are completed.
+10. Do not mark a task complete until it has actually been implemented and tested.
+
+**Current milestone:** Finish the development environment and establish a clean, reliable GitHub project foundation.
