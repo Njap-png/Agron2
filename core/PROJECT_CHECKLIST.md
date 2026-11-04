@@ -56,8 +56,8 @@ Build each architecture as an independent, replaceable module.
 Create a modular registry so algorithms can be tested and selected according to the task.
 
 - [x] Optimizers (AdamW, SGD with momentum, RMSprop).
-- [ ] Supervised learning.
-- [ ] Self-supervised learning.
+- [x] Supervised learning.
+- [x] Self-supervised learning.
 - [ ] Unsupervised learning.
 - [ ] Reinforcement learning.
 - [ ] Imitation learning.
@@ -455,3 +455,25 @@ Limitations:
 - No real dataset training has been performed.
 - No GPU training has started.
 - Other learning methods remain future work.
+
+## SELF-SUPERVISED LEARNING IMPLEMENTATION MILESTONE
+
+Status: IMPLEMENTED AND TESTED
+
+Completed:
+- Added SelfSupervisedLearning using causal language modelling.
+- Generates next-token targets directly from input_ids.
+- Reuses the supervised learning training implementation.
+- Registered self-supervised learning in the built-in learning registry.
+- Verified loss calculation, backpropagation and parameter updates.
+- Updated registry integration tests for both learning algorithms.
+
+Tests:
+- Self-supervised learning unit tests: 9 passed.
+- Full project regression suite: 139 passed, 0 failed.
+
+Limitations:
+- Tests use synthetic data and a small test model.
+- This implementation covers causal next-token prediction only.
+- No real dataset training has been performed.
+- No GPU training has started.

@@ -43,7 +43,10 @@ def test_supervised_is_registered(registry):
 
 
 def test_registry_lists_supervised(registry):
-    assert registry.list_algorithms() == ["supervised"]
+    assert registry.list_algorithms() == [
+        "self_supervised",
+        "supervised",
+    ]
 
 
 def test_registry_builds_supervised(registry):
@@ -90,7 +93,10 @@ def test_initialization_is_idempotent():
     initialize_builtin_learning_algorithms(registry)
     initialize_builtin_learning_algorithms(registry)
 
-    assert registry.list_algorithms() == ["supervised"]
+    assert registry.list_algorithms() == [
+        "self_supervised",
+        "supervised",
+    ]
 
 
 def test_unknown_learning_algorithm_is_rejected(registry):

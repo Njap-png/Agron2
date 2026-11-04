@@ -3,10 +3,12 @@
     learning_algorithm_registry,
 )
 from core.learning.supervised import SupervisedLearning
+from core.learning.self_supervised import SelfSupervisedLearning
 
 
 BUILTIN_LEARNING_ALGORITHMS = (
     SupervisedLearning,
+    SelfSupervisedLearning,
 )
 
 
