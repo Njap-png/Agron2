@@ -640,3 +640,18 @@ Limitations:
 - No GAN training or GPU training has started.
 - Generated sample quality has not been benchmarked.
 - Image-generation GAN architectures have not yet been implemented.
+
+## GAN trainer milestone
+
+- [x] Implemented `core/learning/gan_trainer.py` with alternating discriminator and generator updates.
+- [x] Added independent generator and discriminator optimizers.
+- [x] Integrated with Agron's existing optimizer registry.
+- [x] Added input validation, finite-loss checks, training-step metrics, and discriminator gradient-state restoration.
+- [x] Added trainer unit tests and optimizer-registry integration tests.
+- [x] Full regression suite: 287 passed, 0 failed.
+
+### Current limitations
+- Training has only been tested with synthetic vector data.
+- No real-world dataset evaluation or GAN quality/convergence benchmark has been performed.
+- No GPU training has started.
+- A multi-epoch training loop, checkpoint saving, and checkpoint resumption are not implemented yet.
