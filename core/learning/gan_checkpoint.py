@@ -142,3 +142,110 @@ class GANCheckpointManager:
         ]
 
         return checkpoint_path
+
+    @classmethod
+    def find_latest(cls, directory):
+        """Find the newest structurally valid GAN checkpoint in a directory."""
+        checkpoint_dir = Path(directory)
+
+        if not checkpoint_dir.exists():
+            return None
+
+        if not checkpoint_dir.is_dir():
+            raise NotADirectoryError(
+                f"Checkpoint location is not a directory: {checkpoint_dir}"
+            )
+
+        candidates = sorted(
+            checkpoint_dir.glob("*.pt"),
+            key=lambda item: item.stat().st_mtime,
+            reverse=True,
+        )
+
+        required_keys = {
+            "model_config",
+            "model_state",
+            "generator_optimizer_state",
+            "discriminator_optimizer_state",
+            "trainer_steps",
+            "history",
+        }
+
+        for candidate in candidates:
+            try:
+                checkpoint = torch.load(
+                    candidate,
+                    map_location="cpu",
+                    weights_only=True,
+                )
+
+                if not isinstance(checkpoint, dict):
+                    continue
+
+                if checkpoint.get("format_version") != cls.FORMAT_VERSION:
+                    continue
+
+                if not required_keys.issubset(checkpoint):
+                    continue
+
+                config = checkpoint["model_config"]
+                if not isinstance(config, dict):
+                    continue
+
+                if set(config) != {"noise_dim", "data_dim", "hidden_dim"}:
+                    continue
+
+                if not all(
+                    isinstance(config[key], int)
+                    and not isinstance(config[key], bool)
+                    and config[key] > 0
+                    for key in ("noise_dim", "data_dim", "hidden_dim")
+                ):
+                    continue
+
+                if not isinstance(checkpoint["model_state"], dict):
+                    continue
+
+                if not isinstance(
+                    checkpoint["generator_optimizer_state"], dict
+                ):
+                    continue
+
+                if not isinstance(
+                    checkpoint["discriminator_optimizer_state"], dict
+                ):
+                    continue
+
+                steps = checkpoint["trainer_steps"]
+                history = checkpoint["history"]
+
+                if (
+                    isinstance(steps, bool)
+                    or not isinstance(steps, int)
+                    or steps < 0
+                ):
+                    continue
+
+                if not isinstance(history, list):
+                    continue
+
+                valid_history = all(
+                    isinstance(entry, dict)
+                    and all(
+                        isinstance(key, str)
+                        and isinstance(value, (int, float))
+                        and not isinstance(value, bool)
+                        for key, value in entry.items()
+                    )
+                    for entry in history
+                )
+
+                if not valid_history:
+                    continue
+
+                return candidate
+
+            except (OSError, RuntimeError, ValueError, TypeError, EOFError):
+                continue
+
+        return None

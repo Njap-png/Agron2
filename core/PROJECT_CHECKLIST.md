@@ -681,7 +681,7 @@ Limitations:
 - No real-world dataset evaluation has been performed.
 - No GPU training has started.
 - The training runner now automatically saves a checkpoint after every completed epoch when `checkpoint_path` is supplied.
-- Automatic discovery of the latest checkpoint is not yet implemented.
+- Automatic discovery of the latest valid checkpoint is now implemented and tested.
 - Generated sample quality and GAN convergence have not been benchmarked.
 
 
@@ -701,4 +701,27 @@ Current limitations:
 - No real-world dataset evaluation has been performed.
 - No GPU training has started.
 - Automatic discovery of the latest checkpoint and a convenient resume workflow are not yet implemented.
+- Generated sample quality and GAN convergence have not been benchmarked.
+
+
+## Latest GAN checkpoint discovery milestone
+
+Status: IMPLEMENTED AND TESTED
+
+Completed:
+- Added `GANCheckpointManager.find_latest(directory)`.
+- Searches for `.pt` checkpoint files and checks their format and required fields.
+- Returns the newest valid checkpoint.
+- Ignores invalid, incomplete, and temporary checkpoint files.
+- Returns `None` when no valid checkpoint exists or the directory is missing.
+- Rejects a file path when a directory is expected.
+- Discovery tests: 6 passed.
+- Checkpoint, discovery, and automatic-save tests: 24 passed.
+- Full project regression suite: 335 passed.
+
+Current limitations:
+- Tests use synthetic vector data only.
+- No real-world dataset evaluation has been performed.
+- No GPU training has started.
+- Automatic resume from the discovered checkpoint is the next implementation task.
 - Generated sample quality and GAN convergence have not been benchmarked.
