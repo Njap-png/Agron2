@@ -654,4 +654,32 @@ Limitations:
 - Training has only been tested with synthetic vector data.
 - No real-world dataset evaluation or GAN quality/convergence benchmark has been performed.
 - No GPU training has started.
-- A multi-epoch training loop, checkpoint saving, and checkpoint resumption are not implemented yet.
+- A multi-epoch training loop and checkpoint saving/resumption have since been implemented and tested.
+
+## GAN multi-epoch training and checkpoint milestone
+
+Status: IMPLEMENTED AND TESTED
+
+Completed:
+- Implemented `core/learning/gan_training.py` with configurable multi-epoch training.
+- Added batching, optional shuffling, and support for smaller final batches.
+- Added per-epoch generator and discriminator loss metrics.
+- Preserved training history across repeated calls to the runner.
+- Implemented `core/learning/gan_checkpoint.py` for saving and restoring GAN training state.
+- Added atomic checkpoint file replacement to reduce the risk of incomplete files.
+- Checkpoints preserve model weights, both optimizer states, trainer steps, and training history.
+- Added checkpoint format and data validation.
+- Added architecture compatibility validation to prevent loading a checkpoint into a differently configured GAN.
+
+Tests:
+- GAN training runner tests: 24 passed.
+- GAN checkpoint tests: 15 passed.
+- Full project regression suite: passed.
+
+Limitations:
+- Tests use synthetic vector data only.
+- No real-world dataset evaluation has been performed.
+- No GPU training has started.
+- Checkpoints are saved when the checkpoint manager is explicitly called; automatic per-epoch checkpoint saving is not yet integrated.
+- Automatic discovery of the latest checkpoint is not yet implemented.
+- Generated sample quality and GAN convergence have not been benchmarked.
