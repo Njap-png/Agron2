@@ -7,6 +7,7 @@ from core.learning.autoencoder import Autoencoder
 from core.learning.representation import RepresentationLearner
 from core.learning.anomaly_detection import ReconstructionAnomalyDetector
 from core.learning.vae import VariationalAutoencoder
+from core.learning.gan import GenerativeAdversarialNetwork
 
 
 BUILTIN_UNSUPERVISED_COMPONENTS = (
@@ -15,6 +16,7 @@ BUILTIN_UNSUPERVISED_COMPONENTS = (
     ("representation", RepresentationLearner),
     ("anomaly_detection", ReconstructionAnomalyDetector),
     ("vae", VariationalAutoencoder),
+    ("gan", GenerativeAdversarialNetwork),
 )
 
 

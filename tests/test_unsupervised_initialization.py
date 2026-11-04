@@ -42,6 +42,7 @@ def test_initialization_is_idempotent():
     assert registry.list_components() == [
         "anomaly_detection",
         "autoencoder",
+        "gan",
         "kmeans",
         "representation",
         "vae",
