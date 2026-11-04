@@ -11,45 +11,74 @@ RAW_DIR = PROJECT_ROOT / "data" / "raw"
 MANIFEST_DIR = PROJECT_ROOT / "data" / "manifests"
 
 
-# Initial source: instruction-following and general English.
-# More subject-specific sources will be added after this pipeline works.
 DATASETS = {
     "alpaca_cleaned": {
         "repo": "yahma/alpaca-cleaned",
+        "config": None,
         "split": "train",
         "subject": "english",
-        "instruction_field": "instruction",
-        "input_field": "input",
-        "response_field": "output",
-    }
+        "license": "Check source dataset card before redistribution.",
+        "question_field": "instruction",
+        "context_field": "input",
+        "answer_field": "output",
+    },
+    "gsm8k": {
+        "repo": "openai/gsm8k",
+        "config": "main",
+        "split": "train",
+        "subject": "mathematics",
+        "license": "MIT",
+        "question_field": "question",
+        "context_field": None,
+        "answer_field": "answer",
+    },
 }
 
 
 def save_manifest(path, data):
-    """Save manifest atomically to protect progress."""
     temporary_path = path.with_suffix(".tmp")
-
     temporary_path.write_text(
         json.dumps(data, indent=4, ensure_ascii=False),
         encoding="utf-8",
     )
-
     temporary_path.replace(path)
 
 
 def load_manifest(path):
     if not path.exists():
         return None
-
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def format_example(example, config):
+    question = str(
+        example.get(config["question_field"], "")
+    ).strip()
+
+    answer = str(
+        example.get(config["answer_field"], "")
+    ).strip()
+
+    if not question or not answer:
+        return None
+
+    parts = ["User: " + question]
+
+    context_field = config["context_field"]
+
+    if context_field:
+        context = str(example.get(context_field, "") or "").strip()
+        if context:
+            parts.append("Additional context: " + context)
+
+    parts.append("Assistant: " + answer)
+
+    return "\n".join(parts)
 
 
 def download_dataset(dataset_name, max_examples):
     if dataset_name not in DATASETS:
-        raise ValueError(
-            f"Unknown dataset: {dataset_name}. "
-            f"Available: {', '.join(DATASETS)}"
-        )
+        raise ValueError(f"Unknown dataset: {dataset_name}")
 
     config = DATASETS[dataset_name]
 
@@ -64,67 +93,66 @@ def download_dataset(dataset_name, max_examples):
 
     if manifest is None:
         saved_count = 0
-
         manifest = {
             "dataset_name": dataset_name,
             "repository": config["repo"],
+            "configuration": config["config"],
+            "split": config["split"],
             "subject": config["subject"],
+            "license": config["license"],
             "output_file": str(output_path.relative_to(PROJECT_ROOT)),
             "examples_saved": 0,
             "status": "in_progress",
             "created_at": datetime.now(timezone.utc).isoformat(),
         }
-
     else:
         saved_count = int(manifest.get("examples_saved", 0))
 
-        if not output_path.exists() and saved_count > 0:
+        if saved_count > 0 and not output_path.exists():
             raise RuntimeError(
-                "Manifest reports saved examples, but the text file "
-                "is missing. Restore the file or inspect the manifest."
+                "Manifest exists but its dataset file is missing."
             )
 
         if manifest.get("status") == "completed":
             if saved_count >= max_examples:
-                print("Dataset already has the requested examples.")
-                print("Saved examples:", saved_count)
+                print("Requested dataset size already downloaded.")
+                print("Examples:", saved_count)
                 print("File:", output_path)
                 return
 
             print(
-                "Dataset was previously completed with "
+                "This dataset was previously marked completed with "
                 f"{saved_count} examples."
             )
-            print("No automatic extension is performed.")
-            print("Use a new dataset name or manage the data manually.")
+            print("No automatic extension will be attempted.")
             return
-
-    if saved_count >= max_examples:
-        print("Requested example limit already reached.")
-        return
 
     print("=" * 55)
     print("AGRON 2.0 DATASET DOWNLOADER")
     print("=" * 55)
     print("Dataset:", dataset_name)
-    print("Source:", config["repo"])
+    print("Repository:", config["repo"])
     print("Subject:", config["subject"])
+    print("Licence:", config["license"])
     print("Existing examples:", saved_count)
     print("Target examples:", max_examples)
 
     print("\nConnecting to Hugging Face...")
 
-    dataset = load_dataset(
-        config["repo"],
-        split=config["split"],
-        streaming=True,
-    )
+    arguments = {
+        "path": config["repo"],
+        "split": config["split"],
+        "streaming": True,
+    }
 
-    # Resume from the number of examples already saved.
+    if config["config"]:
+        arguments["name"] = config["config"]
+
+    dataset = load_dataset(**arguments)
     dataset = dataset.skip(saved_count)
 
-    mode = "a" if saved_count else "w"
     current_count = saved_count
+    mode = "a" if saved_count else "w"
 
     try:
         with output_path.open(
@@ -134,35 +162,10 @@ def download_dataset(dataset_name, max_examples):
         ) as output_file:
 
             for example in dataset:
-                instruction = str(
-                    example.get(config["instruction_field"], "")
-                ).strip()
+                text = format_example(example, config)
 
-                extra_input = str(
-                    example.get(config["input_field"], "") or ""
-                ).strip()
-
-                response = str(
-                    example.get(config["response_field"], "")
-                ).strip()
-
-                if not instruction or not response:
+                if not text:
                     continue
-
-                text_parts = [
-                    "User: " + instruction
-                ]
-
-                if extra_input:
-                    text_parts.append(
-                        "Additional context: " + extra_input
-                    )
-
-                text_parts.append(
-                    "Assistant: " + response
-                )
-
-                text = "\n".join(text_parts)
 
                 output_file.write(text + "\n\n")
                 output_file.flush()
@@ -186,13 +189,11 @@ def download_dataset(dataset_name, max_examples):
                     break
 
     except KeyboardInterrupt:
-        print("\nDownload interrupted by user.")
-        print("Progress has been saved.")
+        print("\nDownload interrupted. Saved progress is retained.")
         raise
 
     except Exception:
-        print("\nDownload encountered an error.")
-        print("Progress already saved will be retained.")
+        print("\nDownload failed. Saved progress is retained.")
         raise
 
     manifest["examples_saved"] = current_count
@@ -214,7 +215,7 @@ def download_dataset(dataset_name, max_examples):
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Download controlled public datasets for Agron 2.0."
+        description="Download public datasets for Agron 2.0."
     )
 
     parser.add_argument(
@@ -232,12 +233,9 @@ def main():
     args = parser.parse_args()
 
     if args.max_examples <= 0:
-        parser.error("--max-examples must be greater than zero.")
+        parser.error("--max-examples must be positive.")
 
-    download_dataset(
-        args.dataset,
-        args.max_examples,
-    )
+    download_dataset(args.dataset, args.max_examples)
 
 
 if __name__ == "__main__":
