@@ -1,0 +1,116 @@
+{
+  "generated_at": "2026-11-04T08:16:53.294611+00:00",
+  "thresholds": {
+    "minimum_question_characters": 20,
+    "minimum_answer_characters": 20,
+    "maximum_example_characters": 20000
+  },
+  "summary": {
+    "total_records": 60,
+    "valid_records": 60,
+    "invalid_records": 0,
+    "warnings": 0,
+    "duplicate_records": 0,
+    "missing_files": 0
+  },
+  "subjects": {
+    "english": {
+      "files": [
+        {
+          "file": "english/alpaca_cleaned.txt",
+          "records": 10,
+          "valid_records": 10,
+          "invalid_records": 0
+        }
+      ],
+      "records": 10,
+      "valid_records": 10,
+      "invalid_records": 0,
+      "warnings": 0,
+      "duplicate_records": 0,
+      "issues": {}
+    },
+    "mathematics": {
+      "files": [
+        {
+          "file": "mathematics/gsm8k.txt",
+          "records": 10,
+          "valid_records": 10,
+          "invalid_records": 0
+        }
+      ],
+      "records": 10,
+      "valid_records": 10,
+      "invalid_records": 0,
+      "warnings": 0,
+      "duplicate_records": 0,
+      "issues": {}
+    },
+    "python": {
+      "files": [
+        {
+          "file": "programming/nan_do_python.txt",
+          "records": 10,
+          "valid_records": 10,
+          "invalid_records": 0
+        }
+      ],
+      "records": 10,
+      "valid_records": 10,
+      "invalid_records": 0,
+      "warnings": 0,
+      "duplicate_records": 0,
+      "issues": {}
+    },
+    "javascript": {
+      "files": [
+        {
+          "file": "programming/nan_do_javascript.txt",
+          "records": 10,
+          "valid_records": 10,
+          "invalid_records": 0
+        }
+      ],
+      "records": 10,
+      "valid_records": 10,
+      "invalid_records": 0,
+      "warnings": 0,
+      "duplicate_records": 0,
+      "issues": {}
+    },
+    "cybersecurity": {
+      "files": [
+        {
+          "file": "cybersecurity/heimdall_cybersecurity.txt",
+          "records": 10,
+          "valid_records": 10,
+          "invalid_records": 0
+        }
+      ],
+      "records": 10,
+      "valid_records": 10,
+      "invalid_records": 0,
+      "warnings": 0,
+      "duplicate_records": 0,
+      "issues": {}
+    },
+    "science_physics": {
+      "files": [
+        {
+          "file": "science_physics/physgym.txt",
+          "records": 10,
+          "valid_records": 10,
+          "invalid_records": 0
+        }
+      ],
+      "records": 10,
+      "valid_records": 10,
+      "invalid_records": 0,
+      "warnings": 0,
+      "duplicate_records": 0,
+      "issues": {}
+    }
+  },
+  "duplicates": [],
+  "missing_files": []
+}
