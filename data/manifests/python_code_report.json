@@ -1,0 +1,268 @@
+{
+  "generated_at": "2026-11-04T08:37:11.197345+00:00",
+  "evaluation_type": "Static AST inspection",
+  "code_execution_performed": false,
+  "records": [
+    {
+      "id": "python-0001",
+      "source_file": "programming/nan_do_python.txt",
+      "source_record": 1,
+      "snippet_count": 1,
+      "valid_snippets": 1,
+      "invalid_snippets": 0,
+      "risky_operations": 0,
+      "deprecated_operations": 0,
+      "snippets": [
+        {
+          "section": "question",
+          "syntax": "valid",
+          "functions": [
+            "train"
+          ],
+          "classes": [],
+          "imports": [],
+          "risks": [],
+          "deprecated": [],
+          "issues": []
+        }
+      ]
+    },
+    {
+      "id": "python-0002",
+      "source_file": "programming/nan_do_python.txt",
+      "source_record": 2,
+      "snippet_count": 1,
+      "valid_snippets": 1,
+      "invalid_snippets": 0,
+      "risky_operations": 1,
+      "deprecated_operations": 0,
+      "snippets": [
+        {
+          "section": "question",
+          "syntax": "valid",
+          "functions": [
+            "predict"
+          ],
+          "classes": [],
+          "imports": [],
+          "risks": [
+            {
+              "operation": "pickle.load",
+              "description": "Unsafe if the pickle file is untrusted",
+              "line": 11
+            }
+          ],
+          "deprecated": [],
+          "issues": []
+        }
+      ]
+    },
+    {
+      "id": "python-0003",
+      "source_file": "programming/nan_do_python.txt",
+      "source_record": 3,
+      "snippet_count": 1,
+      "valid_snippets": 1,
+      "invalid_snippets": 0,
+      "risky_operations": 0,
+      "deprecated_operations": 1,
+      "snippets": [
+        {
+          "section": "answer",
+          "syntax": "valid",
+          "functions": [
+            "show_prediction_labels_on_image"
+          ],
+          "classes": [],
+          "imports": [],
+          "risks": [],
+          "deprecated": [
+            {
+              "operation": "draw.textsize",
+              "description": "Consider Pillow textbbox() instead.",
+              "line": 21
+            }
+          ],
+          "issues": []
+        }
+      ]
+    },
+    {
+      "id": "python-0004",
+      "source_file": "programming/nan_do_python.txt",
+      "source_record": 4,
+      "snippet_count": 1,
+      "valid_snippets": 1,
+      "invalid_snippets": 0,
+      "risky_operations": 0,
+      "deprecated_operations": 0,
+      "snippets": [
+        {
+          "section": "answer",
+          "syntax": "valid",
+          "functions": [
+            "_rect_to_css"
+          ],
+          "classes": [],
+          "imports": [],
+          "risks": [],
+          "deprecated": [],
+          "issues": []
+        }
+      ]
+    },
+    {
+      "id": "python-0005",
+      "source_file": "programming/nan_do_python.txt",
+      "source_record": 5,
+      "snippet_count": 1,
+      "valid_snippets": 1,
+      "invalid_snippets": 0,
+      "risky_operations": 0,
+      "deprecated_operations": 0,
+      "snippets": [
+        {
+          "section": "question",
+          "syntax": "valid",
+          "functions": [
+            "_trim_css_to_bounds"
+          ],
+          "classes": [],
+          "imports": [],
+          "risks": [],
+          "deprecated": [],
+          "issues": []
+        }
+      ]
+    },
+    {
+      "id": "python-0006",
+      "source_file": "programming/nan_do_python.txt",
+      "source_record": 6,
+      "snippet_count": 1,
+      "valid_snippets": 1,
+      "invalid_snippets": 0,
+      "risky_operations": 0,
+      "deprecated_operations": 0,
+      "snippets": [
+        {
+          "section": "answer",
+          "syntax": "valid",
+          "functions": [
+            "face_distance"
+          ],
+          "classes": [],
+          "imports": [],
+          "risks": [],
+          "deprecated": [],
+          "issues": []
+        }
+      ]
+    },
+    {
+      "id": "python-0007",
+      "source_file": "programming/nan_do_python.txt",
+      "source_record": 7,
+      "snippet_count": 1,
+      "valid_snippets": 1,
+      "invalid_snippets": 0,
+      "risky_operations": 0,
+      "deprecated_operations": 0,
+      "snippets": [
+        {
+          "section": "answer",
+          "syntax": "valid",
+          "functions": [
+            "load_image_file"
+          ],
+          "classes": [],
+          "imports": [],
+          "risks": [],
+          "deprecated": [],
+          "issues": []
+        }
+      ]
+    },
+    {
+      "id": "python-0008",
+      "source_file": "programming/nan_do_python.txt",
+      "source_record": 8,
+      "snippet_count": 1,
+      "valid_snippets": 1,
+      "invalid_snippets": 0,
+      "risky_operations": 0,
+      "deprecated_operations": 0,
+      "snippets": [
+        {
+          "section": "answer",
+          "syntax": "valid",
+          "functions": [
+            "_raw_face_locations"
+          ],
+          "classes": [],
+          "imports": [],
+          "risks": [],
+          "deprecated": [],
+          "issues": []
+        }
+      ]
+    },
+    {
+      "id": "python-0009",
+      "source_file": "programming/nan_do_python.txt",
+      "source_record": 9,
+      "snippet_count": 1,
+      "valid_snippets": 1,
+      "invalid_snippets": 0,
+      "risky_operations": 0,
+      "deprecated_operations": 0,
+      "snippets": [
+        {
+          "section": "answer",
+          "syntax": "valid",
+          "functions": [
+            "face_locations"
+          ],
+          "classes": [],
+          "imports": [],
+          "risks": [],
+          "deprecated": [],
+          "issues": []
+        }
+      ]
+    },
+    {
+      "id": "python-0010",
+      "source_file": "programming/nan_do_python.txt",
+      "source_record": 10,
+      "snippet_count": 1,
+      "valid_snippets": 1,
+      "invalid_snippets": 0,
+      "risky_operations": 0,
+      "deprecated_operations": 0,
+      "snippets": [
+        {
+          "section": "question",
+          "syntax": "valid",
+          "functions": [
+            "batch_face_locations",
+            "convert_cnn_detections_to_css"
+          ],
+          "classes": [],
+          "imports": [],
+          "risks": [],
+          "deprecated": [],
+          "issues": []
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "records_reviewed": 10,
+    "records_with_code": 10,
+    "total_snippets": 10,
+    "valid_snippets": 10,
+    "invalid_snippets": 0,
+    "code_execution_performed": false
+  }
+}
