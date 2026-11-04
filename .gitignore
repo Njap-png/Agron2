@@ -1,0 +1,43 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+*.pyd
+.venv/
+venv/
+env/
+
+# Model weights
+*.safetensors
+*.pt
+*.pth
+*.bin
+*.onnx
+
+# Training checkpoints
+checkpoints/
+training/checkpoints/
+original_archive/
+
+# Datasets
+data/raw/
+data/processed/
+
+# Logs
+logs/
+runs/
+wandb/
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
