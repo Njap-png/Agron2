@@ -97,6 +97,12 @@ Create a modular registry so algorithms can be tested and selected according to 
 - [ ] Build the dataset pipeline.
 - [ ] Build data cleaning and validation.
 - [ ] Prepare training datasets.
+- [x] Create initial Hugging Face streaming dataset downloader.
+- [x] Download and verify 10 English examples (Alpaca Cleaned).
+- [x] Download and verify 10 mathematics examples (GSM8K).
+- [x] Download and verify 10 Python examples (Nan-Do).
+- [x] Download and verify 10 JavaScript examples (Nan-Do).
+- [ ] Implement dataset cleaning, quality filtering and validation.
 - [ ] Implement pretraining.
 - [ ] Implement fine-tuning.
 - [ ] Implement training evaluation.
@@ -213,4 +219,4 @@ Create a modular registry so algorithms can be tested and selected according to 
 9. Keep this checklist updated as tasks are completed.
 10. Do not mark a task complete until it has actually been implemented and tested.
 
-**Current milestone:** Finish the development environment and establish a clean, reliable GitHub project foundation.
+**Current milestone:** Build and verify the initial multi-subject dataset collection. Four subjects have 10 downloaded examples each. Dataset cleaning, expansion and validation remain in progress.

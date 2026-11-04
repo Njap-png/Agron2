@@ -1,4 +1,4 @@
-﻿import argparse
+import argparse
 import json
 from datetime import datetime, timezone
 from pathlib import Path
@@ -9,7 +9,6 @@ from datasets import load_dataset
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 RAW_DIR = PROJECT_ROOT / "data" / "raw"
 MANIFEST_DIR = PROJECT_ROOT / "data" / "manifests"
-
 
 DATASETS = {
     "alpaca_cleaned": {
@@ -31,6 +30,26 @@ DATASETS = {
         "question_field": "question",
         "context_field": None,
         "answer_field": "answer",
+    },
+    "nan_do_python": {
+        "repo": "Nan-Do/instructional_code-search-net-python",
+        "config": None,
+        "split": "train",
+        "subject": "programming",
+        "license": "Apache-2.0",
+        "question_field": "INSTRUCTION",
+        "context_field": None,
+        "answer_field": "RESPONSE",
+    },
+    "nan_do_javascript": {
+        "repo": "Nan-Do/instructional_code-search-net-javacript",
+        "config": None,
+        "split": "train",
+        "subject": "programming",
+        "license": "Apache-2.0",
+        "question_field": "INSTRUCTION",
+        "context_field": None,
+        "answer_field": "RESPONSE",
     },
 }
 
@@ -100,6 +119,10 @@ def download_dataset(dataset_name, max_examples):
             "split": config["split"],
             "subject": config["subject"],
             "license": config["license"],
+            "dataset_card": (
+                "https://huggingface.co/datasets/"
+                + config["repo"]
+            ),
             "output_file": str(output_path.relative_to(PROJECT_ROOT)),
             "examples_saved": 0,
             "status": "in_progress",
@@ -121,7 +144,7 @@ def download_dataset(dataset_name, max_examples):
                 return
 
             print(
-                "This dataset was previously marked completed with "
+                "Dataset previously completed with "
                 f"{saved_count} examples."
             )
             print("No automatic extension will be attempted.")
@@ -132,8 +155,9 @@ def download_dataset(dataset_name, max_examples):
     print("=" * 55)
     print("Dataset:", dataset_name)
     print("Repository:", config["repo"])
+    print("Configuration:", config["config"])
     print("Subject:", config["subject"])
-    print("Licence:", config["license"])
+    print("License:", config["license"])
     print("Existing examples:", saved_count)
     print("Target examples:", max_examples)
 

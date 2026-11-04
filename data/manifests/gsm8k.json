@@ -1,0 +1,13 @@
+{
+    "dataset_name": "gsm8k",
+    "repository": "openai/gsm8k",
+    "configuration": "main",
+    "split": "train",
+    "subject": "mathematics",
+    "license": "MIT",
+    "output_file": "data\\raw\\mathematics\\gsm8k.txt",
+    "examples_saved": 10,
+    "status": "completed",
+    "created_at": "2026-11-04T07:34:14.273131+00:00",
+    "last_updated": "2026-11-04T07:34:24.893407+00:00"
+}

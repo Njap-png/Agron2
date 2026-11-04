@@ -1,0 +1,14 @@
+{
+    "dataset_name": "nan_do_javascript",
+    "repository": "Nan-Do/instructional_code-search-net-javacript",
+    "configuration": null,
+    "split": "train",
+    "subject": "programming",
+    "license": "Apache-2.0",
+    "dataset_card": "https://huggingface.co/datasets/Nan-Do/instructional_code-search-net-javacript",
+    "output_file": "data\\raw\\programming\\nan_do_javascript.txt",
+    "examples_saved": 10,
+    "status": "completed",
+    "created_at": "2026-11-04T07:42:10.958266+00:00",
+    "last_updated": "2026-11-04T07:43:52.352779+00:00"
+}
