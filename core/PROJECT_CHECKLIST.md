@@ -58,7 +58,7 @@ Create a modular registry so algorithms can be tested and selected according to 
 - [x] Optimizers (AdamW, SGD with momentum, RMSprop).
 - [x] Supervised learning.
 - [x] Self-supervised learning.
-- [ ] Unsupervised learning.
+- [x] Unsupervised learning.
 - [ ] Reinforcement learning.
 - [ ] Imitation learning.
 - [ ] Contrastive learning.
@@ -477,3 +477,29 @@ Limitations:
 - This implementation covers causal next-token prediction only.
 - No real dataset training has been performed.
 - No GPU training has started.
+
+## UNSUPERVISED LEARNING — CLUSTERING MILESTONE
+
+Status: IMPLEMENTED AND TESTED
+
+Completed:
+- Implemented K-Means clustering directly in PyTorch.
+- Added K-Means++ cluster-center initialization.
+- Added configurable cluster count, iterations, and convergence tolerance.
+- Added cluster assignment, center updates, prediction, and inertia calculation.
+- Added empty-cluster recovery and input validation.
+- Created an independent UnsupervisedLearningRegistry.
+- Added automatic built-in K-Means registration.
+- Added automated registry and initialization tests.
+
+Tests:
+- Clustering tests: 15 passed.
+- Unsupervised registry tests: 14 passed.
+- Initialization tests: 3 passed.
+- Full project regression suite: 171 passed, 0 failed.
+
+Limitations:
+- Tests use synthetic data.
+- No real dataset evaluation has been performed.
+- No model training or GPU training has started.
+- Autoencoders, representation learning, and anomaly detection remain pending.
