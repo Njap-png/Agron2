@@ -1,10 +1,13 @@
-﻿from core.registry import ArchitectureRegistry, architecture_registry
+from core.registry import ArchitectureRegistry, architecture_registry
 
 from core.architectures.transformer import TransformerArchitecture
 from core.architectures.rnn import RNNArchitecture
 from core.architectures.lstm import LSTMArchitecture
 from core.architectures.gru import GRUArchitecture
 from core.architectures.mamba import MambaArchitecture
+from core.architectures.moe import MoEArchitecture
+from core.architectures.cnn import CNNArchitecture
+from core.architectures.gnn import GNNArchitecture
 
 
 BUILTIN_ARCHITECTURES = (
@@ -13,6 +16,9 @@ BUILTIN_ARCHITECTURES = (
     LSTMArchitecture,
     GRUArchitecture,
     MambaArchitecture,
+    MoEArchitecture,
+    CNNArchitecture,
+    GNNArchitecture,
 )
 
 

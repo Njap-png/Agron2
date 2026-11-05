@@ -1,4 +1,4 @@
-﻿from typing import Optional
+from typing import Optional
 
 import torch
 from torch import nn
@@ -30,6 +30,9 @@ class NeuralNetworkCoordinator(nn.Module):
         "lstm": "lstm",
         "gru": "gru",
         "mamba": "mamba",
+        "moe": "moe",
+        "cnn": "cnn",
+        "gnn": "gnn",
     }
 
     def __init__(
@@ -88,7 +91,9 @@ class NeuralNetworkCoordinator(nn.Module):
                 self.vocab_size,
                 bias=False,
             )
-            for name in ("rnn", "lstm", "gru", "mamba")
+            for name in (
+                "rnn", "lstm", "gru", "mamba", "moe", "cnn", "gnn"
+            )
         })
 
         # Shared vocabulary prediction head for collaborative representations.
@@ -115,18 +120,9 @@ class NeuralNetworkCoordinator(nn.Module):
     def available_architectures(self) -> list[str]:
         return list(self.encoders.keys())
 
-    def encode(
-        self,
-        token_ids: torch.Tensor,
-        mode: Optional[str] = None,
-        specialist: Optional[str] = None,
-    ) -> torch.Tensor:
-        selected_mode = mode or self.mode
-
-        if selected_mode not in self.SUPPORTED_MODES:
-            raise ValueError(
-                f"Unsupported operation mode: {selected_mode}"
-            )
+    def _validate_input(self, token_ids: torch.Tensor) -> None:
+        if not isinstance(token_ids, torch.Tensor):
+            raise TypeError("token_ids must be a PyTorch tensor.")
 
         if token_ids.ndim != 2:
             raise ValueError(
@@ -141,7 +137,24 @@ class NeuralNetworkCoordinator(nn.Module):
                 f"Input exceeds context length {self.context_length}."
             )
 
-        if selected_mode == "specialist":
+    def _encode_with_auxiliary(
+        self,
+        token_ids: torch.Tensor,
+        mode: str,
+        specialist: Optional[str] = None,
+    ) -> tuple[torch.Tensor, Optional[torch.Tensor]]:
+        """
+        Encode tokens and preserve any architecture-specific auxiliary loss.
+        """
+
+        self._validate_input(token_ids)
+
+        if mode not in self.SUPPORTED_MODES:
+            raise ValueError(f"Unsupported operation mode: {mode}")
+
+        auxiliary_loss = None
+
+        if mode == "specialist":
             name = specialist or self.default_specialist
 
             if name not in self.encoders:
@@ -149,14 +162,46 @@ class NeuralNetworkCoordinator(nn.Module):
                     f"Unknown specialist architecture: {name}"
                 )
 
-            return self.encoders[name].encode(token_ids)
+            encoder = self.encoders[name]
 
-        representations = {
-            name: encoder.encode(token_ids)
-            for name, encoder in self.encoders.items()
-        }
+            if name == "moe":
+                result = encoder.forward_with_auxiliary(token_ids)
+                hidden_states = result["hidden_states"]
+                auxiliary_loss = result["auxiliary_loss"]
+            else:
+                hidden_states = encoder.encode(token_ids)
 
-        return self.fusion(representations)
+            return hidden_states, auxiliary_loss
+
+        representations = {}
+
+        for name, encoder in self.encoders.items():
+            if name == "moe":
+                result = encoder.forward_with_auxiliary(token_ids)
+                representations[name] = result["hidden_states"]
+                auxiliary_loss = result["auxiliary_loss"]
+            else:
+                representations[name] = encoder.encode(token_ids)
+
+        hidden_states = self.fusion(representations)
+
+        return hidden_states, auxiliary_loss
+
+    def encode(
+        self,
+        token_ids: torch.Tensor,
+        mode: Optional[str] = None,
+        specialist: Optional[str] = None,
+    ) -> torch.Tensor:
+        selected_mode = mode or self.mode
+
+        hidden_states, _ = self._encode_with_auxiliary(
+            token_ids,
+            mode=selected_mode,
+            specialist=specialist,
+        )
+
+        return hidden_states
 
     def forward(
         self,
@@ -166,7 +211,7 @@ class NeuralNetworkCoordinator(nn.Module):
     ) -> ModelOutput:
         selected_mode = mode or self.mode
 
-        hidden_states = self.encode(
+        hidden_states, auxiliary_loss = self._encode_with_auxiliary(
             token_ids,
             mode=selected_mode,
             specialist=specialist,
@@ -189,6 +234,7 @@ class NeuralNetworkCoordinator(nn.Module):
         return ModelOutput(
             logits=logits,
             hidden_states=hidden_states,
+            auxiliary_loss=auxiliary_loss,
         )
 
     def count_parameters(self) -> int:

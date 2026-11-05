@@ -1,4 +1,3 @@
-
 from abc import ABC, abstractmethod
 from typing import Any, Optional
 
@@ -102,7 +101,8 @@ class ModelOutput:
     def __init__(
         self,
         logits: torch.Tensor,
-        hidden_states: Optional[torch.Tensor] = None
+        hidden_states: Optional[torch.Tensor] = None,
+        auxiliary_loss: Optional[torch.Tensor] = None,
     ):
         if not isinstance(logits, torch.Tensor):
             raise TypeError("logits must be a PyTorch tensor.")
@@ -112,13 +112,30 @@ class ModelOutput:
                 "logits must have shape [batch, sequence, vocabulary]."
             )
 
+        if hidden_states is not None:
+            if not isinstance(hidden_states, torch.Tensor):
+                raise TypeError("hidden_states must be a PyTorch tensor.")
+
+        if auxiliary_loss is not None:
+            if not isinstance(auxiliary_loss, torch.Tensor):
+                raise TypeError(
+                    "auxiliary_loss must be a PyTorch tensor or None."
+                )
+
+            if auxiliary_loss.numel() != 1:
+                raise ValueError(
+                    "auxiliary_loss must contain exactly one element."
+                )
+
         self.logits = logits
         self.hidden_states = hidden_states
+        self.auxiliary_loss = auxiliary_loss
 
     def to_dict(self) -> dict[str, Optional[torch.Tensor]]:
         return {
             "logits": self.logits,
             "hidden_states": self.hidden_states,
+            "auxiliary_loss": self.auxiliary_loss,
         }
 
 
@@ -142,6 +159,7 @@ class SequenceEncoderInterface(ABC):
     def output_dimension(self) -> int:
         """Return the hidden representation dimension."""
         raise NotImplementedError
+
 
 class LearningAlgorithmInterface(ABC):
     """Common interface for algorithms that train or adapt neural models."""
