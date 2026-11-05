@@ -317,3 +317,109 @@ def test_checkpoint_rejects_incompatible_architecture(tmp_path):
 
     with pytest.raises(ValueError, match="architecture"):
         GANCheckpointManager.load(different_runner, path)
+
+
+def test_checkpoint_saves_advanced_evaluation_history(tmp_path):
+    runner = create_runner()
+    runner.advanced_evaluation_history = [
+        {
+            "epoch": 1.0,
+            "frechet_feature_distance": 0.75,
+        }
+    ]
+
+    path = tmp_path / "gan.pt"
+    GANCheckpointManager.save(runner, path)
+
+    checkpoint = torch.load(
+        path,
+        map_location="cpu",
+        weights_only=True,
+    )
+
+    assert checkpoint["advanced_evaluation_history"] == (
+        runner.advanced_evaluation_history
+    )
+
+
+def test_checkpoint_restores_advanced_evaluation_history(tmp_path):
+    original = create_runner()
+    original.advanced_evaluation_history = [
+        {
+            "epoch": 1.0,
+            "frechet_feature_distance": 0.75,
+        },
+        {
+            "epoch": 2.0,
+            "frechet_feature_distance": 0.42,
+        },
+    ]
+
+    path = tmp_path / "gan.pt"
+    GANCheckpointManager.save(original, path)
+
+    restored = create_runner()
+    GANCheckpointManager.load(restored, path)
+
+    assert (
+        restored.advanced_evaluation_history
+        == original.advanced_evaluation_history
+    )
+
+
+@pytest.mark.parametrize(
+    "invalid_history",
+    [
+        [{"epoch": 0, "frechet_feature_distance": 0.5}],
+        [{"epoch": 1, "frechet_feature_distance": -0.5}],
+        [{"epoch": 1, "frechet_feature_distance": float("nan")}],
+        [{"epoch": 1, "frechet_feature_distance": float("inf")}],
+        [{"epoch": 1, "frechet_feature_distance": True}],
+        [{"epoch": 1}],
+        [{"epoch": 1, "frechet_feature_distance": 0.5, "extra": 1}],
+    ],
+)
+def test_checkpoint_rejects_invalid_advanced_evaluation_history(
+    tmp_path,
+    invalid_history,
+):
+    runner = create_runner()
+    path = tmp_path / "gan.pt"
+
+    GANCheckpointManager.save(runner, path)
+
+    checkpoint = torch.load(
+        path,
+        map_location="cpu",
+        weights_only=True,
+    )
+    checkpoint["advanced_evaluation_history"] = invalid_history
+    torch.save(checkpoint, path)
+
+    with pytest.raises(ValueError, match="advanced_evaluation_history"):
+        GANCheckpointManager.load(create_runner(), path)
+
+
+def test_checkpoint_restores_advanced_evaluation_history(tmp_path):
+    original = create_runner()
+    original.advanced_evaluation_history = [
+        {
+            "epoch": 1.0,
+            "frechet_feature_distance": 0.125,
+        },
+        {
+            "epoch": 2.0,
+            "frechet_feature_distance": 0.087,
+        },
+    ]
+
+    path = tmp_path / "gan_advanced.pt"
+    GANCheckpointManager.save(original, path)
+
+    restored = create_runner()
+    GANCheckpointManager.load(restored, path)
+
+    assert (
+        restored.advanced_evaluation_history
+        == original.advanced_evaluation_history
+    )

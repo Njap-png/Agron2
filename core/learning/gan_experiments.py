@@ -219,6 +219,105 @@ class GANExperimentComparator:
         return results
 
     @classmethod
+    def _read_advanced_evaluation(cls, name, csv_path):
+        if not isinstance(name, str) or not name.strip():
+            raise ValueError("experiment name must be a non-empty string")
+
+        if not isinstance(csv_path, (str, Path)):
+            raise TypeError("advanced evaluation CSV path must be a filesystem path")
+
+        path = Path(csv_path)
+
+        if not path.is_file():
+            raise FileNotFoundError(
+                f"Advanced evaluation CSV not found for '{name}': {path}"
+            )
+
+        history = []
+
+        with path.open("r", newline="", encoding="utf-8") as file:
+            reader = csv.DictReader(file)
+            required_fields = {"epoch", "frechet_feature_distance"}
+
+            if reader.fieldnames is None:
+                raise ValueError(
+                    f"Advanced evaluation experiment '{name}' has no CSV header"
+                )
+
+            missing = required_fields - set(reader.fieldnames)
+
+            if missing:
+                raise ValueError(
+                    f"Advanced evaluation experiment '{name}' is missing fields: "
+                    f"{sorted(missing)}"
+                )
+
+            for row_number, row in enumerate(reader, start=2):
+                try:
+                    epoch = float(row["epoch"])
+                    distance = float(row["frechet_feature_distance"])
+                except (TypeError, ValueError):
+                    raise ValueError(
+                        f"Invalid advanced evaluation metric in experiment "
+                        f"'{name}', row {row_number}"
+                    ) from None
+
+                if not math.isfinite(epoch) or not epoch.is_integer() or epoch <= 0:
+                    raise ValueError(
+                        f"Epoch must be a positive integer in advanced "
+                        f"evaluation experiment '{name}', row {row_number}"
+                    )
+
+                if not math.isfinite(distance) or distance < 0:
+                    raise ValueError(
+                        f"Fréchet feature distance must be finite and "
+                        f"non-negative in experiment '{name}', row {row_number}"
+                    )
+
+                history.append({
+                    "epoch": epoch,
+                    "frechet_feature_distance": distance,
+                })
+
+        if not history:
+            raise ValueError(
+                f"Advanced evaluation experiment '{name}' has no evaluation history"
+            )
+
+        return history
+    @classmethod
+    def compare_advanced_evaluations(cls, advanced_evaluation_experiments):
+        """Compare advanced evaluation CSVs supplied as {name: CSV path}."""
+        if not isinstance(advanced_evaluation_experiments, Mapping):
+            raise TypeError(
+                "advanced_evaluation_experiments must be a mapping "
+                "of names to CSV paths"
+            )
+
+        if len(advanced_evaluation_experiments) < 2:
+            raise ValueError(
+                "At least two advanced evaluation experiments are required"
+            )
+
+        results = {}
+
+        for name, csv_path in advanced_evaluation_experiments.items():
+            history = cls._read_advanced_evaluation(name, csv_path)
+            final = history[-1]
+
+            results[name] = {
+                "evaluation_count": len(history),
+                "final_epoch": int(final["epoch"]),
+                "final_frechet_feature_distance": (
+                    final["frechet_feature_distance"]
+                ),
+                "best_frechet_feature_distance": min(
+                    item["frechet_feature_distance"] for item in history
+                ),
+            }
+
+        return results
+    @classmethod
     def compare_evaluations(cls, evaluation_experiments):
         """Compare evaluation CSVs supplied as {name: CSV path}."""
         if not isinstance(evaluation_experiments, Mapping):
@@ -286,6 +385,57 @@ class GANExperimentComparator:
             ),
         }
 
+    @staticmethod
+    def advanced_evaluation_rankings(results):
+        """Rank advanced GAN evaluations by final and best Fréchet distance."""
+        if not isinstance(results, Mapping) or len(results) < 2:
+            raise ValueError(
+                "At least two advanced evaluation results are required"
+            )
+
+        required = {
+            "final_frechet_feature_distance",
+            "best_frechet_feature_distance",
+        }
+
+        for name, metrics in results.items():
+            if not isinstance(metrics, Mapping):
+                raise TypeError(
+                    f"Advanced evaluation results for '{name}' must be a mapping"
+                )
+
+            if not required.issubset(metrics):
+                raise ValueError(
+                    f"Advanced evaluation results for '{name}' are incomplete"
+                )
+
+            for field in required:
+                value = metrics[field]
+
+                if (
+                    isinstance(value, bool)
+                    or not isinstance(value, (int, float))
+                    or not math.isfinite(value)
+                    or value < 0
+                ):
+                    raise ValueError(
+                        f"{field} for '{name}' must be finite and non-negative"
+                    )
+
+        return {
+            "final_distance": sorted(
+                results,
+                key=lambda name: results[name][
+                    "final_frechet_feature_distance"
+                ],
+            ),
+            "best_distance": sorted(
+                results,
+                key=lambda name: results[name][
+                    "best_frechet_feature_distance"
+                ],
+            ),
+        }
     @staticmethod
     def evaluation_rankings(results):
         """Rank feature-distribution diagnostics independently."""

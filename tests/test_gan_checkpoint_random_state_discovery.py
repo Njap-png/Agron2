@@ -40,6 +40,11 @@ class TestGANCheckpointRandomStateDiscovery(unittest.TestCase):
         checkpoint["random_states"] = value
         torch.save(checkpoint, path)
 
+    def corrupt_advanced_history(self, path, value):
+        checkpoint = torch.load(path, map_location="cpu", weights_only=True)
+        checkpoint["advanced_evaluation_history"] = value
+        torch.save(checkpoint, path)
+
     def test_skips_corrupt_newest_and_finds_previous_valid_checkpoint(self):
         older = self.make_checkpoint("older.pt")
         newer = self.make_checkpoint("newer.pt")
@@ -64,6 +69,34 @@ class TestGANCheckpointRandomStateDiscovery(unittest.TestCase):
         torch.save(saved, checkpoint)
 
         self.assertEqual(GANCheckpointManager.find_latest(self.directory), checkpoint)
+
+    def test_skips_checkpoint_with_corrupt_advanced_history(self):
+        older = self.make_checkpoint("older.pt")
+        newer = self.make_checkpoint("newer.pt")
+
+        self.corrupt_advanced_history(
+            newer,
+            [{"epoch": 1, "frechet_feature_distance": -1.0}],
+        )
+
+        os.utime(older, (1000000000, 1000000000))
+        os.utime(newer, (1000000001, 1000000001))
+
+        self.assertEqual(
+            GANCheckpointManager.find_latest(self.directory),
+            older,
+        )
+
+    def test_accepts_legacy_checkpoint_without_advanced_history(self):
+        checkpoint = self.make_checkpoint("legacy.pt")
+        saved = torch.load(checkpoint, map_location="cpu", weights_only=True)
+        saved.pop("advanced_evaluation_history")
+        torch.save(saved, checkpoint)
+
+        self.assertEqual(
+            GANCheckpointManager.find_latest(self.directory),
+            checkpoint,
+        )
 
 
 if __name__ == "__main__":

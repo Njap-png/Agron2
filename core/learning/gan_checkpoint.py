@@ -199,6 +199,7 @@ class GANCheckpointManager:
             "trainer_steps": trainer.steps,
             "history": runner.history,
             "evaluation_history": runner.evaluation_history,
+            "advanced_evaluation_history": runner.advanced_evaluation_history,
             "early_stopping_state": (
                 runner.early_stopping.state_dict()
                 if runner.early_stopping is not None
@@ -268,6 +269,7 @@ class GANCheckpointManager:
         steps = checkpoint["trainer_steps"]
         history = checkpoint["history"]
         evaluation_history = checkpoint.get("evaluation_history", [])
+        advanced_evaluation_history = checkpoint.get("advanced_evaluation_history", [])
         early_stopping_state = checkpoint.get("early_stopping_state")
 
         if isinstance(steps, bool) or not isinstance(steps, int) or steps < 0:
@@ -291,6 +293,8 @@ class GANCheckpointManager:
 
         if not cls._valid_evaluation_history(evaluation_history):
             raise ValueError("Checkpoint evaluation_history is invalid")
+        if not cls._valid_advanced_evaluation_history(advanced_evaluation_history):
+            raise ValueError("Checkpoint advanced_evaluation_history is invalid")
         if not cls._valid_early_stopping_state(early_stopping_state):
             raise ValueError("Checkpoint early_stopping_state is invalid")
 
@@ -310,6 +314,10 @@ class GANCheckpointManager:
         runner.evaluation_history = [
             {key: float(value) for key, value in entry.items()}
             for entry in evaluation_history
+        ]
+        runner.advanced_evaluation_history = [
+            {key: float(value) for key, value in entry.items()}
+            for entry in advanced_evaluation_history
         ]
         if early_stopping_state is not None:
             if runner.early_stopping is None:
@@ -432,6 +440,10 @@ class GANCheckpointManager:
                     checkpoint.get("evaluation_history", [])
                 ):
                     continue
+                if not cls._valid_advanced_evaluation_history(
+                    checkpoint.get("advanced_evaluation_history", [])
+                ):
+                    continue
                 if not cls._valid_early_stopping_state(
                     checkpoint.get("early_stopping_state")
                 ):
@@ -513,3 +525,42 @@ class GANCheckpointManager:
             latest_path,
             map_location=map_location,
         )
+
+    @classmethod
+    def _valid_advanced_evaluation_history(cls, history):
+        if not isinstance(history, list):
+            return False
+
+        required_fields = {
+            "epoch",
+            "frechet_feature_distance",
+        }
+
+        for entry in history:
+            if not isinstance(entry, dict):
+                return False
+
+            if set(entry) != required_fields:
+                return False
+
+            epoch = entry["epoch"]
+            distance = entry["frechet_feature_distance"]
+
+            if (
+                isinstance(epoch, bool)
+                or not isinstance(epoch, (int, float))
+                or not np.isfinite(epoch)
+                or epoch <= 0
+                or not float(epoch).is_integer()
+            ):
+                return False
+
+            if (
+                isinstance(distance, bool)
+                or not isinstance(distance, (int, float))
+                or not np.isfinite(distance)
+                or distance < 0
+            ):
+                return False
+
+        return True

@@ -29,6 +29,7 @@ class NeuralNetworkCoordinator(nn.Module):
         "rnn": "rnn",
         "lstm": "lstm",
         "gru": "gru",
+        "mamba": "mamba",
     }
 
     def __init__(
@@ -56,7 +57,9 @@ class NeuralNetworkCoordinator(nn.Module):
                 self.context_length,
             )
         ):
-            raise ValueError("Invalid vocabulary, model or context dimensions.")
+            raise ValueError(
+                "Invalid vocabulary, model or context dimensions."
+            )
 
         self.mode = mode
 
@@ -78,14 +81,14 @@ class NeuralNetworkCoordinator(nn.Module):
             method=fusion_method,
         )
 
-        # Independent vocabulary prediction heads for recurrent specialists.
+        # Independent vocabulary prediction heads for non-Transformer specialists.
         self.specialist_output_heads = nn.ModuleDict({
             name: nn.Linear(
                 self.d_model,
                 self.vocab_size,
                 bias=False,
             )
-            for name in ("rnn", "lstm", "gru")
+            for name in ("rnn", "lstm", "gru", "mamba")
         })
 
         # Shared vocabulary prediction head for collaborative representations.
@@ -121,10 +124,14 @@ class NeuralNetworkCoordinator(nn.Module):
         selected_mode = mode or self.mode
 
         if selected_mode not in self.SUPPORTED_MODES:
-            raise ValueError(f"Unsupported operation mode: {selected_mode}")
+            raise ValueError(
+                f"Unsupported operation mode: {selected_mode}"
+            )
 
         if token_ids.ndim != 2:
-            raise ValueError("token_ids must have shape [batch, sequence].")
+            raise ValueError(
+                "token_ids must have shape [batch, sequence]."
+            )
 
         if token_ids.shape[1] == 0:
             raise ValueError("Input sequence cannot be empty.")
@@ -138,7 +145,9 @@ class NeuralNetworkCoordinator(nn.Module):
             name = specialist or self.default_specialist
 
             if name not in self.encoders:
-                raise ValueError(f"Unknown specialist architecture: {name}")
+                raise ValueError(
+                    f"Unknown specialist architecture: {name}"
+                )
 
             return self.encoders[name].encode(token_ids)
 
@@ -173,7 +182,9 @@ class NeuralNetworkCoordinator(nn.Module):
                     hidden_states
                 )
             else:
-                logits = self.specialist_output_heads[name](hidden_states)
+                logits = self.specialist_output_heads[name](
+                    hidden_states
+                )
 
         return ModelOutput(
             logits=logits,

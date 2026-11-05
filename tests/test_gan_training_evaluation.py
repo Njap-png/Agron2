@@ -210,5 +210,96 @@ class TestGANTrainingEvaluation(unittest.TestCase):
             )
 
 
+
+    def test_advanced_evaluation_exports_separate_csv(self):
+        import tempfile
+        from pathlib import Path
+
+        with tempfile.TemporaryDirectory() as directory:
+            csv_path = Path(directory) / "reports" / "advanced.csv"
+
+            self.runner.fit(
+                self.training_data,
+                epochs=2,
+                batch_size=4,
+                evaluator=self.evaluator,
+                evaluation_data=self.evaluation_data,
+                advanced_evaluation_csv_path=csv_path,
+            )
+
+            self.assertTrue(csv_path.exists())
+
+            with csv_path.open("r", newline="", encoding="utf-8") as file:
+                rows = list(csv.DictReader(file))
+
+            self.assertEqual(len(rows), 2)
+            self.assertEqual([int(row["epoch"]) for row in rows], [1, 2])
+            self.assertIn("frechet_feature_distance", rows[0])
+
+    def test_advanced_evaluation_preserves_standard_history(self):
+        self.runner.fit(
+            self.training_data,
+            epochs=1,
+            batch_size=4,
+            evaluator=self.evaluator,
+            evaluation_data=self.evaluation_data,
+            advanced_evaluation_csv_path="advanced.csv",
+        )
+
+        expected = {
+            "epoch", "real_score_mean", "fake_score_mean",
+            "real_accuracy", "fake_accuracy", "discriminator_accuracy",
+            "feature_mean_l2_distance", "feature_std_l2_distance",
+            "real_feature_std_mean", "fake_feature_std_mean",
+            "feature_diversity_ratio",
+        }
+
+        self.assertEqual(set(self.runner.evaluation_history[0]), expected)
+        self.assertEqual(
+            set(self.runner.advanced_evaluation_history[0]),
+            {"epoch", "frechet_feature_distance"},
+        )
+
+    def test_advanced_evaluation_requires_two_samples(self):
+        with self.assertRaisesRegex(
+            ValueError,
+            "advanced evaluation requires at least two samples",
+        ):
+            self.runner.fit(
+                self.training_data,
+                epochs=1,
+                batch_size=4,
+                evaluator=self.evaluator,
+                evaluation_data=self.evaluation_data[:1],
+                advanced_evaluation_csv_path="advanced.csv",
+            )
+
+    def test_advanced_evaluation_requires_evaluator(self):
+        with self.assertRaisesRegex(
+            ValueError,
+            "evaluator is required for advanced evaluation",
+        ):
+            self.runner.fit(
+                self.training_data,
+                epochs=1,
+                batch_size=4,
+                advanced_evaluation_csv_path="advanced.csv",
+            )
+
+    def test_advanced_evaluation_respects_evaluation_interval(self):
+        self.runner.fit(
+            self.training_data,
+            epochs=5,
+            batch_size=4,
+            evaluator=self.evaluator,
+            evaluation_data=self.evaluation_data,
+            evaluation_interval=2,
+            advanced_evaluation_csv_path="advanced.csv",
+        )
+
+        self.assertEqual(
+            [int(item["epoch"]) for item in self.runner.advanced_evaluation_history],
+            [2, 4],
+        )
 if __name__ == "__main__":
     unittest.main()

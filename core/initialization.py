@@ -4,6 +4,7 @@ from core.architectures.transformer import TransformerArchitecture
 from core.architectures.rnn import RNNArchitecture
 from core.architectures.lstm import LSTMArchitecture
 from core.architectures.gru import GRUArchitecture
+from core.architectures.mamba import MambaArchitecture
 
 
 BUILTIN_ARCHITECTURES = (
@@ -11,6 +12,7 @@ BUILTIN_ARCHITECTURES = (
     RNNArchitecture,
     LSTMArchitecture,
     GRUArchitecture,
+    MambaArchitecture,
 )
 
 

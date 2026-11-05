@@ -16,6 +16,7 @@ class GANTrainingRunner:
         self.trainer = trainer
         self.history: list[dict[str, float]] = []
         self.evaluation_history: list[dict[str, float]] = []
+        self.advanced_evaluation_history: list[dict[str, float]] = []
         self.early_stopping = None
 
     @staticmethod
@@ -42,6 +43,7 @@ class GANTrainingRunner:
         evaluation_data=None,
         evaluation_interval: int = 1,
         evaluation_csv_path=None,
+        advanced_evaluation_csv_path=None,
         early_stopping_metric: str | None = None,
         early_stopping_patience: int = 5,
         early_stopping_min_delta: float = 0.0,
@@ -95,6 +97,7 @@ class GANTrainingRunner:
 
         self._validate_path(checkpoint_path, "checkpoint_path")
         self._validate_path(evaluation_csv_path, "evaluation_csv_path")
+        self._validate_path(advanced_evaluation_csv_path, "advanced_evaluation_csv_path")
         self._validate_path(best_checkpoint_path, "best_checkpoint_path")
 
         if not isinstance(restore_best, bool):
@@ -132,6 +135,14 @@ class GANTrainingRunner:
             if evaluation_data.shape[0] == 0:
                 raise ValueError("evaluation_data must not be empty")
 
+            if (
+                advanced_evaluation_csv_path is not None
+                and evaluation_data.shape[0] < 2
+            ):
+                raise ValueError(
+                    "advanced evaluation requires at least two samples"
+                )
+
             if not evaluation_data.is_floating_point():
                 raise TypeError(
                     "evaluation_data must have a floating-point dtype"
@@ -156,6 +167,11 @@ class GANTrainingRunner:
 
         elif evaluation_csv_path is not None:
             raise ValueError("evaluation_csv_path requires an evaluator")
+
+        elif advanced_evaluation_csv_path is not None:
+            raise ValueError(
+                "evaluator is required for advanced evaluation"
+            )
 
         if early_stopping_metric is not None:
             if evaluator is None:
@@ -302,7 +318,38 @@ class GANTrainingRunner:
                 evaluator is not None
                 and epoch_number % evaluation_interval == 0
             ):
-                evaluation_metrics = evaluator.evaluate(evaluation_data)
+                if advanced_evaluation_csv_path is not None:
+                    advanced_metrics = evaluator.evaluate_with_frechet(
+                        evaluation_data
+                    )
+
+                    evaluation_metrics = {
+                        key: value
+                        for key, value in advanced_metrics.items()
+                        if key != "frechet_feature_distance"
+                    }
+
+                    advanced_evaluation_entry = {
+                        "epoch": float(epoch_number),
+                        "frechet_feature_distance": (
+                            advanced_metrics["frechet_feature_distance"]
+                        ),
+                    }
+
+                    self.advanced_evaluation_history.append(
+                        advanced_evaluation_entry
+                    )
+
+                    from core.learning.gan_advanced_evaluation_history import (
+                        GANAdvancedEvaluationHistoryExporter,
+                    )
+
+                    GANAdvancedEvaluationHistoryExporter.export(
+                        self.advanced_evaluation_history,
+                        advanced_evaluation_csv_path,
+                    )
+                else:
+                    evaluation_metrics = evaluator.evaluate(evaluation_data)
 
                 evaluation_entry = {
                     "epoch": float(epoch_number),

@@ -1,15 +1,15 @@
-# AGRON 2.0 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â MASTER PROJECT CHECKLIST
+# AGRON 2.0 — MASTER PROJECT CHECKLIST
 
 **Project:** Agron 2.0  
 **Status:** Foundation and repository setup  
-**Main repository:** GitHub ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Agron2
-**Original model:** `teddyoas/Agron` ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â protected; never overwrite its weights.
+**Main repository:** GitHub — Agron2
+**Original model:** `teddyoas/Agron` — protected; never overwrite its weights.
 
 ## Project mission
 
 Build a new, independent, modular, deep-learning-based AI system that can learn, reason, communicate, write code, conduct research, use tools and improve its own systems through controlled experiments.
 
-## PHASE 1 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Project foundation
+## PHASE 1 — Project foundation
 
 - [x] Create the Agron2 project folder.
 - [x] Initialize Git.
@@ -23,7 +23,7 @@ Build a new, independent, modular, deep-learning-based AI system that can learn,
 - [ ] Commit and push the cleaned project foundation.
 - [ ] Create this master checklist.
 
-## PHASE 2 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Core system
+## PHASE 2 — Core system
 
 - [x] Build the core interfaces.
 - [x] Build the architecture registry.
@@ -35,15 +35,15 @@ Build a new, independent, modular, deep-learning-based AI system that can learn,
 - [ ] Add system logging and error handling.
 - [x] Write automated tests.
 
-## PHASE 3 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Neural architecture modules
+## PHASE 3 — Neural architecture modules
 
 Build each architecture as an independent, replaceable module.
 
-- [x] Transformer ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â first language-model architecture.
+- [x] Transformer — first language-model architecture.
 - [x] RNN.
 - [x] LSTM.
 - [x] GRU.
-- [ ] Mamba / state-space models.
+- [x] Mamba / state-space models - implemented, integrated and tested.
 - [ ] Mixture of Experts.
 - [ ] CNN.
 - [ ] Graph Neural Networks.
@@ -51,7 +51,7 @@ Build each architecture as an independent, replaceable module.
 - [ ] Diffusion models.
 - [ ] Experimental hybrid architectures.
 
-## PHASE 4 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Algorithm library
+## PHASE 4 — Algorithm library
 
 Create a modular registry so algorithms can be tested and selected according to the task.
 
@@ -76,7 +76,7 @@ Create a modular registry so algorithms can be tested and selected according to 
 - [ ] Statistical and numerical methods.
 - [ ] Training optimization techniques.
 
-## PHASE 5 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Agron language model
+## PHASE 5 — Agron language model
 
 - [ ] Design the new tokenizer.
 - [ ] Train the tokenizer.
@@ -92,7 +92,7 @@ Create a modular registry so algorithms can be tested and selected according to 
 - [ ] Evaluate mathematics and reasoning.
 - [ ] Evaluate programming and cybersecurity knowledge.
 
-## PHASE 6 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Training infrastructure
+## PHASE 6 — Training infrastructure
 
 - [ ] Build the dataset pipeline.
 - [ ] Build data cleaning and validation.
@@ -115,7 +115,7 @@ Create a modular registry so algorithms can be tested and selected according to 
 - [ ] Test recovery after a disconnected session.
 - [ ] Record experiments and training results.
 
-## PHASE 7 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Persistent memory
+## PHASE 7 — Persistent memory
 
 - [ ] Implement working memory.
 - [ ] Implement long-term memory.
@@ -126,7 +126,7 @@ Create a modular registry so algorithms can be tested and selected according to 
 - [ ] Implement memory updates and organization.
 - [ ] Test memory across separate sessions.
 
-## PHASE 8 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Autonomous agents
+## PHASE 8 — Autonomous agents
 
 - [ ] Build the Executive Controller.
 - [ ] Build the planning agent.
@@ -140,7 +140,7 @@ Create a modular registry so algorithms can be tested and selected according to 
 - [ ] Implement tool-use permissions.
 - [ ] Test multi-step autonomous tasks.
 
-## PHASE 9 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â ARIE: Agron Recursive Improvement Engine
+## PHASE 9 — ARIE: Agron Recursive Improvement Engine
 
 - [ ] Implement system inspection.
 - [ ] Detect model and software weaknesses.
@@ -155,7 +155,7 @@ Create a modular registry so algorithms can be tested and selected according to 
 - [ ] Implement rollback.
 - [ ] Protect stable releases and original weights.
 
-## PHASE 10 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Security and autonomy
+## PHASE 10 — Security and autonomy
 
 - [ ] Implement sandbox execution.
 - [ ] Implement permission controls.
@@ -167,7 +167,7 @@ Create a modular registry so algorithms can be tested and selected according to 
 - [ ] Test autonomous behavior safely.
 - [ ] Verify that experiments cannot overwrite protected releases.
 
-## PHASE 11 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Evaluation and improvement
+## PHASE 11 — Evaluation and improvement
 
 - [ ] Create an evaluation framework.
 - [ ] Create an English conversation benchmark.
@@ -180,7 +180,7 @@ Create a modular registry so algorithms can be tested and selected according to 
 - [ ] Compare new versions against previous versions.
 - [ ] Publish experiment reports.
 
-## PHASE 12 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Deployment and Hugging Face
+## PHASE 12 — Deployment and Hugging Face
 
 - [ ] Complete the first working Agron 2.0 model.
 - [ ] Complete the first successful training run.
@@ -193,7 +193,7 @@ Create a modular registry so algorithms can be tested and selected according to 
 - [ ] Test downloading and running the model.
 - [ ] Keep the original Agron repository untouched.
 
-## PHASE 13 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Long-term development
+## PHASE 13 — Long-term development
 
 - [ ] Improve language ability.
 - [ ] Improve reasoning.
@@ -287,7 +287,7 @@ Model training has not started.
 
 
 
-## PYTHON FUNCTIONAL TESTING ? INITIAL MILESTONE
+## PYTHON FUNCTIONAL TESTING — INITIAL MILESTONE
 - [x] Tested rectangle coordinate conversion.
 - [x] Tested image boundary clipping.
 - [x] Tested face-distance calculations and edge cases.
@@ -478,7 +478,7 @@ Limitations:
 - No real dataset training has been performed.
 - No GPU training has started.
 
-## UNSUPERVISED LEARNING ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â CLUSTERING MILESTONE
+## UNSUPERVISED LEARNING — CLUSTERING MILESTONE
 
 Status: IMPLEMENTED AND TESTED
 
@@ -504,7 +504,7 @@ Limitations:
 - No model training or GPU training has started.
 - Autoencoders, representation learning, and anomaly detection remain pending.
 
-## UNSUPERVISED LEARNING ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â AUTOENCODER MILESTONE
+## UNSUPERVISED LEARNING — AUTOENCODER MILESTONE
 
 Status: IMPLEMENTED AND TESTED
 
@@ -529,7 +529,7 @@ Limitations:
 - No GPU training has started.
 - Variational autoencoders (VAE), representation learning, and anomaly detection remain pending.
 
-## UNSUPERVISED LEARNING ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â REPRESENTATION LEARNING MILESTONE
+## UNSUPERVISED LEARNING — REPRESENTATION LEARNING MILESTONE
 
 Status: IMPLEMENTED AND TESTED
 
@@ -1001,12 +1001,85 @@ Limitations:
 - [x] Evaluation comparison and existing comparator tests passed: 38.
 - [x] Full regression suite passed: 507 passed, 1 skipped.
 
-Limitations:
-- Evaluation rankings are diagnostic, not definitive measures of GAN quality.
-- No real-data or GPU training has been performed.
 - [x] Integrate GANEvaluator into GANTrainingRunner.
 - [x] Support configurable evaluation intervals.
 - [x] Export evaluation history during training.
 - [x] Preserve evaluation history in checkpoints.
 - [x] Verify evaluation integration tests: 9 passed.
 - [x] Full regression suite: 520 passed, 1 skipped.
+
+Limitations:
+- Evaluation rankings are diagnostic, not definitive measures of GAN quality.
+- No real-data or GPU training has been performed.
+
+## GAN Early Stopping and Best-Checkpoint Recovery
+
+- [x] Support feature-mean, feature-standard-deviation, and diversity monitoring.
+- [x] Configure early-stopping patience and minimum improvement.
+- [x] Stop training after the configured number of evaluations without improvement.
+- [x] Save the best checkpoint separately from the latest checkpoint.
+- [x] Preserve early-stopping state in checkpoints.
+- [x] Resume early-stopping progress after checkpoint recovery.
+- [x] Support optional restoration of the best complete checkpoint.
+- [x] Keep best-checkpoint restoration disabled by default.
+- [x] Verify early-stopping integration tests passed.
+- [x] Full regression suite: 544 passed, 1 skipped.
+
+Limitations:
+- Early-stopping metrics are basic feature-space diagnostics, not definitive measures of GAN quality.
+- No real-data or GPU training has been performed.
+
+## GAN Fréchet Feature Evaluation and Advanced Experiment Comparison
+
+- [x] Extract intermediate learned features from the GAN discriminator.
+- [x] Calculate covariance matrices from real and generated features.
+- [x] Implement positive-semidefinite matrix square roots.
+- [x] Calculate Fréchet feature distance between real and generated features.
+- [x] Preserve the original ten GAN evaluation metrics.
+- [x] Add advanced evaluation without changing the original evaluator interface.
+- [x] Export Fréchet feature distances to a separate advanced evaluation CSV.
+- [x] Preserve advanced evaluation history in GAN checkpoints.
+- [x] Restore advanced evaluation history when resuming training.
+- [x] Integrate advanced evaluation into GANTrainingRunner.
+- [x] Support configurable evaluation intervals.
+- [x] Validate advanced evaluation CSV data.
+- [x] Compare multiple advanced evaluation histories.
+- [x] Report final and best Fréchet feature distances.
+- [x] Rank experiments by final Fréchet feature distance.
+- [x] Rank experiments by best Fréchet feature distance.
+- [x] Preserve existing GAN training and evaluation comparison functionality.
+- [x] Advanced evaluation exporter and existing exporter tests passed: 38.
+- [x] Focused GAN evaluation, checkpoint and training tests passed: 100 passed, 2 subtests.
+- [x] Advanced evaluation comparison and existing comparison tests passed: 51.
+- [x] Full project regression suite passed after advanced comparison changes.
+
+Limitations:
+- Fréchet feature distance uses the GAN discriminator's learned feature space; it is not standard image FID.
+- Evaluation rankings are diagnostic and do not prove generated sample quality.
+- No real-data or GPU training has been performed.
+
+## Mamba / Selective State-Space Model Milestone
+
+Status: IMPLEMENTED, INTEGRATED AND TESTED
+
+- [x] Implement the selective state-space scan operation.
+- [x] Implement learnable state-space parameters.
+- [x] Implement Mamba token embeddings.
+- [x] Implement Mamba residual blocks.
+- [x] Implement the complete AgronMamba model.
+- [x] Implement the Mamba architecture adapter.
+- [x] Export all Mamba components through the package interface.
+- [x] Register Mamba in the central built-in architecture registry.
+- [x] Integrate Mamba into the NeuralNetworkCoordinator.
+- [x] Add Mamba specialist output-head support.
+- [x] Verify forward passes, variable sequence lengths and input validation.
+- [x] Verify causal behavior and finite gradient propagation.
+- [x] Verify collaborative execution and all three fusion strategies.
+- [x] Verify existing Transformer, RNN, LSTM and GRU functionality remains intact.
+- [x] Run all focused Mamba implementation and integration tests: 132 passed.
+- [x] Run the complete project regression suite: 749 passed, 1 skipped, 2 subtests passed.
+
+Limitations:
+- Mamba architecture implementation and integration have been tested, but Agron language-model training has not started.
+- No GPU training or real-data training has been performed for this milestone.
+- GitHub commit and push are pending.
