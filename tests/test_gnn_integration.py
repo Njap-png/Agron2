@@ -1,4 +1,4 @@
-﻿import pytest
+import pytest
 import torch
 
 from core.initialization import (
@@ -67,7 +67,7 @@ def test_coordinator_includes_gnn():
     assert "gnn" in coordinator.specialist_output_heads
 
 
-def test_coordinator_exposes_all_eight_architectures():
+def test_coordinator_exposes_all_nine_architectures():
     coordinator = create_coordinator()
 
     expected = {
@@ -79,6 +79,7 @@ def test_coordinator_exposes_all_eight_architectures():
         "moe",
         "cnn",
         "gnn",
+        "rwkv",
     }
 
     assert set(coordinator.available_architectures()) == expected

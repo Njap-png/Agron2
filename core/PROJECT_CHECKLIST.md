@@ -1082,4 +1082,75 @@ Status: IMPLEMENTED, INTEGRATED AND TESTED
 Limitations:
 - Mamba architecture implementation and integration have been tested, but Agron language-model training has not started.
 - No GPU training or real-data training has been performed for this milestone.
-- GitHub commit and push are pending.
+- [x] GitHub commit and push completed (commit 7f2cb6b).
+
+## MoE, CNN and GNN Architecture Milestone
+
+Status: IMPLEMENTED, INTEGRATED, TESTED AND PUSHED TO GITHUB
+
+Completed:
+- [x] Implemented Mixture of Experts (MoE).
+- [x] Implemented token-level Top-K expert routing.
+- [x] Implemented MoE load-balancing auxiliary loss.
+- [x] Implemented Convolutional Neural Network (CNN).
+- [x] Implemented causal convolution blocks.
+- [x] Implemented Graph Neural Network (GNN).
+- [x] Implemented graph convolution and graph attention.
+- [x] Implemented graph pooling.
+- [x] Added explicit graph input support to GNN.
+- [x] Added bidirectional chain graph support for token sequences.
+- [x] Registered MoE, CNN and GNN in the central architecture registry.
+- [x] Integrated all three architectures into NeuralNetworkCoordinator.
+- [x] Added specialist output-head support.
+- [x] Preserved MoE auxiliary loss through coordinator output.
+- [x] Tested specialist and collaborative execution.
+- [x] Tested all collaborative fusion methods.
+- [x] Verified gradient propagation.
+- [x] Verified existing architecture functionality remains intact.
+- [x] Added 20 architecture and integration test files.
+- [x] Ran the complete project regression suite.
+
+Test results:
+- Full regression suite: 1,278 passed, 1 skipped, 2 subtests passed.
+- CNN, GNN and MoE implementation and integration tests passed.
+- GitHub commit: 7f2cb6b.
+- GitHub push to origin/main completed successfully.
+
+Limitations:
+- Architecture implementation and integration are tested, but Agron language-model training has not started.
+- No real dataset training or GPU training has been performed for this milestone.
+- Architecture performance benchmarking remains future work.
+
+
+## RWKV Architecture Milestone
+
+Status: IMPLEMENTED, INTEGRATED AND TESTED
+
+Completed:
+- [x] Implemented RWKV-4-inspired time mixing with a causal weighted key-value recurrence.
+- [x] Implemented RWKV channel mixing.
+- [x] Implemented RWKV residual blocks.
+- [x] Implemented the complete AgronRWKV model.
+- [x] Implemented the RWKV architecture adapter.
+- [x] Exported RWKV components through the package interface.
+- [x] Registered RWKV in the central built-in architecture registry.
+- [x] Integrated RWKV into NeuralNetworkCoordinator.
+- [x] Added RWKV specialist output-head support.
+- [x] Tested forward passes, input validation and sequence limits.
+- [x] Verified finite gradient propagation.
+- [x] Tested collaborative execution and all three fusion strategies.
+- [x] Verified existing architecture functionality remains intact.
+- [x] Updated CNN and GNN integration tests for all nine architectures.
+- [x] Ran the complete project regression suite.
+
+Test results:
+- Full regression suite: 1,420 passed, 1 skipped, 2 subtests passed.
+- Failed tests: 0.
+- Test duration: 13.92 seconds.
+
+Limitations:
+- This is an RWKV-4-inspired implementation, not a verified reference implementation.
+- No real dataset or GPU training has been performed.
+- Architecture performance benchmarking remains outstanding.
+- Agron language-model training has not started.
+- GitHub commit and push for this milestone are pending.

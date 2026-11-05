@@ -1,4 +1,4 @@
-﻿import torch
+import torch
 
 from core.initialization import (
     BUILTIN_ARCHITECTURES,
@@ -13,7 +13,7 @@ def test_gnn_is_registered():
     assert registry.is_registered("gnn")
 
 
-def test_all_eight_builtin_architectures_are_registered():
+def test_all_nine_builtin_architectures_are_registered():
     registry = initialize_architecture_registry()
 
     expected = {
@@ -25,9 +25,10 @@ def test_all_eight_builtin_architectures_are_registered():
         "moe",
         "cnn",
         "gnn",
+        "rwkv",
     }
 
-    assert len(BUILTIN_ARCHITECTURES) == 8
+    assert len(BUILTIN_ARCHITECTURES) == 9
     assert set(registry.list_architectures()) >= expected
 
     for name in expected:
