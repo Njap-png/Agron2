@@ -1288,7 +1288,7 @@ Limitations:
 
 ## DIFFUSION ARCHITECTURE MILESTONE
 
-Status: IMPLEMENTED, REGISTERED AND TESTED - GITHUB PUSH PENDING
+Status: IMPLEMENTED, REGISTERED, TESTED AND PUSHED TO GITHUB
 
 Completed:
 - Implemented a configurable 1D continuous-sequence DDPM framework.
