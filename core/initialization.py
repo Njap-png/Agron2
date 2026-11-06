@@ -18,6 +18,8 @@ from core.architectures.autoencoder import (
     VAEArchitecture,
 )
 
+from core.architectures.hybrid import HybridArchitecture
+
 from core.architectures.sequence_autoencoder import (
     SequenceAutoencoderArchitecture,
     SequenceVAEArchitecture,
@@ -42,6 +44,7 @@ BUILTIN_ARCHITECTURES = (
     VAEArchitecture,
     SequenceAutoencoderArchitecture,
     SequenceVAEArchitecture,
+    HybridArchitecture,
 )
 
 
