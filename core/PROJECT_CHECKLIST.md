@@ -1357,3 +1357,46 @@ Limitations:
 - Generated sample quality and latent representation quality have not been benchmarked.
 - GPU training and performance benchmarking remain pending.
 - GitHub commit and push completed successfully (commit da4a78a).
+## SEQUENCE-NATIVE AUTOENCODER AND VAE MILESTONE
+
+Status: IMPLEMENTED, REGISTERED, TESTED AND PUSHED TO GITHUB
+
+Completed:
+- Added SequenceAutoencoder for continuous feature sequences shaped
+  [batch, sequence_length, input_dim].
+- Added SequenceVAE with learned global mean and log-variance,
+  reparameterization, KL divergence and prior sampling.
+- Used bidirectional Transformer encoder and decoder stacks.
+- Added a global latent bottleneck and position-aware reconstruction.
+- Added variable sequence lengths up to a configurable maximum.
+- Added boolean padding masks, with True representing valid positions.
+- Excluded padded positions from latent pooling and reconstruction loss.
+- Zeroed padded reconstruction positions.
+- Added deterministic VAE evaluation behavior and stochastic training behavior.
+- Added explicit latent prior sampling.
+- Added reconstruction and KL-divergence loss validation.
+- Added configuration validation and registered both architectures
+  in BUILTIN_ARCHITECTURES.
+- Updated registry tests to verify all 17 built-in architectures.
+- Preserved the existing dense Autoencoder and VAE implementations.
+
+Tests:
+- Sequence Autoencoder and VAE unit tests: 113 passed.
+- Focused sequence and registry integration tests: 180 passed.
+- Full project regression suite: 2,373 passed, 1 skipped,
+  2 subtests passed, 0 failed.
+- Full regression suite completed successfully twice.
+- Python compilation and staged whitespace validation passed.
+
+Limitations:
+- Tests use synthetic data; real-world sequence reconstruction quality
+  has not yet been evaluated.
+- The global latent bottleneck may lose information on long sequences.
+- Token-native reconstruction remains a separate future capability.
+- GPU training and performance benchmarking remain pending.
+- PyTorch emits a known nested-tensor performance warning; no test failures
+  are associated with this warning.
+
+GitHub:
+- Implementation committed and pushed successfully.
+- Commit: 6815206
