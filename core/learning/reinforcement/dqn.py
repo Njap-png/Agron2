@@ -12,6 +12,9 @@ from torch import nn
 from core.interfaces import BaseLearningAlgorithmInterface
 from core.learning.reinforcement.dqn_network import DQNNetwork
 from core.learning.reinforcement.replay_buffer import ExperienceReplayBuffer
+from core.learning.reinforcement.prioritized_replay_buffer import (
+    PrioritizedExperienceReplayBuffer,
+)
 from core.learning.reinforcement.transitions import Transition
 
 
@@ -38,6 +41,10 @@ class DQN(BaseLearningAlgorithmInterface):
         target_update_interval: int = 100,
         double_dqn: bool = False,
         dueling: bool = False,
+        prioritized_replay: bool = False,
+        priority_alpha: float = 0.6,
+        priority_beta: float = 0.4,
+        priority_epsilon: float = 1e-6,
         hidden_dims: tuple[int, ...] = (128, 128),
         gradient_clip: float | None = 10.0,
         seed: int | None = None,
@@ -66,6 +73,13 @@ class DQN(BaseLearningAlgorithmInterface):
         if not isinstance(dueling, bool):
             raise TypeError("dueling must be a boolean.")
 
+        if not isinstance(prioritized_replay, bool):
+            raise TypeError("prioritized_replay must be a boolean.")
+
+        self._validate_probability("priority_alpha", priority_alpha)
+        self._validate_probability("priority_beta", priority_beta)
+        self._validate_positive_real("priority_epsilon", priority_epsilon)
+
         if gradient_clip is not None:
             self._validate_positive_real("gradient_clip", gradient_clip)
 
@@ -83,15 +97,28 @@ class DQN(BaseLearningAlgorithmInterface):
         self.target_update_interval = int(target_update_interval)
         self.double_dqn = double_dqn
         self.dueling = dueling
+        self.prioritized_replay = prioritized_replay
+        self.priority_alpha = float(priority_alpha)
+        self.priority_beta = float(priority_beta)
+        self.priority_epsilon = float(priority_epsilon)
         self.hidden_dims = hidden_dims
         self.gradient_clip = (
             None if gradient_clip is None else float(gradient_clip)
         )
 
-        self.replay_buffer = ExperienceReplayBuffer(
-            capacity=int(replay_capacity),
-            seed=None if seed is None else int(seed),
-        )
+        if self.prioritized_replay:
+            self.replay_buffer = PrioritizedExperienceReplayBuffer(
+                capacity=int(replay_capacity),
+                alpha=self.priority_alpha,
+                beta=self.priority_beta,
+                priority_epsilon=self.priority_epsilon,
+                seed=None if seed is None else int(seed),
+            )
+        else:
+            self.replay_buffer = ExperienceReplayBuffer(
+                capacity=int(replay_capacity),
+                seed=None if seed is None else int(seed),
+            )
 
         self._random = random.Random(seed)
         self.online_network: DQNNetwork | None = None
@@ -297,7 +324,7 @@ class DQN(BaseLearningAlgorithmInterface):
         batch_size: int | None = None,
     ) -> dict[str, float] | None:
         """
-        Perform one DQN update from a random replay batch.
+        Perform one DQN update using uniform or prioritized replay.
 
         Returns None when the replay buffer does not contain enough
         transitions to form a complete batch.
@@ -317,7 +344,14 @@ class DQN(BaseLearningAlgorithmInterface):
         assert self.target_network is not None
         assert self.optimizer is not None
 
-        transitions = self.replay_buffer.sample(int(batch_size))
+        if self.prioritized_replay:
+            transitions, replay_indices, importance_weights = (
+                self.replay_buffer.sample(int(batch_size))
+            )
+        else:
+            transitions = self.replay_buffer.sample(int(batch_size))
+            replay_indices = None
+            importance_weights = None
 
         states = torch.stack([item.state for item in transitions])
         actions = torch.tensor(
@@ -368,7 +402,21 @@ class DQN(BaseLearningAlgorithmInterface):
                 * next_q_values
             )
 
-        loss = F.smooth_l1_loss(predicted_q_values, targets)
+        td_errors = targets - predicted_q_values
+        individual_losses = F.smooth_l1_loss(
+            predicted_q_values,
+            targets,
+            reduction="none",
+        )
+
+        if self.prioritized_replay:
+            weights = torch.as_tensor(
+                importance_weights,
+                dtype=individual_losses.dtype,
+            )
+            loss = (individual_losses * weights).mean()
+        else:
+            loss = individual_losses.mean()
 
         if not torch.isfinite(loss).item():
             raise ValueError("DQN produced a non-finite loss.")
@@ -401,6 +449,13 @@ class DQN(BaseLearningAlgorithmInterface):
             )
 
         self.optimizer.step()
+
+        if self.prioritized_replay:
+            self.replay_buffer.update_priorities(
+                replay_indices,
+                td_errors.detach().abs().cpu().tolist(),
+            )
+
         self.update_count += 1
 
         if self.update_count % self.target_update_interval == 0:

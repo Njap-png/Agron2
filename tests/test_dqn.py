@@ -2,6 +2,8 @@
 import torch
 
 from core.learning.reinforcement.dqn import DQN
+from core.learning.reinforcement.replay_buffer import ExperienceReplayBuffer
+from core.learning.reinforcement.prioritized_replay_buffer import PrioritizedExperienceReplayBuffer
 from core.interfaces import BaseLearningAlgorithmInterface
 
 
@@ -504,3 +506,146 @@ def test_double_dueling_dqn_trains_successfully():
 
     assert gradients
     assert all(torch.isfinite(gradient).all() for gradient in gradients)
+
+def test_dqn_uses_uniform_replay_by_default():
+    algorithm = make_dqn()
+
+    assert algorithm.prioritized_replay is False
+    assert isinstance(algorithm.replay_buffer, ExperienceReplayBuffer)
+
+
+def test_dqn_can_enable_prioritized_replay():
+    algorithm = make_dqn(
+        prioritized_replay=True,
+        priority_alpha=0.7,
+        priority_beta=0.5,
+        priority_epsilon=1e-5,
+    )
+
+    assert algorithm.prioritized_replay is True
+    assert isinstance(
+        algorithm.replay_buffer,
+        PrioritizedExperienceReplayBuffer,
+    )
+    assert algorithm.replay_buffer.alpha == pytest.approx(0.7)
+    assert algorithm.replay_buffer.beta == pytest.approx(0.5)
+    assert algorithm.replay_buffer.priority_epsilon == pytest.approx(1e-5)
+
+
+def test_dqn_rejects_non_boolean_prioritized_replay():
+    with pytest.raises(TypeError):
+        DQN(prioritized_replay=1)
+
+
+@pytest.mark.parametrize("option", ["priority_alpha", "priority_beta"])
+@pytest.mark.parametrize("value", [-0.1, 1.1, float("nan"), float("inf")])
+def test_dqn_rejects_invalid_priority_probability(option, value):
+    with pytest.raises(ValueError):
+        DQN(**{option: value})
+
+
+@pytest.mark.parametrize("value", [0, -1, float("nan"), float("inf")])
+def test_dqn_rejects_invalid_priority_epsilon(value):
+    with pytest.raises(ValueError):
+        DQN(priority_epsilon=value)
+
+
+def test_prioritized_dqn_stores_transitions():
+    algorithm = make_dqn(prioritized_replay=True)
+
+    algorithm.remember(
+        [0.0] * 4,
+        0,
+        1.0,
+        [1.0] * 4,
+    )
+
+    assert len(algorithm.replay_buffer) == 1
+    assert algorithm.replay_buffer.total_priority > 0.0
+
+
+def test_prioritized_dqn_trains_with_importance_weights():
+    algorithm = make_dqn(
+        prioritized_replay=True,
+        batch_size=2,
+    )
+
+    for index in range(2):
+        algorithm.remember(
+            [float(index)] * 4,
+            index % 2,
+            float(index + 1),
+            [float(index + 1)] * 4,
+        )
+
+    metrics = algorithm.train_step()
+
+    assert metrics is not None
+    assert torch.isfinite(torch.tensor(metrics["loss"]))
+    assert metrics["updates"] == 1.0
+
+
+def test_prioritized_dqn_updates_priorities_from_td_errors(monkeypatch):
+    algorithm = make_dqn(
+        prioritized_replay=True,
+        batch_size=2,
+    )
+
+    for index in range(2):
+        algorithm.remember(
+            [float(index)] * 4,
+            index % 2,
+            float(index + 1),
+            [float(index + 1)] * 4,
+        )
+
+    original_update = algorithm.replay_buffer.update_priorities
+    captured = {}
+
+    def capture_update(indices, priorities):
+        captured["indices"] = list(indices)
+        captured["priorities"] = list(priorities)
+        original_update(indices, priorities)
+
+    monkeypatch.setattr(
+        algorithm.replay_buffer,
+        "update_priorities",
+        capture_update,
+    )
+
+    metrics = algorithm.train_step()
+
+    assert metrics is not None
+    assert len(captured["indices"]) == 2
+    assert len(captured["priorities"]) == 2
+    assert all(
+        isinstance(priority, float)
+        and torch.isfinite(torch.tensor(priority)).item()
+        and priority >= 0.0
+        for priority in captured["priorities"]
+    )
+
+
+def test_prioritized_double_dueling_dqn_trains_successfully():
+    algorithm = make_dqn(
+        prioritized_replay=True,
+        double_dqn=True,
+        dueling=True,
+        batch_size=2,
+    )
+
+    for index in range(2):
+        algorithm.remember(
+            [float(index)] * 4,
+            index % 2,
+            1.0,
+            [float(index + 1)] * 4,
+        )
+
+    metrics = algorithm.train_step()
+
+    assert metrics is not None
+    assert metrics["loss"] >= 0.0
+    assert metrics["updates"] == 1.0
+    assert algorithm.online_network.dueling is True
+    assert algorithm.target_network.dueling is True
