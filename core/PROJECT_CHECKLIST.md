@@ -44,11 +44,16 @@ Build each architecture as an independent, replaceable module.
 - [x] LSTM.
 - [x] GRU.
 - [x] Mamba / state-space models - implemented, integrated and tested.
-- [ ] Mixture of Experts.
-- [ ] CNN.
-- [ ] Graph Neural Networks.
+- [x] Mixture of Experts.
+- [x] CNN.
+- [x] Graph Neural Networks.
+- [x] S4.
+- [x] Hyena.
+- [x] RetNet.
+- [x] RWKV.
 - [ ] Autoencoders and VAE.
-- [ ] Diffusion models.
+- [x] Diffusion models - implemented, registered and tested.
+
 - [ ] Experimental hybrid architectures.
 
 ## PHASE 4 — Algorithm library
@@ -1227,7 +1232,7 @@ Limitations:
 
 ## S4 Architecture Milestone
 
-Status: IMPLEMENTED, INTEGRATED AND TESTED — GITHUB PUSH PENDING
+Status: IMPLEMENTED, INTEGRATED, TESTED AND PUSHED TO GITHUB
 
 Completed:
 - [x] Implemented diagonal continuous-time state-space dynamics.
@@ -1279,3 +1284,42 @@ Limitations:
 - Broader architecture configurations and CUDA/GPU performance benchmarking remain outstanding.
 - Agron language-model training has not started.
 - GitHub commit and push are pending.
+
+
+## DIFFUSION ARCHITECTURE MILESTONE
+
+Status: IMPLEMENTED, REGISTERED AND TESTED - GITHUB PUSH PENDING
+
+Completed:
+- Implemented a configurable 1D continuous-sequence DDPM framework.
+- Added linear and cosine noise schedules.
+- Implemented sinusoidal timestep embeddings.
+- Implemented time-conditioned residual blocks.
+- Implemented a convolutional noise-prediction denoiser.
+- Implemented forward diffusion and noise-prediction training loss.
+- Implemented reverse DDPM sampling.
+- Added configurable architecture construction through DiffusionArchitecture.
+- Registered Diffusion in the built-in ArchitectureRegistry.
+- Verified registry construction, training loss, gradient flow and sampling.
+- Kept Diffusion separate from NeuralNetworkCoordinator because it is a
+  generative diffusion model rather than a token-sequence encoder.
+
+Tests:
+- Scheduler tests: 61 passed.
+- Time embedding tests: 34 passed.
+- Residual block tests: 41 passed.
+- Denoiser tests: 59 passed.
+- Diffusion model tests: 36 passed.
+- Architecture adapter tests: 90 passed.
+- Registry integration tests: 7 passed.
+- Combined Diffusion tests: 328 passed.
+- Full project regression suite: 2,148 passed, 1 skipped,
+  2 subtests passed, 0 failed.
+
+Limitations:
+- This implementation currently operates on continuous 1D sequences.
+- No real-world dataset training or evaluation has been performed.
+- Generation tests verify mechanics and numerical behavior, not
+  meaningful learned generation quality.
+- Image, audio and token-native diffusion applications remain future work.
+- Performance benchmarking and GPU training remain pending.

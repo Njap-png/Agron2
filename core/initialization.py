@@ -12,6 +12,7 @@ from core.architectures.rwkv import RWKVArchitecture
 from core.architectures.retnet import RetNetArchitecture
 from core.architectures.hyena import HyenaArchitecture
 from core.architectures.s4 import S4Architecture
+from core.architectures.diffusion import DiffusionArchitecture
 
 
 BUILTIN_ARCHITECTURES = (
@@ -27,6 +28,7 @@ BUILTIN_ARCHITECTURES = (
     RetNetArchitecture,
     HyenaArchitecture,
     S4Architecture,
+    DiffusionArchitecture,
 )
 
 
