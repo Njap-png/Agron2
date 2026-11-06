@@ -161,10 +161,14 @@ class SequenceEncoderInterface(ABC):
         raise NotImplementedError
 
 
-class LearningAlgorithmInterface(ABC):
-    """Common interface for algorithms that train or adapt neural models."""
+class BaseLearningAlgorithmInterface(ABC):
+    """Common parent interface for all learning algorithms."""
 
     learning_algorithm_name: str = "base"
+
+
+class LearningAlgorithmInterface(BaseLearningAlgorithmInterface):
+    """Interface for algorithms that train or adapt neural models."""
 
     @abstractmethod
     def train_step(

@@ -1,0 +1,89 @@
+﻿import pytest
+
+from core.learning_registry import LearningAlgorithmRegistry
+from core.learning_initialization import (
+    initialize_builtin_learning_algorithms,
+)
+from core.interfaces import BaseLearningAlgorithmInterface
+from core.learning.reinforcement import QLearning, SARSA
+
+
+@pytest.fixture
+def registry():
+    return initialize_builtin_learning_algorithms(
+        LearningAlgorithmRegistry()
+    )
+
+
+def test_q_learning_inherits_base_learning_interface():
+    assert issubclass(QLearning, BaseLearningAlgorithmInterface)
+
+
+def test_sarsa_inherits_base_learning_interface():
+    assert issubclass(SARSA, BaseLearningAlgorithmInterface)
+
+
+def test_q_learning_is_registered(registry):
+    assert registry.is_registered("q_learning")
+
+
+def test_sarsa_is_registered(registry):
+    assert registry.is_registered("sarsa")
+
+
+def test_registry_builds_q_learning(registry):
+    algorithm = registry.build_algorithm("q_learning")
+
+    assert isinstance(algorithm, QLearning)
+
+
+def test_registry_builds_sarsa(registry):
+    algorithm = registry.build_algorithm("sarsa")
+
+    assert isinstance(algorithm, SARSA)
+
+
+def test_registry_lists_all_builtin_algorithms(registry):
+    assert registry.list_algorithms() == [
+        "q_learning",
+        "sarsa",
+        "self_supervised",
+        "supervised",
+    ]
+
+
+def test_registry_initialization_remains_idempotent():
+    registry = LearningAlgorithmRegistry()
+
+    initialize_builtin_learning_algorithms(registry)
+    initialize_builtin_learning_algorithms(registry)
+
+    assert registry.list_algorithms() == [
+        "q_learning",
+        "sarsa",
+        "self_supervised",
+        "supervised",
+    ]
+
+
+def test_registry_does_not_run_rl_as_neural_training(registry):
+    import torch
+
+    model = torch.nn.Linear(2, 2)
+    optimizer = torch.optim.SGD(model.parameters(), lr=0.01)
+
+    with pytest.raises(TypeError):
+        registry.run_step(
+            "q_learning",
+            model,
+            {},
+            optimizer,
+        )
+
+
+def test_registry_preserves_supervised_training(registry):
+    from core.interfaces import LearningAlgorithmInterface
+
+    algorithm = registry.build_algorithm("supervised")
+
+    assert isinstance(algorithm, LearningAlgorithmInterface)

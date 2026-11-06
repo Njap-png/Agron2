@@ -2,10 +2,13 @@
 
 from torch import nn
 
-from core.interfaces import LearningAlgorithmInterface
+from core.interfaces import (
+    BaseLearningAlgorithmInterface,
+    LearningAlgorithmInterface,
+)
 
 
-LearningAlgorithmBuilder = Callable[[], LearningAlgorithmInterface]
+LearningAlgorithmBuilder = Callable[[], BaseLearningAlgorithmInterface]
 
 
 class LearningAlgorithmRegistry:
@@ -30,10 +33,10 @@ class LearningAlgorithmRegistry:
         if not isinstance(builder, type):
             raise TypeError("Builder must be a learning algorithm class.")
 
-        if not issubclass(builder, LearningAlgorithmInterface):
+        if not issubclass(builder, BaseLearningAlgorithmInterface):
             raise TypeError(
                 "Learning algorithm must inherit "
-                "LearningAlgorithmInterface."
+                "BaseLearningAlgorithmInterface."
             )
 
         if name in self._algorithms:
@@ -43,7 +46,7 @@ class LearningAlgorithmRegistry:
 
         self._algorithms[name] = builder
 
-    def get(self, name: str) -> LearningAlgorithmInterface:
+    def get(self, name: str) -> BaseLearningAlgorithmInterface:
         if not isinstance(name, str):
             raise TypeError("Learning algorithm name must be a string.")
 
@@ -61,7 +64,7 @@ class LearningAlgorithmRegistry:
     def build_algorithm(
         self,
         name: str,
-    ) -> LearningAlgorithmInterface:
+    ) -> BaseLearningAlgorithmInterface:
         return self.get(name)
 
     def run_step(
@@ -75,6 +78,12 @@ class LearningAlgorithmRegistry:
             raise TypeError("model must be a PyTorch nn.Module.")
 
         algorithm = self.get(name)
+
+        if not isinstance(algorithm, LearningAlgorithmInterface):
+            raise TypeError(
+                f"Learning algorithm '{name}' does not support "
+                "neural model training through run_step()."
+            )
 
         return algorithm.train_step(
             model=model,
