@@ -18,6 +18,11 @@ from core.architectures.autoencoder import (
     VAEArchitecture,
 )
 
+from core.architectures.sequence_autoencoder import (
+    SequenceAutoencoderArchitecture,
+    SequenceVAEArchitecture,
+)
+
 
 BUILTIN_ARCHITECTURES = (
     TransformerArchitecture,
@@ -35,6 +40,8 @@ BUILTIN_ARCHITECTURES = (
     DiffusionArchitecture,
     AutoencoderArchitecture,
     VAEArchitecture,
+    SequenceAutoencoderArchitecture,
+    SequenceVAEArchitecture,
 )
 
 
