@@ -65,6 +65,16 @@ Create a modular registry so algorithms can be tested and selected according to 
 - [x] Self-supervised learning.
 - [x] Unsupervised learning.
 - [ ] Reinforcement learning.
+  - [x] Environment interface and transition data structures.
+  - [x] Experience replay buffer with deterministic sampling.
+  - [x] Tabular Q-Learning with epsilon-greedy exploration.
+  - [x] Tabular SARSA with on-policy updates.
+  - [x] Integration with the existing learning algorithm registry.
+  - [ ] Deep Q-Network (DQN), Double DQN and Dueling DQN.
+  - [ ] Policy-gradient methods (REINFORCE).
+  - [ ] Actor-Critic, A2C and PPO.
+  - [ ] Continuous-control algorithms (DDPG, TD3 and SAC).
+  - [ ] Reinforcement learning agents, trainers and evaluation.
 - [ ] Imitation learning.
 - [ ] Contrastive learning.
 - [ ] Curriculum learning.
