@@ -67,7 +67,7 @@ def test_coordinator_includes_gnn():
     assert "gnn" in coordinator.specialist_output_heads
 
 
-def test_coordinator_exposes_all_nine_architectures():
+def test_coordinator_exposes_all_ten_architectures():
     coordinator = create_coordinator()
 
     expected = {
@@ -80,6 +80,7 @@ def test_coordinator_exposes_all_nine_architectures():
         "cnn",
         "gnn",
         "rwkv",
+        "retnet",
     }
 
     assert set(coordinator.available_architectures()) == expected

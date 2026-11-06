@@ -13,7 +13,7 @@ def test_gnn_is_registered():
     assert registry.is_registered("gnn")
 
 
-def test_all_nine_builtin_architectures_are_registered():
+def test_all_ten_builtin_architectures_are_registered():
     registry = initialize_architecture_registry()
 
     expected = {
@@ -26,9 +26,10 @@ def test_all_nine_builtin_architectures_are_registered():
         "cnn",
         "gnn",
         "rwkv",
+        "retnet",
     }
 
-    assert len(BUILTIN_ARCHITECTURES) == 9
+    assert len(BUILTIN_ARCHITECTURES) == 10
     assert set(registry.list_architectures()) >= expected
 
     for name in expected:

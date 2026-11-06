@@ -9,6 +9,7 @@ from core.architectures.moe import MoEArchitecture
 from core.architectures.cnn import CNNArchitecture
 from core.architectures.gnn import GNNArchitecture
 from core.architectures.rwkv import RWKVArchitecture
+from core.architectures.retnet import RetNetArchitecture
 
 
 BUILTIN_ARCHITECTURES = (
@@ -21,6 +22,7 @@ BUILTIN_ARCHITECTURES = (
     CNNArchitecture,
     GNNArchitecture,
     RWKVArchitecture,
+    RetNetArchitecture,
 )
 
 
