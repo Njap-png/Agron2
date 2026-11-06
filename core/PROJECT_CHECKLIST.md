@@ -1191,7 +1191,7 @@ Limitations:
 
 ## Hyena Architecture Milestone
 
-Status: IMPLEMENTED, INTEGRATED AND TESTED - GITHUB PUSH PENDING
+Status: IMPLEMENTED, INTEGRATED, TESTED AND PUSHED TO GITHUB
 
 Completed:
 - [x] Implemented sinusoidal positional features and an implicit filter network.
@@ -1223,4 +1223,4 @@ Limitations:
 - No real dataset or GPU training has been performed.
 - Architecture performance benchmarking remains outstanding.
 - Agron language-model training has not started.
-- GitHub commit and push are pending.
+- GitHub commit and push completed successfully (commit acafe42).
