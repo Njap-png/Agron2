@@ -1060,7 +1060,7 @@ Limitations:
 
 ## Mamba / Selective State-Space Model Milestone
 
-Status: IMPLEMENTED, INTEGRATED AND TESTED - GITHUB PUSH PENDING
+Status: IMPLEMENTED, INTEGRATED, TESTED AND PUSHED
 
 - [x] Implement the selective state-space scan operation.
 - [x] Implement learnable state-space parameters.
@@ -1187,4 +1187,4 @@ Limitations:
 - No real dataset or GPU training has been performed.
 - Architecture performance benchmarking remains outstanding.
 - Agron language-model training has not started.
-- GitHub commit and push are pending.
+- GitHub commit and push completed successfully (commit edf0dbc).
