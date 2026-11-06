@@ -313,3 +313,194 @@ def test_dqn_seeded_action_selection_is_reproducible():
     ]
 
     assert first_actions == second_actions
+
+
+def set_dqn_test_q_values(network, action_values):
+    """Set predictable Q-values independent of the observation."""
+    with torch.no_grad():
+        for parameter in network.parameters():
+            parameter.zero_()
+
+        network.network[-1].bias.copy_(
+            torch.tensor(action_values, dtype=torch.float32)
+        )
+
+
+def test_standard_dqn_remains_the_default():
+    algorithm = make_dqn()
+
+    assert algorithm.double_dqn is False
+
+
+def test_double_dqn_uses_online_selection_and_target_evaluation():
+    algorithm = make_dqn(
+        double_dqn=True,
+        batch_size=1,
+        discount_factor=0.9,
+        target_update_interval=100,
+    )
+
+    set_dqn_test_q_values(algorithm.online_network, [10.0, 0.0])
+    set_dqn_test_q_values(algorithm.target_network, [2.0, 8.0])
+
+    algorithm.remember(
+        [0.0] * 4,
+        0,
+        1.0,
+        [1.0] * 4,
+    )
+
+    metrics = algorithm.train_step()
+
+    # Online chooses action 0; target evaluates action 0 as 2.
+    assert metrics["mean_target"] == pytest.approx(2.8)
+
+
+def test_standard_dqn_still_uses_target_network_maximum():
+    algorithm = make_dqn(
+        double_dqn=False,
+        batch_size=1,
+        discount_factor=0.9,
+        target_update_interval=100,
+    )
+
+    set_dqn_test_q_values(algorithm.online_network, [10.0, 0.0])
+    set_dqn_test_q_values(algorithm.target_network, [2.0, 8.0])
+
+    algorithm.remember(
+        [0.0] * 4,
+        0,
+        1.0,
+        [1.0] * 4,
+    )
+
+    metrics = algorithm.train_step()
+
+    # Standard DQN takes the maximum target-network value: 8.
+    assert metrics["mean_target"] == pytest.approx(8.2)
+
+
+def test_double_dqn_does_not_bootstrap_terminal_transitions():
+    algorithm = make_dqn(
+        double_dqn=True,
+        batch_size=1,
+        discount_factor=0.9,
+        target_update_interval=100,
+    )
+
+    set_dqn_test_q_values(algorithm.online_network, [10.0, 0.0])
+    set_dqn_test_q_values(algorithm.target_network, [2.0, 8.0])
+
+    algorithm.remember(
+        [0.0] * 4,
+        0,
+        1.0,
+        [1.0] * 4,
+        terminated=True,
+    )
+
+    metrics = algorithm.train_step()
+
+    assert metrics["mean_target"] == pytest.approx(1.0)
+
+
+def test_double_dqn_bootstraps_truncated_transitions():
+    algorithm = make_dqn(
+        double_dqn=True,
+        batch_size=1,
+        discount_factor=0.9,
+        target_update_interval=100,
+    )
+
+    set_dqn_test_q_values(algorithm.online_network, [10.0, 0.0])
+    set_dqn_test_q_values(algorithm.target_network, [2.0, 8.0])
+
+    algorithm.remember(
+        [0.0] * 4,
+        0,
+        1.0,
+        [1.0] * 4,
+        terminated=False,
+        truncated=True,
+    )
+
+    metrics = algorithm.train_step()
+
+    assert metrics["mean_target"] == pytest.approx(2.8)
+
+
+def test_dqn_rejects_non_boolean_double_dqn_option():
+    with pytest.raises(TypeError):
+        DQN(double_dqn=1)
+
+
+
+def test_dqn_dueling_is_disabled_by_default():
+    algorithm = make_dqn()
+
+    assert algorithm.dueling is False
+    assert algorithm.online_network.dueling is False
+    assert algorithm.target_network.dueling is False
+
+
+def test_dqn_can_configure_dueling_networks():
+    algorithm = make_dqn(dueling=True)
+
+    assert algorithm.dueling is True
+    assert algorithm.online_network.dueling is True
+    assert algorithm.target_network.dueling is True
+
+
+def test_dqn_dueling_online_and_target_networks_start_identical():
+    algorithm = make_dqn(dueling=True)
+
+    for online, target in zip(
+        algorithm.online_network.parameters(),
+        algorithm.target_network.parameters(),
+    ):
+        assert torch.equal(online, target)
+
+
+def test_dqn_dueling_target_network_parameters_are_frozen():
+    algorithm = make_dqn(dueling=True)
+
+    assert all(
+        not parameter.requires_grad
+        for parameter in algorithm.target_network.parameters()
+    )
+
+
+def test_dqn_rejects_non_boolean_dueling_option():
+    with pytest.raises(TypeError):
+        DQN(dueling=1)
+
+
+def test_double_dueling_dqn_trains_successfully():
+    algorithm = make_dqn(
+        double_dqn=True,
+        dueling=True,
+        batch_size=2,
+    )
+
+    for index in range(2):
+        algorithm.remember(
+            [float(index)] * 4,
+            index % 2,
+            1.0,
+            [float(index + 1)] * 4,
+        )
+
+    metrics = algorithm.train_step()
+
+    assert metrics is not None
+    assert metrics["loss"] >= 0.0
+    assert metrics["updates"] == 1.0
+
+    gradients = [
+        parameter.grad
+        for parameter in algorithm.online_network.parameters()
+        if parameter.grad is not None
+    ]
+
+    assert gradients
+    assert all(torch.isfinite(gradient).all() for gradient in gradients)

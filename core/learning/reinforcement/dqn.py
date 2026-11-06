@@ -36,6 +36,8 @@ class DQN(BaseLearningAlgorithmInterface):
         replay_capacity: int = 10000,
         batch_size: int = 64,
         target_update_interval: int = 100,
+        double_dqn: bool = False,
+        dueling: bool = False,
         hidden_dims: tuple[int, ...] = (128, 128),
         gradient_clip: float | None = 10.0,
         seed: int | None = None,
@@ -58,6 +60,12 @@ class DQN(BaseLearningAlgorithmInterface):
             "target_update_interval", target_update_interval
         )
 
+        if not isinstance(double_dqn, bool):
+            raise TypeError("double_dqn must be a boolean.")
+
+        if not isinstance(dueling, bool):
+            raise TypeError("dueling must be a boolean.")
+
         if gradient_clip is not None:
             self._validate_positive_real("gradient_clip", gradient_clip)
 
@@ -73,6 +81,8 @@ class DQN(BaseLearningAlgorithmInterface):
         self.min_epsilon = float(min_epsilon)
         self.batch_size = int(batch_size)
         self.target_update_interval = int(target_update_interval)
+        self.double_dqn = double_dqn
+        self.dueling = dueling
         self.hidden_dims = hidden_dims
         self.gradient_clip = (
             None if gradient_clip is None else float(gradient_clip)
@@ -156,12 +166,14 @@ class DQN(BaseLearningAlgorithmInterface):
             observation_dim=int(observation_dim),
             action_dim=int(action_dim),
             hidden_dims=self.hidden_dims,
+            dueling=self.dueling,
         )
 
         target = DQNNetwork(
             observation_dim=int(observation_dim),
             action_dim=int(action_dim),
             hidden_dims=self.hidden_dims,
+            dueling=self.dueling,
         )
 
         target.load_state_dict(online.state_dict())
@@ -331,7 +343,23 @@ class DQN(BaseLearningAlgorithmInterface):
         ).squeeze(1)
 
         with torch.no_grad():
-            next_q_values = self.target_network(next_states).max(dim=1).values
+            if self.double_dqn:
+                # Online network selects the best next action.
+                next_actions = self.online_network(next_states).argmax(
+                    dim=1,
+                    keepdim=True,
+                )
+
+                # Target network evaluates the selected actions.
+                next_q_values = self.target_network(next_states).gather(
+                    1,
+                    next_actions,
+                ).squeeze(1)
+            else:
+                # Standard DQN selects and evaluates using the target network.
+                next_q_values = self.target_network(next_states).max(
+                    dim=1
+                ).values
 
             targets = (
                 rewards

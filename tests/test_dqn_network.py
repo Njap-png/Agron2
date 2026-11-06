@@ -126,3 +126,90 @@ def test_network_supports_gradient_propagation():
     assert gradients
     assert all(torch.isfinite(gradient).all() for gradient in gradients)
     assert any(gradient.abs().sum().item() > 0 for gradient in gradients)
+
+
+def test_dueling_network_returns_q_values_for_single_observation():
+    network = DQNNetwork(4, 3, dueling=True)
+
+    output = network(torch.randn(4))
+
+    assert output.shape == (1, 3)
+
+
+def test_dueling_network_returns_q_values_for_batch():
+    network = DQNNetwork(4, 3, dueling=True)
+
+    output = network(torch.randn(8, 4))
+
+    assert output.shape == (8, 3)
+
+
+def test_dueling_network_uses_centered_advantages():
+    network = DQNNetwork(4, 3, hidden_dims=(8,), dueling=True)
+
+    with torch.no_grad():
+        for parameter in network.parameters():
+            parameter.zero_()
+
+        network.value_stream[-1].bias.fill_(5.0)
+        network.advantage_stream[-1].bias.copy_(
+            torch.tensor([1.0, 2.0, 3.0])
+        )
+
+    output = network(torch.zeros(1, 4))
+
+    expected = torch.tensor([[4.0, 5.0, 6.0]])
+
+    assert torch.allclose(output, expected)
+
+
+def test_dueling_network_has_separate_value_and_advantage_streams():
+    network = DQNNetwork(4, 3, dueling=True)
+
+    assert network.value_stream is not None
+    assert network.advantage_stream is not None
+    assert network.value_stream[-1].out_features == 1
+    assert network.advantage_stream[-1].out_features == 3
+
+
+def test_standard_network_does_not_create_dueling_streams():
+    network = DQNNetwork(4, 3)
+
+    assert network.dueling is False
+    assert network.value_stream is None
+    assert network.advantage_stream is None
+
+
+def test_dueling_network_supports_gradient_propagation():
+    network = DQNNetwork(4, 3, dueling=True)
+    observations = torch.randn(5, 4)
+
+    output = network(observations)
+    loss = output.square().mean()
+    loss.backward()
+
+    for module in (
+        network.network,
+        network.value_stream,
+        network.advantage_stream,
+    ):
+        gradients = [
+            parameter.grad
+            for parameter in module.parameters()
+            if parameter.grad is not None
+        ]
+
+        assert gradients
+        assert all(
+            torch.isfinite(gradient).all()
+            for gradient in gradients
+        )
+        assert any(
+            gradient.abs().sum().item() > 0
+            for gradient in gradients
+        )
+
+
+def test_network_rejects_non_boolean_dueling_option():
+    with pytest.raises(TypeError):
+        DQNNetwork(4, 2, dueling=1)

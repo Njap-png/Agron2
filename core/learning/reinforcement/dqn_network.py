@@ -1,4 +1,4 @@
-﻿"""Neural Q-value network for Deep Q-Network reinforcement learning."""
+"""Neural Q-value network for DQN and Dueling DQN reinforcement learning."""
 
 from numbers import Integral
 
@@ -9,6 +9,8 @@ from torch import nn
 class DQNNetwork(nn.Module):
     """
     Fully connected neural network that predicts Q-values for discrete actions.
+
+    Supports standard DQN and optional Dueling DQN architecture.
 
     Input:
         [observation_dimension] or [batch, observation_dimension]
@@ -22,6 +24,7 @@ class DQNNetwork(nn.Module):
         observation_dim: int,
         action_dim: int,
         hidden_dims: tuple[int, ...] = (128, 128),
+        dueling: bool = False,
     ) -> None:
         super().__init__()
 
@@ -47,6 +50,9 @@ class DQNNetwork(nn.Module):
         if not hidden_dims:
             raise ValueError("hidden_dims must contain at least one layer.")
 
+        if not isinstance(dueling, bool):
+            raise TypeError("dueling must be a boolean.")
+
         validated_hidden_dims = []
 
         for dimension in hidden_dims:
@@ -67,6 +73,7 @@ class DQNNetwork(nn.Module):
         self.observation_dim = int(observation_dim)
         self.action_dim = int(action_dim)
         self.hidden_dims = tuple(validated_hidden_dims)
+        self.dueling = dueling
 
         layers: list[nn.Module] = []
         input_dim = self.observation_dim
@@ -76,9 +83,30 @@ class DQNNetwork(nn.Module):
             layers.append(nn.ReLU())
             input_dim = hidden_dim
 
-        layers.append(nn.Linear(input_dim, self.action_dim))
+        if self.dueling:
+            # Shared feature extractor used by both output streams.
+            self.network = nn.Sequential(*layers)
 
-        self.network = nn.Sequential(*layers)
+            # Estimates the value of the current state.
+            self.value_stream = nn.Sequential(
+                nn.Linear(input_dim, input_dim),
+                nn.ReLU(),
+                nn.Linear(input_dim, 1),
+            )
+
+            # Estimates the relative advantage of each action.
+            self.advantage_stream = nn.Sequential(
+                nn.Linear(input_dim, input_dim),
+                nn.ReLU(),
+                nn.Linear(input_dim, self.action_dim),
+            )
+        else:
+            # Preserve the original standard DQN architecture.
+            layers.append(nn.Linear(input_dim, self.action_dim))
+            self.network = nn.Sequential(*layers)
+
+            self.value_stream = None
+            self.advantage_stream = None
 
     def forward(self, observations: torch.Tensor) -> torch.Tensor:
         """Predict Q-values for one observation or a batch."""
@@ -110,4 +138,18 @@ class DQNNetwork(nn.Module):
         if observations.ndim == 1:
             observations = observations.unsqueeze(0)
 
-        return self.network(observations)
+        features = self.network(observations)
+
+        if not self.dueling:
+            return features
+
+        assert self.value_stream is not None
+        assert self.advantage_stream is not None
+
+        state_values = self.value_stream(features)
+        advantages = self.advantage_stream(features)
+
+        # Center advantages so the state value is identifiable.
+        return state_values + (
+            advantages - advantages.mean(dim=1, keepdim=True)
+        )
