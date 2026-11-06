@@ -54,7 +54,7 @@ Build each architecture as an independent, replaceable module.
 - [x] Autoencoders and VAE - implemented, registered and tested.
 - [x] Diffusion models - implemented, registered and tested.
 
-- [ ] Experimental hybrid architectures.
+- [x] Experimental hybrid architectures - implemented, registered and tested (12 specialists, 3 fusion methods).
 
 ## PHASE 4 — Algorithm library
 
