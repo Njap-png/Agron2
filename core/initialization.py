@@ -10,6 +10,7 @@ from core.architectures.cnn import CNNArchitecture
 from core.architectures.gnn import GNNArchitecture
 from core.architectures.rwkv import RWKVArchitecture
 from core.architectures.retnet import RetNetArchitecture
+from core.architectures.hyena import HyenaArchitecture
 
 
 BUILTIN_ARCHITECTURES = (
@@ -23,6 +24,7 @@ BUILTIN_ARCHITECTURES = (
     GNNArchitecture,
     RWKVArchitecture,
     RetNetArchitecture,
+    HyenaArchitecture,
 )
 
 

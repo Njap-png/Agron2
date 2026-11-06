@@ -35,6 +35,7 @@ class NeuralNetworkCoordinator(nn.Module):
         "gnn": "gnn",
         "rwkv": "rwkv",
         "retnet": "retnet",
+        "hyena": "hyena",
     }
 
     def __init__(
@@ -94,7 +95,7 @@ class NeuralNetworkCoordinator(nn.Module):
                 bias=False,
             )
             for name in (
-                "rnn", "lstm", "gru", "mamba", "moe", "cnn", "gnn", "rwkv", "retnet"
+                "rnn", "lstm", "gru", "mamba", "moe", "cnn", "gnn", "rwkv", "retnet", "hyena"
             )
         })
 
