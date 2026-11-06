@@ -51,7 +51,7 @@ Build each architecture as an independent, replaceable module.
 - [x] Hyena.
 - [x] RetNet.
 - [x] RWKV.
-- [ ] Autoencoders and VAE.
+- [x] Autoencoders and VAE - implemented, registered and tested.
 - [x] Diffusion models - implemented, registered and tested.
 
 - [ ] Experimental hybrid architectures.
@@ -507,7 +507,7 @@ Limitations:
 - Tests use synthetic data.
 - No real dataset evaluation has been performed.
 - No model training or GPU training has started.
-- Autoencoders, representation learning, and anomaly detection remain pending.
+- At the time of this clustering milestone, Autoencoders, representation learning, and anomaly detection were still pending; see their subsequent completed milestones.
 
 ## UNSUPERVISED LEARNING — AUTOENCODER MILESTONE
 
@@ -532,7 +532,7 @@ Limitations:
 - Tests use synthetic data.
 - No real dataset evaluation has been performed.
 - No GPU training has started.
-- Variational autoencoders (VAE), representation learning, and anomaly detection remain pending.
+- At the time of this Autoencoder milestone, VAE, representation learning, and anomaly detection were still pending; see their subsequent completed milestones.
 
 ## UNSUPERVISED LEARNING — REPRESENTATION LEARNING MILESTONE
 
@@ -1323,3 +1323,37 @@ Limitations:
   meaningful learned generation quality.
 - Image, audio and token-native diffusion applications remain future work.
 - Performance benchmarking and GPU training remain pending.
+
+
+## MAIN ARCHITECTURE REGISTRY - AUTOENCODER AND VAE MILESTONE
+
+Status: IMPLEMENTED, REGISTERED AND TESTED - GITHUB PUSH PENDING
+
+Completed:
+- Added AutoencoderArchitecture as an adapter for the existing PyTorch Autoencoder.
+- Added VAEArchitecture as an adapter for the existing VariationalAutoencoder.
+- Added both adapters to BUILTIN_ARCHITECTURES.
+- Registered both architectures in the shared ArchitectureRegistry.
+- Verified construction through the main registry and custom registries.
+- Verified forward passes, reconstruction outputs and latent dimensions.
+- Verified Autoencoder reconstruction loss and VAE reconstruction plus KL-divergence losses.
+- Verified backpropagation and finite gradients for both models.
+- Verified VAE latent-space sampling and generated output dimensions.
+- Added configuration validation tests, including invalid dimensions and default hidden dimension behavior.
+- Updated the main registry test to expect 15 built-in architectures.
+- Preserved the separate UnsupervisedLearningRegistry and its existing implementations.
+
+Tests:
+- Existing Autoencoder and VAE unit tests passed.
+- New Autoencoder/VAE architecture integration tests passed.
+- Combined focused regression tests: 90 passed, 0 failed.
+- Full project regression suite: 2,198 passed, 1 skipped,
+  2 subtests passed, 0 failed.
+
+Limitations:
+- These adapters currently expose dense vector models using [batch, features] inputs.
+- Token-native and sequence-native Autoencoder/VAE variants remain future work.
+- Tests use synthetic data; no real-world dataset evaluation has been performed.
+- Generated sample quality and latent representation quality have not been benchmarked.
+- GPU training and performance benchmarking remain pending.
+- GitHub commit and push are pending.

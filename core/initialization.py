@@ -1,4 +1,4 @@
-﻿from core.registry import ArchitectureRegistry, architecture_registry
+from core.registry import ArchitectureRegistry, architecture_registry
 
 from core.architectures.transformer import TransformerArchitecture
 from core.architectures.rnn import RNNArchitecture
@@ -13,6 +13,10 @@ from core.architectures.retnet import RetNetArchitecture
 from core.architectures.hyena import HyenaArchitecture
 from core.architectures.s4 import S4Architecture
 from core.architectures.diffusion import DiffusionArchitecture
+from core.architectures.autoencoder import (
+    AutoencoderArchitecture,
+    VAEArchitecture,
+)
 
 
 BUILTIN_ARCHITECTURES = (
@@ -29,6 +33,8 @@ BUILTIN_ARCHITECTURES = (
     HyenaArchitecture,
     S4Architecture,
     DiffusionArchitecture,
+    AutoencoderArchitecture,
+    VAEArchitecture,
 )
 
 
