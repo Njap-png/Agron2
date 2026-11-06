@@ -5,7 +5,7 @@ from core.learning_initialization import (
     initialize_builtin_learning_algorithms,
 )
 from core.interfaces import BaseLearningAlgorithmInterface
-from core.learning.reinforcement import QLearning, SARSA
+from core.learning.reinforcement import QLearning, SARSA, DQN
 
 
 @pytest.fixture
@@ -23,12 +23,20 @@ def test_sarsa_inherits_base_learning_interface():
     assert issubclass(SARSA, BaseLearningAlgorithmInterface)
 
 
+def test_dqn_inherits_base_learning_interface():
+    assert issubclass(DQN, BaseLearningAlgorithmInterface)
+
+
 def test_q_learning_is_registered(registry):
     assert registry.is_registered("q_learning")
 
 
 def test_sarsa_is_registered(registry):
     assert registry.is_registered("sarsa")
+
+
+def test_dqn_is_registered(registry):
+    assert registry.is_registered("dqn")
 
 
 def test_registry_builds_q_learning(registry):
@@ -43,13 +51,15 @@ def test_registry_builds_sarsa(registry):
     assert isinstance(algorithm, SARSA)
 
 
+def test_registry_builds_dqn(registry):
+    algorithm = registry.build_algorithm("dqn")
+
+    assert isinstance(algorithm, DQN)
+    assert not algorithm.is_configured
+
+
 def test_registry_lists_all_builtin_algorithms(registry):
-    assert registry.list_algorithms() == [
-        "q_learning",
-        "sarsa",
-        "self_supervised",
-        "supervised",
-    ]
+    assert registry.list_algorithms() == ['dqn', 'q_learning', 'sarsa', 'self_supervised', 'supervised']
 
 
 def test_registry_initialization_remains_idempotent():
@@ -58,12 +68,7 @@ def test_registry_initialization_remains_idempotent():
     initialize_builtin_learning_algorithms(registry)
     initialize_builtin_learning_algorithms(registry)
 
-    assert registry.list_algorithms() == [
-        "q_learning",
-        "sarsa",
-        "self_supervised",
-        "supervised",
-    ]
+    assert registry.list_algorithms() == ['dqn', 'q_learning', 'sarsa', 'self_supervised', 'supervised']
 
 
 def test_registry_does_not_run_rl_as_neural_training(registry):

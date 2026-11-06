@@ -5,6 +5,7 @@ from core.learning.reinforcement.transitions import Transition
 from core.learning.reinforcement.replay_buffer import ExperienceReplayBuffer
 from core.learning.reinforcement.q_learning import QLearning
 from core.learning.reinforcement.sarsa import SARSA
+from core.learning.reinforcement.dqn import DQN
 
 __all__ = [
     "EnvironmentInterface",
@@ -12,4 +13,5 @@ __all__ = [
     "ExperienceReplayBuffer",
     "QLearning",
     "SARSA",
+    "DQN",
 ]

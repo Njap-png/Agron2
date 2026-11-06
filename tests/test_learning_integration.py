@@ -44,6 +44,7 @@ def test_supervised_is_registered(registry):
 
 def test_registry_lists_supervised(registry):
     assert registry.list_algorithms() == [
+        "dqn",
         "q_learning",
         "sarsa",
         "self_supervised",
@@ -96,6 +97,7 @@ def test_initialization_is_idempotent():
     initialize_builtin_learning_algorithms(registry)
 
     assert registry.list_algorithms() == [
+        "dqn",
         "q_learning",
         "sarsa",
         "self_supervised",

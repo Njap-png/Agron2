@@ -6,6 +6,7 @@ from core.learning.supervised import SupervisedLearning
 from core.learning.self_supervised import SelfSupervisedLearning
 from core.learning.reinforcement.q_learning import QLearning
 from core.learning.reinforcement.sarsa import SARSA
+from core.learning.reinforcement.dqn import DQN
 
 
 BUILTIN_LEARNING_ALGORITHMS = (
@@ -13,6 +14,7 @@ BUILTIN_LEARNING_ALGORITHMS = (
     SelfSupervisedLearning,
     QLearning,
     SARSA,
+    DQN,
 )
 
 
