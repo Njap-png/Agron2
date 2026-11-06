@@ -129,5 +129,3 @@ def test_model_supports_batch_size_one(model):
     output = model(token_ids)
 
     assert output.shape == (1, 7, 16)
-
-
