@@ -17,6 +17,11 @@ from core.learning.reinforcement.a2c import A2C
 from core.learning.reinforcement.ddpg import DDPG
 from core.learning.reinforcement.td3 import TD3
 from core.learning.reinforcement.sac import SAC
+from core.learning.reinforcement.trainer import (
+    ReinforcementTrainer,
+    TrainingEpisodeResult,
+)
+from core.learning.reinforcement.evaluator import ReinforcementEvaluator
 
 __all__ = [
     "EnvironmentInterface",
@@ -34,4 +39,7 @@ __all__ = [
     "DDPG",
     "TD3",
     "SAC",
+    "ReinforcementTrainer",
+    "TrainingEpisodeResult",
+    "ReinforcementEvaluator",
 ]
