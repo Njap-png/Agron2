@@ -6,7 +6,7 @@ from core.learning_initialization import (
 )
 from core.interfaces import BaseLearningAlgorithmInterface
 from core.learning.reinforcement import (
-    QLearning, SARSA, DQN, PPO, REINFORCE, A2C, DDPG,
+    QLearning, SARSA, DQN, PPO, REINFORCE, A2C, DDPG, TD3,
 )
 
 
@@ -45,6 +45,10 @@ def test_ddpg_inherits_base_learning_interface():
     assert issubclass(DDPG, BaseLearningAlgorithmInterface)
 
 
+def test_td3_inherits_base_learning_interface():
+    assert issubclass(TD3, BaseLearningAlgorithmInterface)
+
+
 def test_q_learning_is_registered(registry):
     assert registry.is_registered("q_learning")
 
@@ -71,6 +75,10 @@ def test_a2c_is_registered(registry):
 
 def test_ddpg_is_registered(registry):
     assert registry.is_registered("ddpg")
+
+
+def test_td3_is_registered(registry):
+    assert registry.is_registered("td3")
 
 
 def test_registry_builds_q_learning(registry):
@@ -120,8 +128,15 @@ def test_registry_builds_ddpg(registry):
     assert not algorithm.is_configured
 
 
+def test_registry_builds_td3(registry):
+    algorithm = registry.build_algorithm("td3")
+
+    assert isinstance(algorithm, TD3)
+    assert not algorithm.is_configured
+
+
 def test_registry_lists_all_builtin_algorithms(registry):
-    assert registry.list_algorithms() == ['a2c', 'ddpg', 'dqn', 'ppo', 'q_learning', 'reinforce', 'sarsa', 'self_supervised', 'supervised']
+    assert registry.list_algorithms() == ['a2c', 'ddpg', 'dqn', 'ppo', 'q_learning', 'reinforce', 'sarsa', 'self_supervised', 'supervised', 'td3']
 
 
 def test_registry_initialization_remains_idempotent():
@@ -130,7 +145,7 @@ def test_registry_initialization_remains_idempotent():
     initialize_builtin_learning_algorithms(registry)
     initialize_builtin_learning_algorithms(registry)
 
-    assert registry.list_algorithms() == ['a2c', 'ddpg', 'dqn', 'ppo', 'q_learning', 'reinforce', 'sarsa', 'self_supervised', 'supervised']
+    assert registry.list_algorithms() == ['a2c', 'ddpg', 'dqn', 'ppo', 'q_learning', 'reinforce', 'sarsa', 'self_supervised', 'supervised', 'td3']
 
 
 def test_registry_does_not_run_rl_as_neural_training(registry):

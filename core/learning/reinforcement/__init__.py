@@ -11,6 +11,7 @@ from core.learning.reinforcement.ppo import PPO
 from core.learning.reinforcement.reinforce import REINFORCE
 from core.learning.reinforcement.a2c import A2C
 from core.learning.reinforcement.ddpg import DDPG
+from core.learning.reinforcement.td3 import TD3
 
 __all__ = [
     "EnvironmentInterface",
@@ -24,4 +25,5 @@ __all__ = [
     "REINFORCE",
     "A2C",
     "DDPG",
+    "TD3",
 ]

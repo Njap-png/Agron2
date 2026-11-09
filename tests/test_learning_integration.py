@@ -53,6 +53,7 @@ def test_registry_lists_supervised(registry):
         "sarsa",
         "self_supervised",
         "supervised",
+        "td3",
     ]
 
 
@@ -110,6 +111,7 @@ def test_initialization_is_idempotent():
         "sarsa",
         "self_supervised",
         "supervised",
+        "td3",
     ]
 
 
