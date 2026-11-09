@@ -12,6 +12,7 @@ from core.learning.reinforcement.reinforce import REINFORCE
 from core.learning.reinforcement.a2c import A2C
 from core.learning.reinforcement.ddpg import DDPG
 from core.learning.reinforcement.td3 import TD3
+from core.learning.reinforcement.sac import SAC
 
 
 BUILTIN_LEARNING_ALGORITHMS = (
@@ -25,6 +26,7 @@ BUILTIN_LEARNING_ALGORITHMS = (
     A2C,
     DDPG,
     TD3,
+    SAC,
 )
 
 
