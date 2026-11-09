@@ -649,3 +649,42 @@ def test_prioritized_double_dueling_dqn_trains_successfully():
     assert metrics["updates"] == 1.0
     assert algorithm.online_network.dueling is True
     assert algorithm.target_network.dueling is True
+
+
+def test_deterministic_selection_ignores_epsilon():
+    algorithm = make_dqn(epsilon=1.0)
+    set_dqn_test_q_values(algorithm.online_network, [1.0, 5.0])
+
+    for _ in range(10):
+        assert algorithm.choose_action(
+            [0.0] * 4, deterministic=True
+        ) == 1
+
+    assert algorithm.epsilon == 1.0
+
+
+
+def test_dqn_deterministic_selection_preserves_training_mode():
+    algorithm = make_dqn(epsilon=1.0)
+    algorithm.online_network.train()
+
+    algorithm.choose_action([0.0] * 4, deterministic=True)
+
+    assert algorithm.online_network.training is True
+
+
+
+def test_dqn_deterministic_selection_preserves_evaluation_mode():
+    algorithm = make_dqn(epsilon=1.0)
+    algorithm.online_network.eval()
+
+    algorithm.choose_action([0.0] * 4, deterministic=True)
+
+    assert algorithm.online_network.training is False
+
+@pytest.mark.parametrize("value", [None, 0, 1, "true"])
+def test_dqn_deterministic_selection_rejects_non_boolean_values(value):
+    algorithm = make_dqn()
+
+    with pytest.raises(TypeError):
+        algorithm.choose_action([0.0] * 4, deterministic=value)

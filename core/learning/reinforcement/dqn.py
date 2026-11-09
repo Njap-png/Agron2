@@ -245,24 +245,33 @@ class DQN(BaseLearningAlgorithmInterface):
 
         return tensor.detach().to(device="cpu", dtype=torch.float32).clone()
 
-    def choose_action(self, observation: Any) -> int:
-        """Choose an action using epsilon-greedy exploration."""
+    def choose_action(
+        self,
+        observation: Any,
+        deterministic: bool = False,
+    ) -> int:
+        """Choose an action using epsilon-greedy or greedy selection."""
+
+        if not isinstance(deterministic, bool):
+            raise TypeError("deterministic must be a boolean.")
 
         self._require_configured()
         state = self._prepare_observation(observation)
 
-        if self._random.random() < self.epsilon:
+        if not deterministic and self._random.random() < self.epsilon:
             return self._random.randrange(self.action_dim)
 
         assert self.online_network is not None
 
+        was_training = self.online_network.training
         self.online_network.eval()
 
-        with torch.no_grad():
-            q_values = self.online_network(state)
-            action = int(q_values.argmax(dim=1).item())
-
-        self.online_network.train()
+        try:
+            with torch.no_grad():
+                q_values = self.online_network(state)
+                action = int(q_values.argmax(dim=1).item())
+        finally:
+            self.online_network.train(was_training)
 
         return action
 

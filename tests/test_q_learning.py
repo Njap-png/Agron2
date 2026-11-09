@@ -164,3 +164,32 @@ def test_epsilon_decay_respects_minimum():
     learner.decay_epsilon()
 
     assert learner.epsilon == pytest.approx(0.1)
+
+
+def test_deterministic_selection_ignores_epsilon_and_selects_first_best():
+    learner = QLearning(epsilon=1.0, seed=42)
+    learner.update("A", "right", 10.0, "B", ["left"])
+    learner.update("A", "up", 10.0, "B", ["left"])
+
+    for _ in range(10):
+        assert learner.choose_action(
+            "A", ["left", "right", "up"], deterministic=True
+        ) == "right"
+
+    assert learner.epsilon == 1.0
+
+
+
+def test_deterministic_selection_does_not_explore():
+    learner = QLearning(epsilon=1.0, seed=42)
+
+    assert learner.choose_action(
+        "A", ["left", "right"], deterministic=True
+    ) == "left"
+
+@pytest.mark.parametrize("value", [None, 0, 1, "true"])
+def test_deterministic_selection_rejects_non_boolean_values(value):
+    learner = QLearning()
+
+    with pytest.raises(TypeError):
+        learner.choose_action("A", ["left", "right"], deterministic=value)

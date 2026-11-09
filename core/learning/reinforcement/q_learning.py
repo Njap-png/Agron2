@@ -136,8 +136,16 @@ class QLearning(BaseLearningAlgorithmInterface):
 
         return new_value
 
-    def choose_action(self, state: Any, actions: Iterable[Any]) -> Any:
-        """Choose an action using epsilon-greedy exploration."""
+    def choose_action(
+        self,
+        state: Any,
+        actions: Iterable[Any],
+        deterministic: bool = False,
+    ) -> Any:
+        """Choose an action using epsilon-greedy or greedy selection."""
+
+        if not isinstance(deterministic, bool):
+            raise TypeError("deterministic must be a boolean.")
 
         self._validate_hashable(state, "state")
 
@@ -152,7 +160,7 @@ class QLearning(BaseLearningAlgorithmInterface):
         if len(set(available_actions)) != len(available_actions):
             raise ValueError("Available actions must be unique.")
 
-        if self._random.random() < self.epsilon:
+        if not deterministic and self._random.random() < self.epsilon:
             return self._random.choice(available_actions)
 
         values = [
@@ -167,6 +175,9 @@ class QLearning(BaseLearningAlgorithmInterface):
             for action, value in zip(available_actions, values)
             if value == best_value
         ]
+
+        if deterministic:
+            return best_actions[0]
 
         return self._random.choice(best_actions)
 
