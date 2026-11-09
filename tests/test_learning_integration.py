@@ -45,6 +45,7 @@ def test_supervised_is_registered(registry):
 def test_registry_lists_supervised(registry):
     assert registry.list_algorithms() == [
         "a2c",
+        "ddpg",
         "dqn",
         "ppo",
         "q_learning",
@@ -101,6 +102,7 @@ def test_initialization_is_idempotent():
 
     assert registry.list_algorithms() == [
         "a2c",
+        "ddpg",
         "dqn",
         "ppo",
         "q_learning",

@@ -5,7 +5,9 @@ from core.learning_initialization import (
     initialize_builtin_learning_algorithms,
 )
 from core.interfaces import BaseLearningAlgorithmInterface
-from core.learning.reinforcement import QLearning, SARSA, DQN, PPO, REINFORCE, A2C
+from core.learning.reinforcement import (
+    QLearning, SARSA, DQN, PPO, REINFORCE, A2C, DDPG,
+)
 
 
 @pytest.fixture
@@ -39,6 +41,10 @@ def test_a2c_inherits_base_learning_interface():
     assert issubclass(A2C, BaseLearningAlgorithmInterface)
 
 
+def test_ddpg_inherits_base_learning_interface():
+    assert issubclass(DDPG, BaseLearningAlgorithmInterface)
+
+
 def test_q_learning_is_registered(registry):
     assert registry.is_registered("q_learning")
 
@@ -61,6 +67,10 @@ def test_reinforce_is_registered(registry):
 
 def test_a2c_is_registered(registry):
     assert registry.is_registered("a2c")
+
+
+def test_ddpg_is_registered(registry):
+    assert registry.is_registered("ddpg")
 
 
 def test_registry_builds_q_learning(registry):
@@ -103,8 +113,15 @@ def test_registry_builds_a2c(registry):
     assert not algorithm.is_configured
 
 
+def test_registry_builds_ddpg(registry):
+    algorithm = registry.build_algorithm("ddpg")
+
+    assert isinstance(algorithm, DDPG)
+    assert not algorithm.is_configured
+
+
 def test_registry_lists_all_builtin_algorithms(registry):
-    assert registry.list_algorithms() == ['a2c', 'dqn', 'ppo', 'q_learning', 'reinforce', 'sarsa', 'self_supervised', 'supervised']
+    assert registry.list_algorithms() == ['a2c', 'ddpg', 'dqn', 'ppo', 'q_learning', 'reinforce', 'sarsa', 'self_supervised', 'supervised']
 
 
 def test_registry_initialization_remains_idempotent():
@@ -113,7 +130,7 @@ def test_registry_initialization_remains_idempotent():
     initialize_builtin_learning_algorithms(registry)
     initialize_builtin_learning_algorithms(registry)
 
-    assert registry.list_algorithms() == ['a2c', 'dqn', 'ppo', 'q_learning', 'reinforce', 'sarsa', 'self_supervised', 'supervised']
+    assert registry.list_algorithms() == ['a2c', 'ddpg', 'dqn', 'ppo', 'q_learning', 'reinforce', 'sarsa', 'self_supervised', 'supervised']
 
 
 def test_registry_does_not_run_rl_as_neural_training(registry):
