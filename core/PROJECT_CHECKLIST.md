@@ -77,7 +77,8 @@ Create a modular registry so algorithms can be tested and selected according to 
   - [x] Advantage Actor-Critic (A2C).
   - [x] Continuous-control algorithms (DDPG, TD3 and SAC).
   - [x] Shared environment runner with episode accounting, termination/truncation handling and cleanup.
-  - [ ] Reinforcement learning agents, trainers and evaluation.
+  - [x] Shared reinforcement-learning agent interface and adapters (Tabular Q-Learning/SARSA, DQN, and REINFORCE).
+  - [ ] Reinforcement-learning trainers and evaluation.
 - [ ] Imitation learning.
 - [ ] Contrastive learning.
 - [ ] Curriculum learning.
