@@ -1,10 +1,14 @@
-from collections.abc import Mapping
+﻿from collections.abc import Mapping
 from typing import Any, Optional
 
 from torch import nn
 
 from core.initialization import initialize_architecture_registry
+from core.monitoring import get_logger
 from core.registry import ArchitectureRegistry, architecture_registry
+
+
+logger = get_logger("agron.core.model")
 
 
 class AgronModel(nn.Module):
@@ -52,6 +56,11 @@ class AgronModel(nn.Module):
         self.config = settings
         self.architecture_name = selected_architecture
 
+        logger.debug(
+            "Initializing Agron model with architecture '%s'.",
+            self.architecture_name,
+        )
+
         if registry is None:
             initialize_architecture_registry()
             registry = architecture_registry
@@ -63,9 +72,28 @@ class AgronModel(nn.Module):
 
         self.registry = registry
 
-        self.model = self.registry.build_model(
+        try:
+            self.model = self.registry.build_model(
+                self.architecture_name,
+                self.config,
+            )
+        except Exception:
+            logger.exception(
+                "Failed to build Agron architecture '%s'.",
+                self.architecture_name,
+            )
+            raise
+
+        parameter_count = sum(
+            parameter.numel()
+            for parameter in self.model.parameters()
+        )
+
+        logger.info(
+            "Agron architecture '%s' initialized successfully "
+            "with %s parameters.",
             self.architecture_name,
-            self.config,
+            parameter_count,
         )
 
     def forward(self, *args, **kwargs):

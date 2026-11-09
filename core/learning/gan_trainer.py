@@ -2,6 +2,10 @@
 from torch import nn
 
 from core.learning.gan import GenerativeAdversarialNetwork
+from core.monitoring import get_logger
+
+
+logger = get_logger("agron.learning.gan_trainer")
 
 
 class GANTrainer:
@@ -73,6 +77,33 @@ class GANTrainer:
             raise ValueError("discriminator_optimizer must cover all discriminator parameters")
 
     def train_step(self, real_data: torch.Tensor) -> dict[str, float]:
+        """Run one GAN training step with lifecycle logging."""
+
+        logger.debug(
+            "Starting GAN training step %s.",
+            self.steps + 1,
+        )
+
+        try:
+            metrics = self._train_step(real_data)
+        except Exception:
+            logger.exception(
+                "GAN training step %s failed.",
+                self.steps + 1,
+            )
+            raise
+
+        logger.info(
+            "GAN training step %s completed. "
+            "Discriminator loss: %.6f; generator loss: %.6f.",
+            self.steps,
+            metrics["discriminator_loss"],
+            metrics["generator_loss"],
+        )
+
+        return metrics
+
+    def _train_step(self, real_data: torch.Tensor) -> dict[str, float]:
         if not isinstance(real_data, torch.Tensor):
             raise TypeError("real_data must be a torch.Tensor")
 

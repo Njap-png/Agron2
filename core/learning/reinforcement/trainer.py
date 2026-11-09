@@ -20,6 +20,10 @@ from core.learning.reinforcement.transitions import Transition
 from core.learning.reinforcement.interfaces import EnvironmentInterface
 from core.learning.reinforcement.environment_runner import EpisodeResult
 
+from core.monitoring import get_logger
+
+logger = get_logger("agron.learning.reinforcement.trainer")
+
 
 @dataclass(frozen=True, slots=True)
 class TrainingEpisodeResult:
@@ -154,6 +158,41 @@ class ReinforcementTrainer:
         self.max_steps = _validate_max_steps(max_steps)
 
     def train_episode(
+        self,
+        seed: int | None = None,
+        max_steps: int | None = None,
+    ) -> TrainingEpisodeResult:
+        """Train one episode with lifecycle logging."""
+
+        logger.debug(
+            "Starting reinforcement episode (seed=%s, max_steps=%s).",
+            seed,
+            max_steps,
+        )
+
+        try:
+            result = self._train_episode(
+                seed=seed,
+                max_steps=max_steps,
+            )
+        except Exception:
+            logger.exception(
+                "Reinforcement episode failed (seed=%s).",
+                seed,
+            )
+            raise
+
+        logger.info(
+            "Reinforcement episode completed: reward=%s, steps=%s, "
+            "terminated=%s, truncated=%s.",
+            result.episode.total_reward,
+            result.episode.total_steps,
+            result.episode.terminated,
+            result.episode.truncated,
+        )
+        return result
+
+    def _train_episode(
         self,
         seed: int | None = None,
         max_steps: int | None = None,
@@ -323,6 +362,48 @@ class ReinforcementTrainer:
         )
 
     def train(
+        self,
+        episodes: int,
+        seed: int | None = None,
+        max_steps: int | None = None,
+    ) -> tuple[TrainingEpisodeResult, ...]:
+        """Train multiple episodes with batch lifecycle logging."""
+
+        logger.debug(
+            "Starting reinforcement training batch "
+            "(episodes=%s, seed=%s, max_steps=%s).",
+            episodes,
+            seed,
+            max_steps,
+        )
+
+        try:
+            results = self._train(
+                episodes=episodes,
+                seed=seed,
+                max_steps=max_steps,
+            )
+        except Exception:
+            logger.exception(
+                "Reinforcement training batch failed (episodes=%s).",
+                episodes,
+            )
+            raise
+
+        total_reward = sum(
+            result.episode.total_reward
+            for result in results
+        )
+
+        logger.info(
+            "Reinforcement training batch completed: "
+            "episodes=%s, total_reward=%s.",
+            len(results),
+            total_reward,
+        )
+        return results
+
+    def _train(
         self,
         episodes: int,
         seed: int | None = None,
