@@ -8,6 +8,7 @@ from core.learning.reinforcement.q_learning import QLearning
 from core.learning.reinforcement.sarsa import SARSA
 from core.learning.reinforcement.dqn import DQN
 from core.learning.reinforcement.ppo import PPO
+from core.learning.reinforcement.reinforce import REINFORCE
 
 __all__ = [
     "EnvironmentInterface",
@@ -18,4 +19,5 @@ __all__ = [
     "SARSA",
     "DQN",
     "PPO",
+    "REINFORCE",
 ]

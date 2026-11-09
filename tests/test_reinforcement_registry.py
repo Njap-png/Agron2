@@ -5,7 +5,7 @@ from core.learning_initialization import (
     initialize_builtin_learning_algorithms,
 )
 from core.interfaces import BaseLearningAlgorithmInterface
-from core.learning.reinforcement import QLearning, SARSA, DQN, PPO
+from core.learning.reinforcement import QLearning, SARSA, DQN, PPO, REINFORCE
 
 
 @pytest.fixture
@@ -31,6 +31,10 @@ def test_ppo_inherits_base_learning_interface():
     assert issubclass(PPO, BaseLearningAlgorithmInterface)
 
 
+def test_reinforce_inherits_base_learning_interface():
+    assert issubclass(REINFORCE, BaseLearningAlgorithmInterface)
+
+
 def test_q_learning_is_registered(registry):
     assert registry.is_registered("q_learning")
 
@@ -45,6 +49,10 @@ def test_dqn_is_registered(registry):
 
 def test_ppo_is_registered(registry):
     assert registry.is_registered("ppo")
+
+
+def test_reinforce_is_registered(registry):
+    assert registry.is_registered("reinforce")
 
 
 def test_registry_builds_q_learning(registry):
@@ -73,8 +81,15 @@ def test_registry_builds_ppo(registry):
     assert not algorithm.is_configured
 
 
+def test_registry_builds_reinforce(registry):
+    algorithm = registry.build_algorithm("reinforce")
+
+    assert isinstance(algorithm, REINFORCE)
+    assert not algorithm.is_configured
+
+
 def test_registry_lists_all_builtin_algorithms(registry):
-    assert registry.list_algorithms() == ['dqn', 'ppo', 'q_learning', 'sarsa', 'self_supervised', 'supervised']
+    assert registry.list_algorithms() == ['dqn', 'ppo', 'q_learning', 'reinforce', 'sarsa', 'self_supervised', 'supervised']
 
 
 def test_registry_initialization_remains_idempotent():
@@ -83,7 +98,7 @@ def test_registry_initialization_remains_idempotent():
     initialize_builtin_learning_algorithms(registry)
     initialize_builtin_learning_algorithms(registry)
 
-    assert registry.list_algorithms() == ['dqn', 'ppo', 'q_learning', 'sarsa', 'self_supervised', 'supervised']
+    assert registry.list_algorithms() == ['dqn', 'ppo', 'q_learning', 'reinforce', 'sarsa', 'self_supervised', 'supervised']
 
 
 def test_registry_does_not_run_rl_as_neural_training(registry):
@@ -103,6 +118,14 @@ def test_registry_does_not_run_rl_as_neural_training(registry):
     with pytest.raises(TypeError):
         registry.run_step(
             "ppo",
+            model,
+            {},
+            optimizer,
+        )
+
+    with pytest.raises(TypeError):
+        registry.run_step(
+            "reinforce",
             model,
             {},
             optimizer,
