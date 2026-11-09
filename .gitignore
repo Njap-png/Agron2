@@ -44,3 +44,21 @@ Thumbs.db
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+# Python packaging and build artifacts
+build/
+dist/
+*.egg-info/
+
+# Test coverage
+.coverage
+.coverage.*
+htmlcov/
+
+# Isolated test environments
+.tox/
+.nox/
+
+# Temporary files and logs
+*.log
+*.tmp
+*.temp

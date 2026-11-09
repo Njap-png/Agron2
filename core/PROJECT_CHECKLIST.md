@@ -18,8 +18,8 @@ Build a new, independent, modular, deep-learning-based AI system that can learn,
 - [x] Create the initial model configuration.
 - [x] Create the Python virtual environment.
 - [x] Confirm PyTorch works correctly on Windows.
-- [ ] Verify all project dependencies.
-- [ ] Finalize `.gitignore`.
+- [x] Verify all project dependencies.
+- [x] Finalize `.gitignore`.
 - [ ] Commit and push the cleaned project foundation.
 - [ ] Create this master checklist.
 
