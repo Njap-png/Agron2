@@ -5,7 +5,7 @@ from core.learning_initialization import (
     initialize_builtin_learning_algorithms,
 )
 from core.interfaces import BaseLearningAlgorithmInterface
-from core.learning.reinforcement import QLearning, SARSA, DQN
+from core.learning.reinforcement import QLearning, SARSA, DQN, PPO
 
 
 @pytest.fixture
@@ -27,6 +27,10 @@ def test_dqn_inherits_base_learning_interface():
     assert issubclass(DQN, BaseLearningAlgorithmInterface)
 
 
+def test_ppo_inherits_base_learning_interface():
+    assert issubclass(PPO, BaseLearningAlgorithmInterface)
+
+
 def test_q_learning_is_registered(registry):
     assert registry.is_registered("q_learning")
 
@@ -37,6 +41,10 @@ def test_sarsa_is_registered(registry):
 
 def test_dqn_is_registered(registry):
     assert registry.is_registered("dqn")
+
+
+def test_ppo_is_registered(registry):
+    assert registry.is_registered("ppo")
 
 
 def test_registry_builds_q_learning(registry):
@@ -58,8 +66,15 @@ def test_registry_builds_dqn(registry):
     assert not algorithm.is_configured
 
 
+def test_registry_builds_ppo(registry):
+    algorithm = registry.build_algorithm("ppo")
+
+    assert isinstance(algorithm, PPO)
+    assert not algorithm.is_configured
+
+
 def test_registry_lists_all_builtin_algorithms(registry):
-    assert registry.list_algorithms() == ['dqn', 'q_learning', 'sarsa', 'self_supervised', 'supervised']
+    assert registry.list_algorithms() == ['dqn', 'ppo', 'q_learning', 'sarsa', 'self_supervised', 'supervised']
 
 
 def test_registry_initialization_remains_idempotent():
@@ -68,7 +83,7 @@ def test_registry_initialization_remains_idempotent():
     initialize_builtin_learning_algorithms(registry)
     initialize_builtin_learning_algorithms(registry)
 
-    assert registry.list_algorithms() == ['dqn', 'q_learning', 'sarsa', 'self_supervised', 'supervised']
+    assert registry.list_algorithms() == ['dqn', 'ppo', 'q_learning', 'sarsa', 'self_supervised', 'supervised']
 
 
 def test_registry_does_not_run_rl_as_neural_training(registry):
@@ -80,6 +95,14 @@ def test_registry_does_not_run_rl_as_neural_training(registry):
     with pytest.raises(TypeError):
         registry.run_step(
             "q_learning",
+            model,
+            {},
+            optimizer,
+        )
+
+    with pytest.raises(TypeError):
+        registry.run_step(
+            "ppo",
             model,
             {},
             optimizer,

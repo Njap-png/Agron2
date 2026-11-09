@@ -7,6 +7,7 @@ from core.learning.reinforcement.prioritized_replay_buffer import PrioritizedExp
 from core.learning.reinforcement.q_learning import QLearning
 from core.learning.reinforcement.sarsa import SARSA
 from core.learning.reinforcement.dqn import DQN
+from core.learning.reinforcement.ppo import PPO
 
 __all__ = [
     "EnvironmentInterface",
@@ -16,4 +17,5 @@ __all__ = [
     "QLearning",
     "SARSA",
     "DQN",
+    "PPO",
 ]
