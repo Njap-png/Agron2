@@ -9,6 +9,7 @@ from core.learning.reinforcement.sarsa import SARSA
 from core.learning.reinforcement.dqn import DQN
 from core.learning.reinforcement.ppo import PPO
 from core.learning.reinforcement.reinforce import REINFORCE
+from core.learning.reinforcement.a2c import A2C
 
 __all__ = [
     "EnvironmentInterface",
@@ -20,4 +21,5 @@ __all__ = [
     "DQN",
     "PPO",
     "REINFORCE",
+    "A2C",
 ]
