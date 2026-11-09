@@ -4,6 +4,10 @@ from core.learning.reinforcement.interfaces import EnvironmentInterface
 from core.learning.reinforcement.transitions import Transition
 from core.learning.reinforcement.replay_buffer import ExperienceReplayBuffer
 from core.learning.reinforcement.prioritized_replay_buffer import PrioritizedExperienceReplayBuffer
+from core.learning.reinforcement.environment_runner import (
+    EnvironmentRunner,
+    EpisodeResult,
+)
 from core.learning.reinforcement.q_learning import QLearning
 from core.learning.reinforcement.sarsa import SARSA
 from core.learning.reinforcement.dqn import DQN
@@ -19,6 +23,8 @@ __all__ = [
     "Transition",
     "ExperienceReplayBuffer",
     "PrioritizedExperienceReplayBuffer",
+    "EnvironmentRunner",
+    "EpisodeResult",
     "QLearning",
     "SARSA",
     "DQN",

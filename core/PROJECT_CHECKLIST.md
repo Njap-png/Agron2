@@ -74,8 +74,9 @@ Create a modular registry so algorithms can be tested and selected according to 
   - [x] Double DQN and Dueling DQN.
   - [x] Policy-gradient methods (REINFORCE).
   - [x] Actor-Critic policy/value architecture and PPO.
-  - [ ] Advantage Actor-Critic (A2C).
-  - [ ] Continuous-control algorithms (DDPG, TD3 and SAC).
+  - [x] Advantage Actor-Critic (A2C).
+  - [x] Continuous-control algorithms (DDPG, TD3 and SAC).
+  - [x] Shared environment runner with episode accounting, termination/truncation handling and cleanup.
   - [ ] Reinforcement learning agents, trainers and evaluation.
 - [ ] Imitation learning.
 - [ ] Contrastive learning.
