@@ -240,7 +240,7 @@ Create a modular registry so algorithms can be tested and selected according to 
 9. Keep this checklist updated as tasks are completed.
 10. Do not mark a task complete until it has actually been implemented and tested.
 
-**Previous milestone:** Initial collection of four pilot datasets (40 examples). Superseded by the five-subject collection recorded below.
+**Previous milestone:** Initial collection of four pilot datasets (40 examples). Superseded by the six-subject collection recorded below.
 
 ## CURRENT MILESTONE
 
@@ -1172,11 +1172,11 @@ Limitations:
 - No real dataset or GPU training has been performed.
 - Architecture performance benchmarking remains outstanding.
 - Agron language-model training has not started.
-- GitHub commit and push for this milestone are pending.
+- GitHub commit and push completed successfully (commit fcf5418).
 
 ## RetNet Architecture Milestone
 
-Status: IMPLEMENTED, INTEGRATED AND TESTED — GITHUB PUSH PENDING
+Status: IMPLEMENTED, INTEGRATED, TESTED AND PUSHED TO GITHUB
 
 Completed:
 - [x] Implemented multi-scale parallel retention.
@@ -1297,7 +1297,7 @@ Limitations:
 - CPU performance benchmarking completed for the tested configurations; results are machine-specific.
 - Broader architecture configurations and CUDA/GPU performance benchmarking remain outstanding.
 - Agron language-model training has not started.
-- GitHub commit and push are pending.
+- GitHub commit and push completed successfully (commit a1554c4).
 
 
 ## DIFFUSION ARCHITECTURE MILESTONE
