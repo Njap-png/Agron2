@@ -83,14 +83,14 @@ Create a modular registry so algorithms can be tested and selected according to 
 - [x] Contrastive learning.
 - [x] Curriculum learning.
 - [x] Continual learning.
-- [ ] Symbolic reasoning.
-- [ ] Search algorithms.
-- [ ] Tree search and Monte Carlo Tree Search.
-- [ ] Constraint solving and SAT/SMT.
-- [ ] Evolutionary algorithms.
-- [ ] Bayesian optimization.
-- [ ] Neural architecture search.
-- [ ] Retrieval and memory algorithms.
+- [x] Symbolic reasoning.
+- [x] Search algorithms.
+- [x] Tree search and Monte Carlo Tree Search.
+- [x] Constraint solving and SAT/SMT.
+- [x] Evolutionary algorithms.
+- [x] Bayesian optimization.
+- [x] Neural architecture search.
+- [x] Retrieval and memory algorithms.
 - [ ] Generation and decoding strategies.
 - [ ] Statistical and numerical methods.
 - [ ] Training optimization techniques.
