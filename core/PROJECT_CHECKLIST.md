@@ -20,8 +20,8 @@ Build a new, independent, modular, deep-learning-based AI system that can learn,
 - [x] Confirm PyTorch works correctly on Windows.
 - [x] Verify all project dependencies.
 - [x] Finalize `.gitignore`.
-- [ ] Commit and push the cleaned project foundation.
-- [ ] Create this master checklist.
+- [x] Commit and push the cleaned project foundation.
+- [x] Create this master checklist.
 
 ## PHASE 2 — Core system
 
@@ -64,7 +64,7 @@ Create a modular registry so algorithms can be tested and selected according to 
 - [x] Supervised learning.
 - [x] Self-supervised learning.
 - [x] Unsupervised learning.
-- [ ] Reinforcement learning.
+- [x] Reinforcement learning.
   - [x] Environment interface and transition data structures.
   - [x] Experience replay buffer with deterministic sampling.
   - [x] Tabular Q-Learning with epsilon-greedy exploration.
@@ -78,11 +78,11 @@ Create a modular registry so algorithms can be tested and selected according to 
   - [x] Continuous-control algorithms (DDPG, TD3 and SAC).
   - [x] Shared environment runner with episode accounting, termination/truncation handling and cleanup.
   - [x] Shared reinforcement-learning agent interface and adapters (Tabular Q-Learning/SARSA, DQN, and REINFORCE).
-  - [ ] Reinforcement-learning trainers and evaluation.
-- [ ] Imitation learning.
-- [ ] Contrastive learning.
-- [ ] Curriculum learning.
-- [ ] Continual learning.
+  - [x] Reinforcement-learning trainers and evaluation.
+- [x] Imitation learning.
+- [x] Contrastive learning.
+- [x] Curriculum learning.
+- [x] Continual learning.
 - [ ] Symbolic reasoning.
 - [ ] Search algorithms.
 - [ ] Tree search and Monte Carlo Tree Search.

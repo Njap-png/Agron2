@@ -3,6 +3,8 @@
     learning_algorithm_registry,
 )
 from core.learning.supervised import SupervisedLearning
+from core.learning.imitation.behavior_cloning import BehaviorCloning
+from core.learning.contrastive.trainer import ContrastiveLearning
 from core.learning.self_supervised import SelfSupervisedLearning
 from core.learning.reinforcement.q_learning import QLearning
 from core.learning.reinforcement.sarsa import SARSA
@@ -16,6 +18,8 @@ from core.learning.reinforcement.sac import SAC
 
 
 BUILTIN_LEARNING_ALGORITHMS = (
+    BehaviorCloning,
+    ContrastiveLearning,
     SupervisedLearning,
     SelfSupervisedLearning,
     QLearning,

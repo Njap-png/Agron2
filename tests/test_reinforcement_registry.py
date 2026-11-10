@@ -151,7 +151,7 @@ def test_registry_builds_sac(registry):
 
 
 def test_registry_lists_all_builtin_algorithms(registry):
-    assert registry.list_algorithms() == ['a2c', 'ddpg', 'dqn', 'ppo', 'q_learning', 'reinforce', 'sac', 'sarsa', 'self_supervised', 'supervised', 'td3']
+    assert registry.list_algorithms() == ['a2c', 'behavior_cloning', 'contrastive_learning', 'ddpg', 'dqn', 'ppo', 'q_learning', 'reinforce', 'sac', 'sarsa', 'self_supervised', 'supervised', 'td3']
 
 
 def test_registry_initialization_remains_idempotent():
@@ -160,7 +160,7 @@ def test_registry_initialization_remains_idempotent():
     initialize_builtin_learning_algorithms(registry)
     initialize_builtin_learning_algorithms(registry)
 
-    assert registry.list_algorithms() == ['a2c', 'ddpg', 'dqn', 'ppo', 'q_learning', 'reinforce', 'sac', 'sarsa', 'self_supervised', 'supervised', 'td3']
+    assert registry.list_algorithms() == ['a2c', 'behavior_cloning', 'contrastive_learning', 'ddpg', 'dqn', 'ppo', 'q_learning', 'reinforce', 'sac', 'sarsa', 'self_supervised', 'supervised', 'td3']
 
 
 def test_registry_does_not_run_rl_as_neural_training(registry):
