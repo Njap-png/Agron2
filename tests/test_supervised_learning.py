@@ -211,3 +211,341 @@ def test_invalid_model_output_shape(batch):
         SupervisedLearning().train_step(
             model, batch, optimizer
         )
+
+
+
+def test_gradient_clipping_configuration_accepts_positive_limit():
+    algorithm = SupervisedLearning(gradient_clip=1.0)
+    assert algorithm.gradient_clip == 1.0
+
+
+def test_gradient_clipping_can_be_disabled():
+    algorithm = SupervisedLearning(gradient_clip=None)
+    assert algorithm.gradient_clip is None
+
+
+@pytest.mark.parametrize("value", [0, -1, float("inf"), float("nan")])
+def test_invalid_gradient_clipping_limit_is_rejected(value):
+    with pytest.raises(ValueError):
+        SupervisedLearning(gradient_clip=value)
+
+
+def test_non_numeric_gradient_clipping_limit_is_rejected():
+    with pytest.raises(TypeError):
+        SupervisedLearning(gradient_clip="1.0")
+
+
+
+def test_gradient_clipping_limits_actual_gradient_norm(model, batch, optimizer):
+    limit = 1e-4
+    algorithm = SupervisedLearning(gradient_clip=limit)
+
+    result = algorithm.train_step(model, batch, optimizer)
+
+    gradients = [
+        parameter.grad.detach()
+        for parameter in model.parameters()
+        if parameter.grad is not None
+    ]
+    actual_norm = torch.linalg.vector_norm(
+        torch.stack([torch.linalg.vector_norm(gradient) for gradient in gradients])
+    )
+
+    assert result["gradient_norm"] > limit
+    assert actual_norm <= limit * 1.001
+
+
+def test_disabled_gradient_clipping_reports_actual_norm(model, batch, optimizer):
+    algorithm = SupervisedLearning(gradient_clip=None)
+
+    result = algorithm.train_step(model, batch, optimizer)
+
+    gradients = [
+        parameter.grad.detach()
+        for parameter in model.parameters()
+        if parameter.grad is not None
+    ]
+    actual_norm = torch.linalg.vector_norm(
+        torch.stack([torch.linalg.vector_norm(gradient) for gradient in gradients])
+    )
+
+    assert result["gradient_norm"] == pytest.approx(actual_norm.item(), rel=1e-5)
+
+
+
+def test_extremely_large_gradient_clipping_limit_is_rejected():
+    with pytest.raises(ValueError, match="finite and positive"):
+        SupervisedLearning(gradient_clip=10**1000)
+
+
+def test_gradient_accumulation_configuration():
+    assert SupervisedLearning().gradient_accumulation_steps == 1
+    assert SupervisedLearning(
+        gradient_accumulation_steps=4
+    ).gradient_accumulation_steps == 4
+
+
+@pytest.mark.parametrize("value", [0, -1])
+def test_invalid_gradient_accumulation_steps_are_rejected(value):
+    with pytest.raises(ValueError):
+        SupervisedLearning(gradient_accumulation_steps=value)
+
+
+@pytest.mark.parametrize("value", [True, 2.5, "4"])
+def test_non_integer_gradient_accumulation_steps_are_rejected(value):
+    with pytest.raises(TypeError):
+        SupervisedLearning(gradient_accumulation_steps=value)
+
+
+def test_gradient_accumulation_waits_for_configured_micro_batches(
+    model, batch
+):
+    algorithm = SupervisedLearning(gradient_accumulation_steps=2)
+    optimizer = torch.optim.SGD(model.parameters(), lr=0.1)
+
+    before = {
+        name: parameter.detach().clone()
+        for name, parameter in model.named_parameters()
+    }
+
+    first = algorithm.train_step(model, batch, optimizer)
+
+    assert first["optimizer_step"] == 0.0
+    assert first["accumulated_micro_batches"] == 1.0
+    assert first["accumulated_tokens"] == 8.0
+    assert all(
+        torch.equal(before[name], parameter.detach())
+        for name, parameter in model.named_parameters()
+    )
+
+    second = algorithm.train_step(model, batch, optimizer)
+
+    assert second["optimizer_step"] == 1.0
+    assert second["accumulated_micro_batches"] == 0.0
+    assert second["accumulated_tokens"] == 0.0
+    assert second["gradient_norm"] > 0
+    assert any(
+        not torch.equal(before[name], parameter.detach())
+        for name, parameter in model.named_parameters()
+    )
+
+
+def test_flush_accumulation_updates_partial_window(model, batch):
+    algorithm = SupervisedLearning(gradient_accumulation_steps=3)
+    optimizer = torch.optim.SGD(model.parameters(), lr=0.1)
+
+    before = {
+        name: parameter.detach().clone()
+        for name, parameter in model.named_parameters()
+    }
+
+    result = algorithm.train_step(model, batch, optimizer)
+
+    assert result["optimizer_step"] == 0.0
+
+    flushed = algorithm.flush_accumulation()
+
+    assert flushed is not None
+    assert flushed["optimizer_step"] == 1.0
+    assert flushed["accumulated_micro_batches"] == 1.0
+    assert flushed["accumulated_tokens"] == 8.0
+    assert flushed["gradient_norm"] > 0
+    assert any(
+        not torch.equal(before[name], parameter.detach())
+        for name, parameter in model.named_parameters()
+    )
+    assert algorithm.flush_accumulation() is None
+
+
+def test_flush_accumulation_without_pending_gradients_returns_none():
+    algorithm = SupervisedLearning(gradient_accumulation_steps=2)
+    assert algorithm.flush_accumulation() is None
+
+
+def test_accumulation_matches_combined_batch_token_weighted_update():
+    torch.manual_seed(123)
+    combined_model = TinyLanguageModel()
+    accumulated_model = TinyLanguageModel()
+    accumulated_model.load_state_dict(combined_model.state_dict())
+
+    batch_one = {
+        "input_ids": torch.tensor([[1, 2, 3, 4]]),
+        "labels": torch.tensor([[1, 2, 3, 4]]),
+    }
+    batch_two = {
+        "input_ids": torch.tensor([[4, 5, 6, 7]]),
+        "labels": torch.tensor([[4, 5, -100, -100]]),
+    }
+
+    combined_batch = {
+        "input_ids": torch.cat(
+            [batch_one["input_ids"], batch_two["input_ids"]],
+            dim=0,
+        ),
+        "labels": torch.cat(
+            [batch_one["labels"], batch_two["labels"]],
+            dim=0,
+        ),
+    }
+
+    combined_optimizer = torch.optim.SGD(
+        combined_model.parameters(), lr=0.05
+    )
+    accumulated_optimizer = torch.optim.SGD(
+        accumulated_model.parameters(), lr=0.05
+    )
+
+    SupervisedLearning().train_step(
+        combined_model,
+        combined_batch,
+        combined_optimizer,
+    )
+
+    algorithm = SupervisedLearning(gradient_accumulation_steps=2)
+    first = algorithm.train_step(
+        accumulated_model,
+        batch_one,
+        accumulated_optimizer,
+    )
+    second = algorithm.train_step(
+        accumulated_model,
+        batch_two,
+        accumulated_optimizer,
+    )
+
+    assert first["optimizer_step"] == 0.0
+    assert second["optimizer_step"] == 1.0
+
+    for combined_parameter, accumulated_parameter in zip(
+        combined_model.parameters(),
+        accumulated_model.parameters(),
+    ):
+        assert torch.allclose(
+            combined_parameter,
+            accumulated_parameter,
+            atol=1e-7,
+            rtol=1e-6,
+        )
+
+
+def test_accumulation_rejects_different_model_while_window_is_pending(
+    model, batch
+):
+    algorithm = SupervisedLearning(gradient_accumulation_steps=2)
+    optimizer = torch.optim.SGD(model.parameters(), lr=0.1)
+    other_model = TinyLanguageModel()
+
+    algorithm.train_step(model, batch, optimizer)
+
+    with pytest.raises(RuntimeError, match="Cannot change models"):
+        algorithm.train_step(other_model, batch, optimizer)
+
+
+def test_accumulation_rejects_different_optimizer_while_window_is_pending(
+    model, batch
+):
+    algorithm = SupervisedLearning(gradient_accumulation_steps=2)
+    optimizer = torch.optim.SGD(model.parameters(), lr=0.1)
+    other_optimizer = torch.optim.SGD(model.parameters(), lr=0.1)
+
+    algorithm.train_step(model, batch, optimizer)
+
+    with pytest.raises(RuntimeError, match="Cannot change optimizers"):
+        algorithm.train_step(model, batch, other_optimizer)
+
+
+def test_gradient_clipping_is_applied_after_accumulation(model, batch):
+    limit = 1e-4
+    algorithm = SupervisedLearning(
+        gradient_clip=limit,
+        gradient_accumulation_steps=2,
+    )
+    optimizer = torch.optim.SGD(model.parameters(), lr=0.1)
+
+    first = algorithm.train_step(model, batch, optimizer)
+    assert first["optimizer_step"] == 0.0
+    assert first["gradient_norm"] == 0.0
+
+    second = algorithm.train_step(model, batch, optimizer)
+
+    gradients = [
+        parameter.grad.detach()
+        for parameter in model.parameters()
+        if parameter.grad is not None
+    ]
+    actual_norm = torch.linalg.vector_norm(
+        torch.stack([
+            torch.linalg.vector_norm(gradient)
+            for gradient in gradients
+        ])
+    )
+
+    assert second["optimizer_step"] == 1.0
+    assert second["gradient_norm"] > limit
+    assert actual_norm <= limit * 1.001
+
+def test_backward_failure_clears_pending_accumulation(
+    model, batch, optimizer, monkeypatch
+):
+    algorithm = SupervisedLearning(gradient_accumulation_steps=2)
+
+    first = algorithm.train_step(model, batch, optimizer)
+    assert first["optimizer_step"] == 0.0
+
+    original_backward = torch.Tensor.backward
+    backward_calls = 0
+
+    def failing_backward(tensor, *args, **kwargs):
+        nonlocal backward_calls
+        backward_calls += 1
+
+        if backward_calls == 1:
+            raise RuntimeError("Simulated backward failure.")
+
+        return original_backward(tensor, *args, **kwargs)
+
+    monkeypatch.setattr(torch.Tensor, "backward", failing_backward)
+
+    with pytest.raises(RuntimeError, match="Simulated backward failure"):
+        algorithm.train_step(model, batch, optimizer)
+
+    monkeypatch.undo()
+
+    assert algorithm._accumulation_micro_batches == 0
+    assert algorithm._accumulation_tokens == 0
+    assert algorithm._accumulation_model is None
+    assert algorithm._accumulation_optimizer is None
+    assert all(parameter.grad is None for parameter in model.parameters())
+
+    recovered = algorithm.train_step(model, batch, optimizer)
+    assert recovered["optimizer_step"] == 0.0
+    assert recovered["accumulated_micro_batches"] == 1.0
+
+
+def test_optimizer_step_failure_clears_accumulation(
+    model, batch, optimizer, monkeypatch
+):
+    algorithm = SupervisedLearning(gradient_accumulation_steps=2)
+
+    first = algorithm.train_step(model, batch, optimizer)
+    assert first["optimizer_step"] == 0.0
+
+    def failing_step(*args, **kwargs):
+        raise RuntimeError("Simulated optimizer failure.")
+
+    monkeypatch.setattr(optimizer, "step", failing_step)
+
+    with pytest.raises(RuntimeError, match="Simulated optimizer failure"):
+        algorithm.train_step(model, batch, optimizer)
+
+    monkeypatch.undo()
+
+    assert algorithm._accumulation_micro_batches == 0
+    assert algorithm._accumulation_tokens == 0
+    assert algorithm._accumulation_model is None
+    assert algorithm._accumulation_optimizer is None
+    assert all(parameter.grad is None for parameter in model.parameters())
+
+    recovered = algorithm.train_step(model, batch, optimizer)
+    assert recovered["optimizer_step"] == 0.0
+    assert recovered["accumulated_micro_batches"] == 1.0
