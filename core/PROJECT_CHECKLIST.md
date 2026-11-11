@@ -91,9 +91,17 @@ Create a modular registry so algorithms can be tested and selected according to 
 - [x] Bayesian optimization.
 - [x] Neural architecture search.
 - [x] Retrieval and memory algorithms.
-- [ ] Generation and decoding strategies.
-- [ ] Statistical and numerical methods.
+- [x] Generation and decoding strategies.
+- [x] Statistical and numerical methods.
 - [ ] Training optimization techniques.
+  - [x] Gradient clipping with validated thresholds and gradient-norm monitoring.
+  - [x] Learning-rate scheduling (Step, Exponential, Cosine Annealing, and Reduce on Plateau).
+  - [x] Gradient accumulation.
+  - [x] Mixed-precision training (FP16/BF16).
+  - [ ] Learning-rate warmup.
+  - [ ] Activation checkpointing.
+  - [ ] Efficient data loading and memory optimization.
+  - [ ] Training performance benchmarking.
 
 ## PHASE 5 — Agron language model
 

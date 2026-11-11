@@ -549,3 +549,232 @@ def test_optimizer_step_failure_clears_accumulation(
     recovered = algorithm.train_step(model, batch, optimizer)
     assert recovered["optimizer_step"] == 0.0
     assert recovered["accumulated_micro_batches"] == 1.0
+
+# Mixed-precision training tests
+
+
+def test_mixed_precision_defaults_to_fp32():
+    algorithm = SupervisedLearning()
+
+    assert algorithm.mixed_precision == "none"
+    assert algorithm._grad_scaler is None
+
+
+def test_mixed_precision_rejects_invalid_configuration():
+    with pytest.raises(TypeError, match="must be a string"):
+        SupervisedLearning(mixed_precision=123)
+
+    with pytest.raises(ValueError, match="must be"):
+        SupervisedLearning(mixed_precision="fp32")
+
+
+def test_fp16_mixed_precision_rejects_cpu():
+    algorithm = SupervisedLearning(mixed_precision="fp16")
+
+    with pytest.raises(ValueError, match="requires a CUDA device"):
+        algorithm._validate_mixed_precision_device(torch.device("cpu"))
+
+
+def test_bf16_cpu_training_updates_parameters(batch):
+    torch.manual_seed(42)
+    model = TinyLanguageModel()
+    optimizer = torch.optim.AdamW(model.parameters(), lr=0.01)
+
+    algorithm = SupervisedLearning(mixed_precision="bf16")
+
+    before = [
+        parameter.detach().clone()
+        for parameter in model.parameters()
+    ]
+
+    result = algorithm.train_step(model, batch, optimizer)
+
+    changed = any(
+        not torch.equal(old, new.detach())
+        for old, new in zip(before, model.parameters())
+    )
+
+    assert result["loss"] > 0
+    assert torch.isfinite(torch.tensor(result["loss"]))
+    assert torch.isfinite(torch.tensor(result["gradient_norm"]))
+    assert result["optimizer_step"] == 1.0
+    assert result["optimizer_step_skipped"] == 0.0
+    assert changed
+
+
+def test_bf16_cpu_gradient_accumulation_and_clipping(batch):
+    torch.manual_seed(42)
+    model = TinyLanguageModel()
+    optimizer = torch.optim.AdamW(model.parameters(), lr=0.01)
+
+    algorithm = SupervisedLearning(
+        mixed_precision="bf16",
+        gradient_accumulation_steps=2,
+        gradient_clip=1.0,
+    )
+
+    first = algorithm.train_step(model, batch, optimizer)
+
+    assert first["optimizer_step"] == 0.0
+    assert first["accumulated_micro_batches"] == 1.0
+
+    second = algorithm.train_step(model, batch, optimizer)
+
+    assert second["optimizer_step"] == 1.0
+    assert second["optimizer_step_skipped"] == 0.0
+    assert torch.isfinite(torch.tensor(second["gradient_norm"]))
+    assert algorithm._accumulation_micro_batches == 0
+    assert algorithm._accumulation_tokens == 0
+
+
+def test_bf16_cpu_flushes_incomplete_accumulation(batch):
+    torch.manual_seed(42)
+    model = TinyLanguageModel()
+    optimizer = torch.optim.AdamW(model.parameters(), lr=0.01)
+
+    algorithm = SupervisedLearning(
+        mixed_precision="bf16",
+        gradient_accumulation_steps=3,
+    )
+
+    algorithm.train_step(model, batch, optimizer)
+
+    result = algorithm.flush_accumulation()
+
+    assert result is not None
+    assert result["optimizer_step"] == 1.0
+    assert result["optimizer_step_skipped"] == 0.0
+    assert result["accumulated_micro_batches"] == 1.0
+    assert result["accumulated_tokens"] == 8.0
+    assert torch.isfinite(torch.tensor(result["gradient_norm"]))
+    assert algorithm._accumulation_micro_batches == 0
+    assert algorithm._accumulation_tokens == 0
+
+
+
+# Mixed-precision failure-path regression tests
+
+# Mixed-precision failure-path regression tests
+
+
+def test_fp16_overflow_skips_update_and_clears_gradients():
+    model = TinyLanguageModel()
+    optimizer = torch.optim.AdamW(model.parameters(), lr=0.01)
+    algorithm = SupervisedLearning(mixed_precision="fp16")
+
+    class FakeGradScaler:
+        def __init__(self):
+            self.step_calls = 0
+            self.update_calls = 0
+
+        def unscale_(self, optimizer):
+            pass
+
+        def step(self, optimizer):
+            self.step_calls += 1
+
+        def update(self):
+            self.update_calls += 1
+
+    scaler = FakeGradScaler()
+    algorithm._get_grad_scaler = lambda: scaler
+
+    for parameter in model.parameters():
+        parameter.grad = torch.full_like(
+            parameter,
+            float("inf"),
+        )
+
+    algorithm._accumulation_micro_batches = 1
+    algorithm._accumulation_tokens = 4
+    algorithm._accumulation_model = model
+    algorithm._accumulation_optimizer = optimizer
+
+    gradient_norm, optimizer_updated = (
+        algorithm._apply_accumulated_gradients(model, optimizer)
+    )
+
+    assert optimizer_updated is False
+    assert gradient_norm == float("inf")
+    assert scaler.step_calls == 1
+    assert scaler.update_calls == 1
+    assert all(parameter.grad is None for parameter in model.parameters())
+    assert algorithm._accumulation_micro_batches == 0
+    assert algorithm._accumulation_tokens == 0
+
+
+def test_fp16_scaler_update_exception_is_not_retried():
+    model = TinyLanguageModel()
+    optimizer = torch.optim.AdamW(model.parameters(), lr=0.01)
+    algorithm = SupervisedLearning(mixed_precision="fp16")
+
+    class FakeGradScaler:
+        def __init__(self):
+            self.update_calls = 0
+
+        def unscale_(self, optimizer):
+            pass
+
+        def get_scale(self):
+            return 1024.0
+
+        def step(self, optimizer):
+            optimizer.step()
+
+        def update(self):
+            self.update_calls += 1
+            raise RuntimeError("Simulated GradScaler update failure.")
+
+    scaler = FakeGradScaler()
+    algorithm._get_grad_scaler = lambda: scaler
+
+    for parameter in model.parameters():
+        parameter.grad = torch.ones_like(parameter)
+
+    algorithm._accumulation_micro_batches = 1
+    algorithm._accumulation_tokens = 4
+    algorithm._accumulation_model = model
+    algorithm._accumulation_optimizer = optimizer
+
+    with pytest.raises(RuntimeError, match="Simulated GradScaler update failure"):
+        algorithm._apply_accumulated_gradients(model, optimizer)
+
+    assert scaler.update_calls == 1
+    assert all(parameter.grad is None for parameter in model.parameters())
+    assert algorithm._accumulation_micro_batches == 0
+    assert algorithm._accumulation_tokens == 0
+
+
+@pytest.mark.skipif(
+    not torch.cuda.is_available(),
+    reason="CUDA is unavailable.",
+)
+def test_fp16_cuda_training_updates_parameters(batch):
+    torch.manual_seed(42)
+
+    model = TinyLanguageModel().cuda()
+    cuda_batch = {
+        key: value.cuda()
+        for key, value in batch.items()
+    }
+    optimizer = torch.optim.AdamW(model.parameters(), lr=0.01)
+    algorithm = SupervisedLearning(mixed_precision="fp16")
+
+    before = [
+        parameter.detach().clone()
+        for parameter in model.parameters()
+    ]
+
+    result = algorithm.train_step(model, cuda_batch, optimizer)
+
+    changed = any(
+        not torch.equal(old, new.detach())
+        for old, new in zip(before, model.parameters())
+    )
+
+    assert result["loss"] > 0
+    assert torch.isfinite(torch.tensor(result["loss"]))
+    assert torch.isfinite(torch.tensor(result["gradient_norm"]))
+    assert result["optimizer_step"] == 1.0
+    assert result["optimizer_step_skipped"] == 0.0
+    assert changed

@@ -1,4 +1,5 @@
 ﻿import math
+from contextlib import nullcontext
 
 import torch
 import torch.nn.functional as F
@@ -17,6 +18,7 @@ class SupervisedLearning(LearningAlgorithmInterface):
         ignore_index: int = -100,
         gradient_clip: float | None = None,
         gradient_accumulation_steps: int = 1,
+        mixed_precision: str = 'none',
     ):
         if not isinstance(ignore_index, int) or isinstance(ignore_index, bool):
             raise TypeError("ignore_index must be an integer.")
@@ -54,13 +56,76 @@ class SupervisedLearning(LearningAlgorithmInterface):
 
         self.ignore_index = ignore_index
         self.gradient_clip = normalized_gradient_clip
+        if not isinstance(mixed_precision, str):
+            raise TypeError("mixed_precision must be a string.")
+
+        if mixed_precision not in ("none", "fp16", "bf16"):
+            raise ValueError(
+                "mixed_precision must be 'none', 'fp16', or 'bf16'."
+            )
+
         self.gradient_accumulation_steps = gradient_accumulation_steps
+        self.mixed_precision = mixed_precision
+        self._grad_scaler = None
 
         # State shared across consecutive gradient-accumulation micro-batches.
         self._accumulation_micro_batches = 0
         self._accumulation_tokens = 0
         self._accumulation_model: nn.Module | None = None
         self._accumulation_optimizer: torch.optim.Optimizer | None = None
+
+    def _autocast_context(self, device: torch.device):
+        if self.mixed_precision == "none":
+            return nullcontext()
+
+        dtype = (
+            torch.float16
+            if self.mixed_precision == "fp16"
+            else torch.bfloat16
+        )
+        return torch.autocast(device_type=device.type, dtype=dtype)
+
+    def _get_grad_scaler(self):
+        if self._grad_scaler is None:
+            self._grad_scaler = torch.amp.GradScaler(
+                device="cuda",
+                enabled=True,
+            )
+        return self._grad_scaler
+
+    def _update_grad_scaler(self, scaler) -> None:
+        """Update GradScaler and discard it if its internal state becomes invalid."""
+        try:
+            scaler.update()
+        except Exception:
+            self._grad_scaler = None
+            raise
+
+    def _validate_mixed_precision_device(self, device: torch.device) -> None:
+        """Reject mixed-precision modes unsupported by the execution device."""
+
+        if self.mixed_precision == "none":
+            return
+
+        if device.type not in ("cpu", "cuda"):
+            raise ValueError(
+                f"{self.mixed_precision} mixed precision is not supported "
+                f"on device type '{device.type}'."
+            )
+
+        if self.mixed_precision == "fp16" and device.type != "cuda":
+            raise ValueError(
+                "FP16 mixed precision requires a CUDA device."
+            )
+
+        if (
+            self.mixed_precision == "bf16"
+            and device.type == "cuda"
+            and not torch.cuda.is_bf16_supported()
+        ):
+            raise ValueError(
+                "BF16 mixed precision requires CUDA hardware with BF16 support."
+            )
 
     @staticmethod
     def _extract_logits(output: object) -> torch.Tensor:
@@ -95,7 +160,7 @@ class SupervisedLearning(LearningAlgorithmInterface):
         self,
         model: nn.Module,
         optimizer: torch.optim.Optimizer,
-    ) -> float:
+    ) -> tuple[float, bool]:
         """Normalize, validate, clip and apply accumulated gradients."""
 
         if self._accumulation_micro_batches < 1:
@@ -112,6 +177,9 @@ class SupervisedLearning(LearningAlgorithmInterface):
                 "Accumulated gradients belong to a different optimizer."
             )
 
+        scaler = self._get_grad_scaler() if self.mixed_precision == "fp16" else None
+        scaler_update_pending = False
+
         try:
             gradients = [
                 parameter.grad
@@ -124,17 +192,34 @@ class SupervisedLearning(LearningAlgorithmInterface):
                     "Gradient accumulation produced no gradients."
                 )
 
+            # FP16 gradients must be unscaled before normalization or clipping.
+            if scaler is not None:
+                scaler.unscale_(optimizer)
+                scaler_update_pending = True
+
             # Convert summed token gradients into a token-average gradient.
             for gradient in gradients:
                 gradient.div_(self._accumulation_tokens)
 
-            if not all(
+            gradients_finite = all(
                 torch.isfinite(gradient).all().item()
                 for gradient in gradients
-            ):
-                raise FloatingPointError(
-                    "Accumulated gradients contain non-finite values."
-                )
+            )
+
+            if not gradients_finite:
+                if scaler is None:
+                    raise FloatingPointError(
+                        "Accumulated gradients contain non-finite values."
+                    )
+
+                # GradScaler recorded the overflow during unscale_.
+                # Skip the optimizer update and reduce the scaling factor.
+                scaler.step(optimizer)
+                scaler_update_pending = False
+                self._update_grad_scaler(scaler)
+                optimizer.zero_grad(set_to_none=True)
+                self._reset_accumulation()
+                return float("inf"), False
 
             if self.gradient_clip is not None:
                 gradient_norm = nn.utils.clip_grad_norm_(
@@ -154,16 +239,35 @@ class SupervisedLearning(LearningAlgorithmInterface):
                     "Accumulated gradient norm is not finite."
                 )
 
-            optimizer.step()
+            if scaler is not None:
+                old_scale = scaler.get_scale()
+                scaler.step(optimizer)
+                scaler_update_pending = False
+                self._update_grad_scaler(scaler)
+
+                # A reduced scale indicates that GradScaler skipped the update.
+                optimizer_updated = scaler.get_scale() >= old_scale
+            else:
+                optimizer.step()
+                optimizer_updated = True
+
             result = float(gradient_norm.detach().item())
 
         except Exception:
+            # Clear GradScaler's per-optimizer state if unscale_ was completed
+            # but the normal scaler update path did not finish.
+            if scaler is not None and scaler_update_pending:
+                try:
+                    scaler.update()
+                except Exception:
+                    self._grad_scaler = None
+
             optimizer.zero_grad(set_to_none=True)
             self._reset_accumulation()
             raise
 
         self._reset_accumulation()
-        return result
+        return result, optimizer_updated
 
     def flush_accumulation(self) -> dict[str, float] | None:
         """Apply a pending partial accumulation window, if one exists."""
@@ -180,13 +284,14 @@ class SupervisedLearning(LearningAlgorithmInterface):
         micro_batches = self._accumulation_micro_batches
         tokens = self._accumulation_tokens
 
-        gradient_norm = self._apply_accumulated_gradients(
+        gradient_norm, optimizer_updated = self._apply_accumulated_gradients(
             model,
             optimizer,
         )
 
         return {
-            "optimizer_step": 1.0,
+            "optimizer_step": float(optimizer_updated),
+            "optimizer_step_skipped": float(not optimizer_updated),
             "gradient_norm": gradient_norm,
             "accumulated_micro_batches": float(micro_batches),
             "accumulated_tokens": float(tokens),
@@ -251,6 +356,8 @@ class SupervisedLearning(LearningAlgorithmInterface):
         if input_ids.device != next(model.parameters(), input_ids).device:
             raise ValueError("Batch tensors must be on the model's device.")
 
+        self._validate_mixed_precision_device(input_ids.device)
+
         if self._accumulation_micro_batches > 0:
             if self._accumulation_model is not model:
                 raise RuntimeError(
@@ -269,34 +376,35 @@ class SupervisedLearning(LearningAlgorithmInterface):
             self._accumulation_optimizer = optimizer
 
         model.train()
-        output = model(input_ids)
-        logits = self._extract_logits(output)
+        with self._autocast_context(input_ids.device):
+            output = model(input_ids)
+            logits = self._extract_logits(output)
 
-        if logits.shape[:2] != input_ids.shape:
-            raise ValueError(
-                "Model logits batch and sequence dimensions "
-                "must match input_ids."
+            if logits.shape[:2] != input_ids.shape:
+                raise ValueError(
+                    "Model logits batch and sequence dimensions "
+                    "must match input_ids."
+                )
+
+            if logits.device != labels.device:
+                raise ValueError("Model logits and labels must share a device.")
+
+            predictions = logits[:, :-1, :].contiguous()
+            targets = labels[:, 1:].contiguous()
+
+            valid_tokens = int(targets.ne(self.ignore_index).sum().item())
+
+            if valid_tokens == 0:
+                raise ValueError("Batch contains no valid next-token targets.")
+
+            # Sum token losses so micro-batches with different valid-token
+            # counts receive the correct relative weighting.
+            loss_sum = F.cross_entropy(
+                predictions.reshape(-1, predictions.size(-1)),
+                targets.reshape(-1).long(),
+                ignore_index=self.ignore_index,
+                reduction="sum",
             )
-
-        if logits.device != labels.device:
-            raise ValueError("Model logits and labels must share a device.")
-
-        predictions = logits[:, :-1, :].contiguous()
-        targets = labels[:, 1:].contiguous()
-
-        valid_tokens = int(targets.ne(self.ignore_index).sum().item())
-
-        if valid_tokens == 0:
-            raise ValueError("Batch contains no valid next-token targets.")
-
-        # Sum token losses so that micro-batches with different numbers
-        # of valid tokens receive the correct relative weighting.
-        loss_sum = F.cross_entropy(
-            predictions.reshape(-1, predictions.size(-1)),
-            targets.reshape(-1).long(),
-            ignore_index=self.ignore_index,
-            reduction="sum",
-        )
 
         if not torch.isfinite(loss_sum).item():
             raise FloatingPointError("Supervised learning loss is not finite.")
@@ -306,8 +414,13 @@ class SupervisedLearning(LearningAlgorithmInterface):
         if not math.isfinite(loss_value):
             raise FloatingPointError("Training produced a non-finite loss.")
 
+        scaler = self._get_grad_scaler() if self.mixed_precision == "fp16" else None
+
         try:
-            loss_sum.backward()
+            if scaler is not None:
+                scaler.scale(loss_sum).backward()
+            else:
+                loss_sum.backward()
         except Exception:
             optimizer.zero_grad(set_to_none=True)
             self._reset_accumulation()
@@ -324,7 +437,9 @@ class SupervisedLearning(LearningAlgorithmInterface):
             self._reset_accumulation()
             raise RuntimeError("Supervised learning produced no gradients.")
 
-        if not all(
+        # FP16 gradients are scaled and are validated after scaler.unscale_()
+        # at the optimizer-update boundary.
+        if scaler is None and not all(
             torch.isfinite(gradient).all().item()
             for gradient in gradients
         ):
@@ -341,31 +456,30 @@ class SupervisedLearning(LearningAlgorithmInterface):
         accumulated_tokens = self._accumulation_tokens
 
         optimizer_step = 0.0
+        optimizer_step_skipped = 0.0
         gradient_norm = 0.0
 
         if (
             self._accumulation_micro_batches
             >= self.gradient_accumulation_steps
         ):
-            gradient_norm = self._apply_accumulated_gradients(
+            gradient_norm, optimizer_updated = self._apply_accumulated_gradients(
                 model,
                 optimizer,
             )
-            optimizer_step = 1.0
+            optimizer_step = float(optimizer_updated)
+            optimizer_step_skipped = float(not optimizer_updated)
 
         return {
             "loss": loss_value,
             "tokens": float(valid_tokens),
             "gradient_norm": gradient_norm,
             "optimizer_step": optimizer_step,
+            "optimizer_step_skipped": optimizer_step_skipped,
             "accumulated_micro_batches": float(
-                accumulated_micro_batches
-                if optimizer_step == 0.0
-                else 0
+                self._accumulation_micro_batches
             ),
             "accumulated_tokens": float(
-                accumulated_tokens
-                if optimizer_step == 0.0
-                else 0
+                self._accumulation_tokens
             ),
         }
