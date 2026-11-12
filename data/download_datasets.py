@@ -92,7 +92,20 @@ def save_manifest(path, data):
 def load_manifest(path):
     if not path.exists():
         return None
-    return json.loads(path.read_text(encoding="utf-8"))
+
+    try:
+        manifest = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        raise ValueError(
+            f"Invalid manifest JSON in {path}: {exc}"
+        ) from exc
+
+    if not isinstance(manifest, dict):
+        raise ValueError(
+            f"Manifest must contain a JSON object: {path}"
+        )
+
+    return manifest
 
 
 def count_saved_examples(path):
@@ -153,14 +166,58 @@ def download_dataset(dataset_name, max_examples):
 
     config = DATASETS[dataset_name]
 
+    MANIFEST_DIR.mkdir(parents=True, exist_ok=True)
+    manifest_path = MANIFEST_DIR / f"{dataset_name}.json"
+    manifest = load_manifest(manifest_path)
+
+    if manifest is not None:
+        required_identity = {
+            "dataset_name": dataset_name,
+            "repository": config["repo"],
+            "subject": config["subject"],
+        }
+
+        for field, expected_value in required_identity.items():
+            if manifest.get(field) != expected_value:
+                raise RuntimeError(
+                    f"Dataset manifest {field} does not match "
+                    f"the selected dataset configuration."
+                )
+
+        optional_identity = {
+            "configuration": config["config"],
+            "split": config["split"],
+        }
+
+        for field, expected_value in optional_identity.items():
+            if field in manifest and manifest[field] != expected_value:
+                raise RuntimeError(
+                    f"Dataset manifest {field} does not match "
+                    f"the selected dataset configuration."
+                )
+
+        saved_count_value = manifest.get("examples_saved")
+
+        if (
+            isinstance(saved_count_value, bool)
+            or not isinstance(saved_count_value, int)
+            or saved_count_value < 0
+        ):
+            raise ValueError(
+                "Manifest examples_saved must be a non-negative integer."
+            )
+
+        valid_statuses = {"in_progress", "incomplete", "completed"}
+        status = manifest.get("status")
+
+        if not isinstance(status, str) or status not in valid_statuses:
+            raise ValueError(
+                f"Manifest status must be one of: {', '.join(sorted(valid_statuses))}."
+            )
+
     subject_dir = RAW_DIR / config["subject"]
     subject_dir.mkdir(parents=True, exist_ok=True)
-    MANIFEST_DIR.mkdir(parents=True, exist_ok=True)
-
     output_path = subject_dir / f"{dataset_name}.txt"
-    manifest_path = MANIFEST_DIR / f"{dataset_name}.json"
-
-    manifest = load_manifest(manifest_path)
 
     if manifest is None:
         saved_count = 0
@@ -181,10 +238,7 @@ def download_dataset(dataset_name, max_examples):
             "created_at": datetime.now(timezone.utc).isoformat(),
         }
     else:
-        saved_count = int(manifest.get("examples_saved", 0))
-
-        if manifest.get("repository") != config["repo"]:
-            raise RuntimeError("Dataset repository does not match manifest.")
+        saved_count = manifest["examples_saved"]
 
         if saved_count > 0 and not output_path.exists():
             raise RuntimeError(
@@ -199,6 +253,35 @@ def download_dataset(dataset_name, max_examples):
             f"Manifest says {saved_count}; file contains {actual_count}. "
             "No changes were made. Investigate before continuing."
         )
+
+    if manifest is not None:
+        migration_metadata = {
+            "configuration": config["config"],
+            "split": config["split"],
+            "license": config["license"],
+            "dataset_card": (
+                "https://huggingface.co/datasets/" + config["repo"]
+            ),
+        }
+
+        if "output_file" not in manifest:
+            try:
+                migration_metadata["output_file"] = str(
+                    output_path.relative_to(PROJECT_ROOT)
+                )
+            except ValueError:
+                migration_metadata["output_file"] = str(output_path)
+
+        manifest_changed = False
+
+        for field, value in migration_metadata.items():
+            if field not in manifest:
+                manifest[field] = value
+                manifest_changed = True
+
+        if manifest_changed:
+            save_manifest(manifest_path, manifest)
+            print("Older dataset manifest upgraded safely.")
 
     if actual_count >= max_examples:
         print("Requested dataset size already available.")
@@ -228,9 +311,10 @@ def download_dataset(dataset_name, max_examples):
     if config["config"]:
         arguments["name"] = config["config"]
 
-    dataset = load_dataset(**arguments).skip(saved_count)
+    dataset = load_dataset(**arguments)
 
     current_count = saved_count
+    matched_existing_count = 0
     mode = "a" if saved_count else "w"
 
     try:
@@ -244,6 +328,11 @@ def download_dataset(dataset_name, max_examples):
                 text = format_example(example, config)
 
                 if not text:
+                    continue
+
+                # Resume by counting valid formatted examples, not raw rows.
+                if matched_existing_count < saved_count:
+                    matched_existing_count += 1
                     continue
 
                 output_file.write(text + "\n\n")
@@ -266,6 +355,13 @@ def download_dataset(dataset_name, max_examples):
 
                 if current_count >= max_examples:
                     break
+
+            if matched_existing_count != saved_count:
+                raise RuntimeError(
+                    "The source dataset no longer contains enough valid "
+                    "examples to match the existing download. "
+                    "No new examples were appended."
+                )
 
     except KeyboardInterrupt:
         print("\nDownload interrupted. Saved progress is retained.")

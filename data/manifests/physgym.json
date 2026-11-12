@@ -7,8 +7,8 @@
     "license": "CC0-1.0",
     "dataset_card": "https://huggingface.co/datasets/YimengChen/PhysGym",
     "output_file": "data\\raw\\science_physics\\physgym.txt",
-    "examples_saved": 10,
-    "status": "completed",
+    "examples_saved": 97,
+    "status": "incomplete",
     "created_at": "2026-11-04T08:02:27.825654+00:00",
-    "last_updated": "2026-11-04T08:02:37.875305+00:00"
+    "last_updated": "2026-11-12T07:59:58.012106+00:00"
 }

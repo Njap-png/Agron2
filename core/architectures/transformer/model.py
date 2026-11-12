@@ -1,6 +1,7 @@
 
 import torch
 from torch import nn
+from torch.utils.checkpoint import checkpoint
 
 from core.architectures.transformer.attention import CausalSelfAttention
 from core.architectures.transformer.embeddings import TokenPositionalEmbedding
@@ -75,6 +76,7 @@ class AgronTransformer(nn.Module, SequenceEncoderInterface):
         activation: str = "silu",
         normalization: str = "layernorm",
         use_bias: bool = True,
+        activation_checkpointing: bool = False,
     ):
         super().__init__()
 
@@ -95,6 +97,13 @@ class AgronTransformer(nn.Module, SequenceEncoderInterface):
         self.context_length = context_length
         self.d_model = d_model
         self.tie_embeddings = tie_embeddings
+
+        if not isinstance(activation_checkpointing, bool):
+            raise TypeError(
+                "activation_checkpointing must be a boolean."
+            )
+
+        self.activation_checkpointing = activation_checkpointing
 
         self.embeddings = TokenPositionalEmbedding(
             vocab_size=vocab_size,
@@ -163,7 +172,19 @@ class AgronTransformer(nn.Module, SequenceEncoderInterface):
 
         x = self.embeddings(token_ids)
         for block in self.blocks:
-            x = block(x)
+            if (
+                self.activation_checkpointing
+                and self.training
+                and torch.is_grad_enabled()
+            ):
+                x = checkpoint(
+                    block,
+                    x,
+                    use_reentrant=False,
+                    preserve_rng_state=True,
+                )
+            else:
+                x = block(x)
         return self.final_norm(x)
 
     def forward(

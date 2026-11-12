@@ -1,14 +1,14 @@
 {
-  "dataset_name": "nan_do_python",
-  "repository": "Nan-Do/instructional_code-search-net-python",
-  "configuration": null,
-  "split": "train",
-  "subject": "python",
-  "license": "Apache-2.0",
-  "dataset_card": "https://huggingface.co/datasets/Nan-Do/instructional_code-search-net-python",
-  "output_file": "data/raw/python/nan_do_python.txt",
-  "examples_saved": 10,
-  "status": "completed",
-  "created_at": "2026-11-04T07:39:21.241719+00:00",
-  "last_updated": "2026-11-04T07:40:31.250632+00:00"
+    "dataset_name": "nan_do_python",
+    "repository": "Nan-Do/instructional_code-search-net-python",
+    "configuration": null,
+    "split": "train",
+    "subject": "python",
+    "license": "Apache-2.0",
+    "dataset_card": "https://huggingface.co/datasets/Nan-Do/instructional_code-search-net-python",
+    "output_file": "data/raw/python/nan_do_python.txt",
+    "examples_saved": 1000,
+    "status": "completed",
+    "created_at": "2026-11-04T07:39:21.241719+00:00",
+    "last_updated": "2026-11-12T07:02:24.069180+00:00"
 }

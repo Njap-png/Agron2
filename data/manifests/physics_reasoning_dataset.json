@@ -1,0 +1,29 @@
+{
+  "dataset_name": "physics_reasoning_dataset",
+  "repository": "convaiinnovations/physics-reasoning-dataset",
+  "subject": "science_physics",
+  "license": "MIT",
+  "dataset_card": "https://huggingface.co/datasets/convaiinnovations/physics-reasoning-dataset",
+  "source_url": "https://huggingface.co/datasets/convaiinnovations/physics-reasoning-dataset/resolve/main/physics_dataset_streaming.jsonl",
+  "source_schema": {
+    "x_t": "Original physics question",
+    "x_next": "Worked solution or answer",
+    "x_prime": "Alternate question, retained in archive",
+    "x_cf": "Counterfactual question, retained in archive",
+    "property": "Physics concept"
+  },
+  "schema_note": "The imported JSONL was inspected directly. Its actual fields differ from some older README and dataset-card descriptions.",
+  "selection": "First eligible unique question-answer pairs in source order; exact question-and-answer duplicates against PhysGym and within this import are excluded.",
+  "source_records_parsed": 9990,
+  "examples_saved": 903,
+  "selected_examples": 903,
+  "duplicates_skipped": 0,
+  "records_missing_question_or_answer": 0,
+  "records_rejected_by_quality_checks": 0,
+  "status": "completed",
+  "archive_file": "data\\raw\\science_physics\\physics_reasoning_dataset.jsonl",
+  "output_file": "data\\raw\\science_physics\\physics_reasoning_dataset.txt",
+  "existing_physics_file": "data\\raw\\science_physics\\physgym.txt",
+  "source_sha256": "0848387cd66427b08ea501462ee08c43532fd9beb3b80919b29baf3ed2ecf140",
+  "created_at": "2026-11-12T08:26:10.981106+00:00"
+}

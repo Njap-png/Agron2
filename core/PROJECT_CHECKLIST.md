@@ -93,20 +93,20 @@ Create a modular registry so algorithms can be tested and selected according to 
 - [x] Retrieval and memory algorithms.
 - [x] Generation and decoding strategies.
 - [x] Statistical and numerical methods.
-- [ ] Training optimization techniques.
+- [x] Training optimization techniques.
   - [x] Gradient clipping with validated thresholds and gradient-norm monitoring.
   - [x] Learning-rate scheduling (Step, Exponential, Cosine Annealing, and Reduce on Plateau).
   - [x] Gradient accumulation.
   - [x] Mixed-precision training (FP16/BF16).
-  - [ ] Learning-rate warmup.
-  - [ ] Activation checkpointing.
-  - [ ] Efficient data loading and memory optimization.
-  - [ ] Training performance benchmarking.
+  - [x] Learning-rate warmup.
+  - [x] Activation checkpointing.
+  - [x] Efficient data loading and memory optimization.
+  - [x] Training performance benchmarking.
 
 ## PHASE 5 — Agron language model
 
-- [ ] Design the new tokenizer.
-- [ ] Train the tokenizer.
+- [x] Design the new tokenizer.
+- [x] Train the tokenizer.
 - [ ] Implement a new Transformer language model.
 - [ ] Initialize completely new random weights.
 - [ ] Calculate and record parameter count.

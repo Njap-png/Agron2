@@ -7,8 +7,8 @@
     "license": "Apache-2.0",
     "dataset_card": "https://huggingface.co/datasets/AlicanKiraz0/Cybersecurity-Dataset-Heimdall-v1.1",
     "output_file": "data\\raw\\cybersecurity\\heimdall_cybersecurity.txt",
-    "examples_saved": 10,
+    "examples_saved": 1000,
     "status": "completed",
     "created_at": "2026-11-04T07:50:20.163565+00:00",
-    "last_updated": "2026-11-04T07:54:02.416118+00:00"
+    "last_updated": "2026-11-12T07:58:44.326316+00:00"
 }

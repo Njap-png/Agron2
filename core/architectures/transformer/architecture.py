@@ -62,4 +62,5 @@ class TransformerArchitecture(ArchitectureInterface):
             activation=config.get("activation", "silu"),
             normalization=config.get("normalization", "layernorm"),
             use_bias=config.get("use_bias", True),
+            activation_checkpointing=config.get("activation_checkpointing", False),
         )

@@ -1,9 +1,11 @@
-"""Learning-rate scheduler implementations for Agron."""
+﻿"""Learning-rate scheduler implementations for Agron."""
 
 import math
 from typing import Any
 
 import torch
+
+from core.learning.schedulers.warmup import WarmupScheduler
 
 
 class LearningRateSchedulerAlgorithm:
@@ -30,8 +32,52 @@ class LearningRateSchedulerAlgorithm:
         self,
         optimizer: torch.optim.Optimizer,
         config: Any,
+    ) -> Any:
+        """Build an optional warmup followed by a learning-rate scheduler."""
+
+        warmup_steps = self._non_negative_int(
+            self._get(config, "warmup_steps", 0),
+            "warmup_steps",
+        )
+
+        scheduler_name = self._get(config, "scheduler", "step")
+        if not isinstance(scheduler_name, str):
+            raise TypeError("scheduler must be a string.")
+
+        scheduler_name = scheduler_name.strip().lower()
+
+        if scheduler_name == "none":
+            if warmup_steps == 0:
+                raise ValueError(
+                    "scheduler='none' requires positive warmup_steps."
+                )
+            after_scheduler = None
+        else:
+            after_scheduler = self._build_base_scheduler(
+                optimizer,
+                config,
+            )
+
+        if warmup_steps == 0:
+            return after_scheduler
+
+        return WarmupScheduler(
+            optimizer,
+            warmup_steps=warmup_steps,
+            start_factor=self._get(
+                config,
+                "warmup_start_factor",
+                0.1,
+            ),
+            after_scheduler=after_scheduler,
+        )
+
+    def _build_base_scheduler(
+        self,
+        optimizer: torch.optim.Optimizer,
+        config: Any,
     ) -> torch.optim.lr_scheduler.LRScheduler | torch.optim.lr_scheduler.ReduceLROnPlateau:
-        """Build a scheduler for an existing PyTorch optimizer."""
+        """Build one of the existing PyTorch learning-rate schedulers."""
 
         if not isinstance(optimizer, torch.optim.Optimizer):
             raise TypeError("optimizer must be a PyTorch Optimizer.")
@@ -211,4 +257,3 @@ class LearningRateSchedulerAlgorithm:
             raise ValueError(f"{name} must be finite and non-negative.")
 
         return result
-

@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-11-04T08:16:53.294611+00:00",
+  "generated_at": "2026-11-12T08:32:20.081389+00:00",
   "thresholds": {
     "minimum_question_characters": 20,
     "minimum_answer_characters": 20,
     "maximum_example_characters": 20000
   },
   "summary": {
-    "total_records": 60,
-    "valid_records": 60,
-    "invalid_records": 0,
-    "warnings": 0,
+    "total_records": 6003,
+    "valid_records": 6000,
+    "invalid_records": 3,
+    "warnings": 60,
     "duplicate_records": 0,
     "missing_files": 0
   },
@@ -18,29 +18,32 @@
       "files": [
         {
           "file": "english/alpaca_cleaned.txt",
-          "records": 10,
-          "valid_records": 10,
-          "invalid_records": 0
+          "records": 1003,
+          "valid_records": 1000,
+          "invalid_records": 3
         }
       ],
-      "records": 10,
-      "valid_records": 10,
-      "invalid_records": 0,
-      "warnings": 0,
+      "records": 1003,
+      "valid_records": 1000,
+      "invalid_records": 3,
+      "warnings": 39,
       "duplicate_records": 0,
-      "issues": {}
+      "issues": {
+        "Very short answer": 36,
+        "Missing Assistant section": 3
+      }
     },
     "mathematics": {
       "files": [
         {
           "file": "mathematics/gsm8k.txt",
-          "records": 10,
-          "valid_records": 10,
+          "records": 1000,
+          "valid_records": 1000,
           "invalid_records": 0
         }
       ],
-      "records": 10,
-      "valid_records": 10,
+      "records": 1000,
+      "valid_records": 1000,
       "invalid_records": 0,
       "warnings": 0,
       "duplicate_records": 0,
@@ -49,46 +52,51 @@
     "python": {
       "files": [
         {
-          "file": "programming/nan_do_python.txt",
-          "records": 10,
-          "valid_records": 10,
+          "file": "python/nan_do_python.txt",
+          "records": 1000,
+          "valid_records": 1000,
           "invalid_records": 0
         }
       ],
-      "records": 10,
-      "valid_records": 10,
+      "records": 1000,
+      "valid_records": 1000,
       "invalid_records": 0,
-      "warnings": 0,
+      "warnings": 2,
       "duplicate_records": 0,
-      "issues": {}
+      "issues": {
+        "Very short answer": 1,
+        "Unusually long example": 1
+      }
     },
     "javascript": {
       "files": [
         {
           "file": "programming/nan_do_javascript.txt",
-          "records": 10,
-          "valid_records": 10,
+          "records": 1000,
+          "valid_records": 1000,
           "invalid_records": 0
         }
       ],
-      "records": 10,
-      "valid_records": 10,
+      "records": 1000,
+      "valid_records": 1000,
       "invalid_records": 0,
-      "warnings": 0,
+      "warnings": 19,
       "duplicate_records": 0,
-      "issues": {}
+      "issues": {
+        "Very short answer": 19
+      }
     },
     "cybersecurity": {
       "files": [
         {
           "file": "cybersecurity/heimdall_cybersecurity.txt",
-          "records": 10,
-          "valid_records": 10,
+          "records": 1000,
+          "valid_records": 1000,
           "invalid_records": 0
         }
       ],
-      "records": 10,
-      "valid_records": 10,
+      "records": 1000,
+      "valid_records": 1000,
       "invalid_records": 0,
       "warnings": 0,
       "duplicate_records": 0,
@@ -98,13 +106,19 @@
       "files": [
         {
           "file": "science_physics/physgym.txt",
-          "records": 10,
-          "valid_records": 10,
+          "records": 97,
+          "valid_records": 97,
+          "invalid_records": 0
+        },
+        {
+          "file": "science_physics/physics_reasoning_dataset.txt",
+          "records": 903,
+          "valid_records": 903,
           "invalid_records": 0
         }
       ],
-      "records": 10,
-      "valid_records": 10,
+      "records": 1000,
+      "valid_records": 1000,
       "invalid_records": 0,
       "warnings": 0,
       "duplicate_records": 0,

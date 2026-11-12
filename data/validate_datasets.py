@@ -16,10 +16,13 @@ REPORT_PATH = MANIFEST_DIR / "quality_report.json"
 SUBJECTS = {
     "english": ["english/alpaca_cleaned.txt"],
     "mathematics": ["mathematics/gsm8k.txt"],
-    "python": ["programming/nan_do_python.txt"],
+    "python": ["python/nan_do_python.txt"],
     "javascript": ["programming/nan_do_javascript.txt"],
     "cybersecurity": ["cybersecurity/heimdall_cybersecurity.txt"],
-    "science_physics": ["science_physics/physgym.txt"],
+    "science_physics": [
+        "science_physics/physgym.txt",
+        "science_physics/physics_reasoning_dataset.txt",
+    ],
 }
 
 MIN_QUESTION_LENGTH = 20

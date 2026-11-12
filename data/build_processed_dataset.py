@@ -1,17 +1,22 @@
-
-import json
+﻿import json
+import os
+import shutil
+import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
-from validate_datasets import SUBJECTS, parse_records
+try:
+    from .validate_datasets import SUBJECTS, inspect_record, parse_records
+except ImportError:
+    from validate_datasets import SUBJECTS, inspect_record, parse_records
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 RAW_DIR = PROJECT_ROOT / "data" / "raw"
-PROCESSED_DIR = PROJECT_ROOT / "data" / "processed"
+PROCESSED_DIR = PROJECT_ROOT / "data" / "processed_expanded"
 MANIFEST_DIR = PROJECT_ROOT / "data" / "manifests"
 
-# Approved improvements. Record numbers are one-based.
+# Approved improvements. Record numbers are one-based within each source file.
 APPROVED_IMPROVEMENTS = {
     "javascript": {
         2: """The function discovers and reads TypeScript declaration and source files starting from the supplied entry points.
@@ -33,118 +38,240 @@ The finally block records a NodeEndNativeRequire event regardless of whether the
 
 def replace_answer(record, new_answer):
     """Replace only the Assistant answer while preserving the question."""
-
     marker = "Assistant:"
 
     if marker not in record:
         raise ValueError("Record has no Assistant section.")
 
     question, _old_answer = record.split(marker, 1)
-
     return question.rstrip() + "\nAssistant: " + new_answer.strip()
 
 
-def main():
-    PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
-    MANIFEST_DIR.mkdir(parents=True, exist_ok=True)
+def build_processed_dataset(
+    *,
+    raw_dir=RAW_DIR,
+    output_dir=PROCESSED_DIR,
+    manifest_path=MANIFEST_DIR / "processed_dataset_expanded_manifest.json",
+    subjects=None,
+    improvements=None,
+):
+    """Build a validated corpus without overwriting existing outputs."""
 
-    manifest = {
-        "generated_at": datetime.now(timezone.utc).isoformat(),
-        "source_directory": "data/raw",
-        "output_directory": "data/processed",
-        "originals_modified": False,
-        "improvements": [],
-        "subjects": {}
-    }
+    raw_dir = Path(raw_dir)
+    output_dir = Path(output_dir)
+    manifest_path = Path(manifest_path)
+    subjects = SUBJECTS if subjects is None else subjects
+    improvements = APPROVED_IMPROVEMENTS if improvements is None else improvements
 
+    if not isinstance(subjects, dict) or not subjects:
+        raise ValueError("subjects must be a non-empty dictionary.")
+
+    if output_dir.exists():
+        raise FileExistsError(f"Output directory already exists: {output_dir}")
+
+    if manifest_path.exists():
+        raise FileExistsError(f"Manifest already exists: {manifest_path}")
+
+    # Read and validate every source before creating any output.
+    prepared = {}
     total_examples = 0
     total_improved = 0
+    total_excluded = 0
+    total_warnings = 0
+    all_exclusions = []
 
-    for subject, files in SUBJECTS.items():
-        subject_records = []
+    for subject, relative_paths in subjects.items():
+        if not isinstance(subject, str) or not subject:
+            raise ValueError("Subject names must be non-empty strings.")
+
+        if not isinstance(relative_paths, (list, tuple)) or not relative_paths:
+            raise ValueError(f"Source paths for {subject} must be a non-empty list.")
+
+        accepted_records = []
         source_details = []
+        excluded_records = []
+        subject_warnings = 0
 
-        for relative_path in files:
-            source_path = RAW_DIR / relative_path
+        for relative_path in relative_paths:
+            source_path = raw_dir / relative_path
 
-            if not source_path.exists():
-                raise FileNotFoundError(
-                    f"Missing source dataset: {source_path}"
-                )
+            if not source_path.is_file():
+                raise FileNotFoundError(f"Missing source dataset: {source_path}")
 
             content = source_path.read_text(encoding="utf-8")
             records = parse_records(content)
 
+            if not records:
+                raise ValueError(f"No records found in source dataset: {source_path}")
+
             for number, original_record in enumerate(records, start=1):
+                validation = inspect_record(original_record)
+
+                if not validation["valid"]:
+                    exclusion = {
+                        "source_file": str(relative_path),
+                        "record": number,
+                        "issues": list(validation["issues"]),
+                    }
+                    excluded_records.append(exclusion)
+                    all_exclusions.append({
+                        "subject": subject,
+                        **exclusion,
+                    })
+                    total_excluded += 1
+                    continue
+
+                warnings = list(validation["issues"])
+                subject_warnings += len(warnings)
+                total_warnings += len(warnings)
+
                 processed_record = original_record
                 improved = False
 
-                replacement = APPROVED_IMPROVEMENTS.get(
-                    subject, {}
-                ).get(number)
+                replacement = improvements.get(subject, {}).get(number)
 
                 if replacement is not None:
-                    processed_record = replace_answer(
-                        original_record, replacement
-                    )
+                    processed_record = replace_answer(original_record, replacement)
                     improved = True
                     total_improved += 1
 
-                    manifest["improvements"].append({
-                        "subject": subject,
-                        "source_file": relative_path,
-                        "record": number,
-                        "change": "Replaced answer with approved improvement"
-                    })
-
-                subject_records.append(processed_record)
-
+                accepted_records.append(processed_record)
                 source_details.append({
-                    "source_file": relative_path,
+                    "source_file": str(relative_path),
                     "record": number,
-                    "improved": improved
+                    "improved": improved,
+                    "warnings": warnings,
                 })
-
                 total_examples += 1
 
-        output_path = PROCESSED_DIR / f"{subject}.txt"
-
-        output_path.write_text(
-            "\n\n".join(subject_records) + "\n",
-            encoding="utf-8"
-        )
-
-        manifest["subjects"][subject] = {
-            "examples": len(subject_records),
-            "output_file": str(output_path.relative_to(PROJECT_ROOT)),
-            "sources": source_details
+        prepared[subject] = {
+            "records": accepted_records,
+            "sources": source_details,
+            "excluded_records": excluded_records,
+            "warnings": subject_warnings,
         }
 
-        print(
-            f"{subject.upper()}: "
-            f"{len(subject_records)} examples processed"
-        )
+    manifest = {
+        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "source_directory": str(raw_dir),
+        "output_directory": str(output_dir),
+        "originals_modified": False,
+        "validation_policy": {
+            "validator": "data.validate_datasets.inspect_record",
+            "invalid_records": "Excluded and documented",
+            "warning_records": "Retained and documented",
+        },
+        "improvements": [],
+        "exclusions": all_exclusions,
+        "subjects": {},
+    }
+
+    for subject, details in prepared.items():
+        for source_detail in details["sources"]:
+            if source_detail["improved"]:
+                manifest["improvements"].append({
+                    "subject": subject,
+                    "source_file": source_detail["source_file"],
+                    "record": source_detail["record"],
+                    "change": "Replaced answer with approved improvement",
+                })
 
     manifest["summary"] = {
         "total_examples": total_examples,
         "improved_examples": total_improved,
-        "unchanged_examples": total_examples - total_improved
+        "unchanged_examples": total_examples - total_improved,
+        "excluded_examples": total_excluded,
+        "warning_count": total_warnings,
     }
 
-    manifest_path = MANIFEST_DIR / "processed_dataset_manifest.json"
+    for subject, details in prepared.items():
+        manifest["subjects"][subject] = {
+            "examples": len(details["records"]),
+            "warnings": details["warnings"],
+            "excluded_examples": len(details["excluded_records"]),
+            "output_file": str(output_dir / f"{subject}.txt"),
+            "sources": details["sources"],
+            "excluded_records": details["excluded_records"],
+        }
 
-    manifest_path.write_text(
-        json.dumps(manifest, indent=2, ensure_ascii=False),
-        encoding="utf-8"
+    output_dir.parent.mkdir(parents=True, exist_ok=True)
+    manifest_path.parent.mkdir(parents=True, exist_ok=True)
+
+    temporary_output = Path(tempfile.mkdtemp(
+        prefix=f".{output_dir.name}.",
+        dir=output_dir.parent,
+    ))
+    temporary_manifest = None
+    published_output = False
+
+    try:
+        for subject, details in prepared.items():
+            output_file = temporary_output / f"{subject}.txt"
+            output_file.write_text(
+                "\n\n".join(details["records"]) + "\n",
+                encoding="utf-8",
+            )
+
+        manifest["output_directory"] = str(output_dir)
+        for subject in manifest["subjects"].values():
+            subject["output_file"] = str(
+                output_dir / Path(subject["output_file"]).name
+            )
+
+        with tempfile.NamedTemporaryFile(
+            mode="w",
+            encoding="utf-8",
+            dir=manifest_path.parent,
+            prefix=f".{manifest_path.name}.",
+            suffix=".tmp",
+            delete=False,
+        ) as temporary_file:
+            temporary_manifest = Path(temporary_file.name)
+            json.dump(manifest, temporary_file, indent=2, ensure_ascii=False)
+            temporary_file.write("\n")
+
+        os.replace(temporary_output, output_dir)
+        published_output = True
+        os.replace(temporary_manifest, manifest_path)
+        temporary_manifest = None
+
+    except Exception:
+        if published_output and output_dir.exists():
+            shutil.rmtree(output_dir)
+        raise
+
+    finally:
+        if temporary_output.exists():
+            shutil.rmtree(temporary_output)
+        if temporary_manifest is not None and temporary_manifest.exists():
+            temporary_manifest.unlink()
+
+    return manifest
+
+
+def main():
+    manifest_path = MANIFEST_DIR / "processed_dataset_expanded_manifest.json"
+
+    manifest = build_processed_dataset(
+        raw_dir=RAW_DIR,
+        output_dir=PROCESSED_DIR,
+        manifest_path=manifest_path,
     )
 
+    for subject, details in manifest["subjects"].items():
+        print(
+            f"{subject.upper()}: {details['examples']} valid examples, "
+            f"{details['excluded_examples']} excluded, "
+            f"{details['warnings']} warnings"
+        )
+
     print("\n" + "=" * 50)
-    print("AGRON 2.0 PROCESSED DATASET")
+    print("AGRON 2.0 EXPANDED PROCESSED DATASET")
     print("=" * 50)
-    print("Total examples:", total_examples)
-    print("Improved examples:", total_improved)
-    print("Unchanged examples:", total_examples - total_improved)
+    for key, value in manifest["summary"].items():
+        print(f"{key.replace('_', ' ').title()}: {value}")
     print("Original datasets modified: NO")
+    print("Output directory:", PROCESSED_DIR)
     print("Manifest:", manifest_path)
 
 
