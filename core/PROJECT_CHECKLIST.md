@@ -104,20 +104,21 @@ Create a modular registry so algorithms can be tested and selected according to 
   - [x] Training performance benchmarking.
 
 ## PHASE 5 — Agron language model
+Evaluation coverage includes English conversation, instruction-following, mathematics and reasoning, programming knowledge, and cybersecurity knowledge.
 
 - [x] Design the new tokenizer.
 - [x] Train the tokenizer.
-- [ ] Implement a new Transformer language model.
-- [ ] Initialize completely new random weights.
-- [ ] Calculate and record parameter count.
-- [ ] Implement text tokenization and decoding.
-- [ ] Implement text generation.
-- [ ] Test CPU inference.
-- [ ] Test GPU inference.
-- [ ] Evaluate basic instruction-following.
-- [ ] Evaluate English conversation.
-- [ ] Evaluate mathematics and reasoning.
-- [ ] Evaluate programming and cybersecurity knowledge.
+- [x] Implement a new Transformer language model.
+- [x] Initialize completely new random weights.
+- [x] Calculate and record parameter count.
+- [x] Implement text tokenization and decoding.
+- [x] Implement text generation.
+- [x] Test CPU inference.
+- [x] Test GPU inference.
+- [x] Evaluate basic instruction-following.
+- [x] Evaluate English conversation.
+- [x] Evaluate mathematics and reasoning.
+- [x] Evaluate programming and cybersecurity knowledge.
 
 ## PHASE 6 — Training infrastructure
 
@@ -197,9 +198,9 @@ Create a modular registry so algorithms can be tested and selected according to 
 ## PHASE 11 — Evaluation and improvement
 
 - [ ] Create an evaluation framework.
-- [ ] Create an English conversation benchmark.
+- [x] Create an English conversation benchmark.
 - [ ] Create an instruction-following benchmark.
-- [ ] Create a mathematics benchmark.
+- [x] Create a mathematics benchmark.
 - [ ] Create a programming benchmark.
 - [ ] Create a cybersecurity benchmark.
 - [ ] Create a reasoning benchmark.

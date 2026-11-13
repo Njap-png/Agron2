@@ -77,18 +77,24 @@ class AgronTransformer(nn.Module, SequenceEncoderInterface):
         normalization: str = "layernorm",
         use_bias: bool = True,
         activation_checkpointing: bool = False,
+        initializer_range: float = 0.02,
     ):
         super().__init__()
 
-        if min(
-            vocab_size,
-            context_length,
-            d_model,
-            n_layers,
-            n_heads,
-            d_ff,
-        ) <= 0:
-            raise ValueError("Model dimensions must be positive.")
+        dimensions = {
+            "vocab_size": vocab_size,
+            "context_length": context_length,
+            "d_model": d_model,
+            "n_layers": n_layers,
+            "n_heads": n_heads,
+            "d_ff": d_ff,
+        }
+
+        for name, value in dimensions.items():
+            if isinstance(value, bool) or not isinstance(value, int) or value <= 0:
+                raise ValueError(
+                    f"Model dimension '{name}' must be a positive integer."
+                )
 
         if d_model % n_heads != 0:
             raise ValueError("d_model must be divisible by n_heads.")
@@ -97,6 +103,18 @@ class AgronTransformer(nn.Module, SequenceEncoderInterface):
         self.context_length = context_length
         self.d_model = d_model
         self.tie_embeddings = tie_embeddings
+
+        if (
+            isinstance(initializer_range, bool)
+            or not isinstance(initializer_range, (int, float))
+            or not torch.isfinite(torch.tensor(float(initializer_range))).item()
+            or initializer_range <= 0
+        ):
+            raise ValueError(
+                "initializer_range must be a finite positive number."
+            )
+
+        self.initializer_range = float(initializer_range)
 
         if not isinstance(activation_checkpointing, bool):
             raise TypeError(
@@ -145,16 +163,23 @@ class AgronTransformer(nn.Module, SequenceEncoderInterface):
 
         self.apply(self._initialize_weights)
 
-    @staticmethod
-    def _initialize_weights(module: nn.Module) -> None:
+    def _initialize_weights(self, module: nn.Module) -> None:
         if isinstance(module, nn.Linear):
-            nn.init.normal_(module.weight, mean=0.0, std=0.02)
+            nn.init.normal_(
+                module.weight,
+                mean=0.0,
+                std=self.initializer_range,
+            )
 
             if module.bias is not None:
                 nn.init.zeros_(module.bias)
 
         elif isinstance(module, nn.Embedding):
-            nn.init.normal_(module.weight, mean=0.0, std=0.02)
+            nn.init.normal_(
+                module.weight,
+                mean=0.0,
+                std=self.initializer_range,
+            )
 
     @property
     def output_dimension(self) -> int:

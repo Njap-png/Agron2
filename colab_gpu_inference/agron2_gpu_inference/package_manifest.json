@@ -1,0 +1,106 @@
+{
+  "package": "Agron 2.0 GPU Inference",
+  "file_count": 25,
+  "files": {
+    "checkpoints/agron2/initialization/metadata.json": {
+      "size_bytes": 1356,
+      "sha256": "378aa07bbb5c8994f0edd67e3d167cc344d1f051bca968357de05ebd8c07be55"
+    },
+    "checkpoints/agron2/initialization/model.safetensors": {
+      "size_bytes": 41769312,
+      "sha256": "47809f9f1ff0aa0199adc8998e70cde40f2cf68f170d18df3a030b8cb326ef15"
+    },
+    "configs/model_config.json": {
+      "size_bytes": 581,
+      "sha256": "db01defe2aa9e7aafb52ec7b7aaf55185e608b6d14c5b19a193285f123fc5efb"
+    },
+    "core/__init__.py": {
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "core/architectures/__init__.py": {
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "core/architectures/transformer/__init__.py": {
+      "size_bytes": 629,
+      "sha256": "eea24e47f903e3cc290e613f237df6f43798a77ad316e188df831b253e8afd36"
+    },
+    "core/architectures/transformer/architecture.py": {
+      "size_bytes": 2229,
+      "sha256": "348eaad6867e950b7e27e1288d24395fbc95e27a135a183ff12e9d8de09b830c"
+    },
+    "core/architectures/transformer/attention.py": {
+      "size_bytes": 2541,
+      "sha256": "858bedc665f220e8dbaddfe3e09a8c446d4fcba259009db9826b8966ac7d7862"
+    },
+    "core/architectures/transformer/embeddings.py": {
+      "size_bytes": 2267,
+      "sha256": "e8ddc75241122aced7fbc8b30e39c17da5cc5309e22880841cf1fa2801bc77f7"
+    },
+    "core/architectures/transformer/feedforward.py": {
+      "size_bytes": 1158,
+      "sha256": "22c6cca0f09bcfa2bc1dcee588cf3502e2318ebd85219e31744208abc135103f"
+    },
+    "core/architectures/transformer/model.py": {
+      "size_bytes": 7419,
+      "sha256": "1dfb94c7b8599989c7371552b5fc9aca67ae5792b562381452692d3fcc2e0785"
+    },
+    "core/architectures/transformer/normalization.py": {
+      "size_bytes": 1468,
+      "sha256": "0097ba3e255bc1f1a3c3e4a3cfc8f7015be7ce2dd6de1f225ee3e2cc696fa662"
+    },
+    "core/generation/__init__.py": {
+      "size_bytes": 335,
+      "sha256": "5fe3f18c93962ec08635e378a07eca15b1bc3b94f94b5372d6322d93bfd75d34"
+    },
+    "core/generation/config.py": {
+      "size_bytes": 5729,
+      "sha256": "834c97f0707b49d32ca816188187e1c5d314c97c89035d138f50af65cc22feb1"
+    },
+    "core/generation/engine.py": {
+      "size_bytes": 16728,
+      "sha256": "faa2cda89e45efa2668074ced822026d341e9d3ee9208150971919b20fa1af5f"
+    },
+    "core/generation/interfaces.py": {
+      "size_bytes": 476,
+      "sha256": "47cbbcb7bc110f73c24cdc324b68ec055379f78a9e7a28e3bcc4abd6c37b70e8"
+    },
+    "core/generation/logits_processors.py": {
+      "size_bytes": 6671,
+      "sha256": "43976fc1e9dae700b861bebd79105a2100b04eb55296c28f748a43d615785de2"
+    },
+    "core/generation/sampling.py": {
+      "size_bytes": 9249,
+      "sha256": "92ec9c37509f2a7249b6a3a74214cac7db70d1bd6cf688951e790b4174c44a43"
+    },
+    "core/generation/text_generator.py": {
+      "size_bytes": 10149,
+      "sha256": "5dea002102ce275ce585ae6bb7f20948d767b8847b116b8d4b8a11fe9af5a0db"
+    },
+    "core/interfaces.py": {
+      "size_bytes": 5452,
+      "sha256": "5c9156534544a41d6d5ef98c599a94d7a9856297949449cdf99d7bb68bd97772"
+    },
+    "core/registry.py": {
+      "size_bytes": 2884,
+      "sha256": "ad2218b0f41d655e9108d2bf02b8e4214e399b1dd94269d54583870a394b33ee"
+    },
+    "core/tokenization/__init__.py": {
+      "size_bytes": 89,
+      "sha256": "75efa6dedde534e4f5f2fdb7beb02342ed0b89436e4573df4a4b2562cf439f26"
+    },
+    "core/tokenization/tokenizer.py": {
+      "size_bytes": 10712,
+      "sha256": "f85d7a20fb0f5d7db252f1ac92c834a442d2f30681235963751e2749e7d0200f"
+    },
+    "data/processed_expanded/agron_tokenizer.json": {
+      "size_bytes": 551936,
+      "sha256": "d040cbc50c926017f685c39948bcefbb97ca8a105bbb91778fc7b62b1ca54c05"
+    },
+    "data/processed_expanded/tokenizer_metadata.json": {
+      "size_bytes": 1698,
+      "sha256": "9ee9c3a1ee15b3116ad4aa688664a745e03c678cf662f6276316af84f29d4745"
+    }
+  }
+}

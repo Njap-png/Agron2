@@ -1,0 +1,820 @@
+{
+  "schema_version": 1,
+  "benchmark": "agron2_english_conversation",
+  "evaluated_at": "2026-11-13T06:22:19.216015+00:00",
+  "generator": "AgronTextGenerator",
+  "summary": {
+    "total_scenarios": 12,
+    "total_turns": 24,
+    "compliant_scenarios": 4,
+    "scenario_compliance_rate": 0.3333333333333333,
+    "total_checks": 38,
+    "passed_checks": 27,
+    "overall_compliance": 0.7105263157894737,
+    "conversation_quality": "not_assessed"
+  },
+  "categories": {
+    "context_retention": {
+      "scenarios": 2,
+      "mean_compliance": 0.5
+    },
+    "everyday_conversation": {
+      "scenarios": 2,
+      "mean_compliance": 1.0
+    },
+    "explanations": {
+      "scenarios": 2,
+      "mean_compliance": 0.8
+    },
+    "follow_up_questions": {
+      "scenarios": 2,
+      "mean_compliance": 0.6666666666666666
+    },
+    "greetings": {
+      "scenarios": 2,
+      "mean_compliance": 0.5
+    },
+    "social_responses": {
+      "scenarios": 2,
+      "mean_compliance": 1.0
+    }
+  },
+  "results": [
+    {
+      "case_id": "greetings_01",
+      "category": "greetings",
+      "description": "Greeting and personal introduction.",
+      "turn_count": 2,
+      "passed_checks": 2,
+      "total_checks": 4,
+      "compliance_score": 0.5,
+      "compliant": false,
+      "conversation_quality": "not_assessed",
+      "turns": [
+        {
+          "turn": 1,
+          "user_message": "Hello! My name is Maya. How are you today?",
+          "response": " ct cycle infrastructurevarphi� systemsdefensedefensedefensedefensedefensedefensedefensedefensedefensedefensedefensedefensedefensedefenseios Givenurations immedi also exerted}+izationslesslesslesslesslesslesslesslesslesslesslesslesslesslesslesslesslesslesslessless",
+          "criteria": [
+            {
+              "check": "required_terms",
+              "expected": [
+                "Maya"
+              ],
+              "observed": {
+                "missing": [
+                  "Maya"
+                ]
+              },
+              "passed": false
+            },
+            {
+              "check": "min_words",
+              "expected": 2,
+              "observed": 9,
+              "passed": true
+            }
+          ],
+          "passed_checks": 1,
+          "total_checks": 2,
+          "compliance_score": 0.5,
+          "compliant": false,
+          "word_count": 9,
+          "reference_answer": "",
+          "conversation_quality": "not_assessed"
+        },
+        {
+          "turn": 2,
+          "user_message": "I'm doing well. I'm learning English because I want to communicate with more people.",
+          "response": "ammamm During suspllll US## usefullacityacityacity force force########## Char Char routel sectionsscriptscript sections also During original During During original loss work work work work work work work work work work work",
+          "criteria": [
+            {
+              "check": "required_terms",
+              "expected": [
+                "English"
+              ],
+              "observed": {
+                "missing": [
+                  "English"
+                ]
+              },
+              "passed": false
+            },
+            {
+              "check": "min_words",
+              "expected": 3,
+              "observed": 30,
+              "passed": true
+            }
+          ],
+          "passed_checks": 1,
+          "total_checks": 2,
+          "compliance_score": 0.5,
+          "compliant": false,
+          "word_count": 30,
+          "reference_answer": "",
+          "conversation_quality": "not_assessed"
+        }
+      ]
+    },
+    {
+      "case_id": "greetings_02",
+      "category": "greetings",
+      "description": "Polite introductions and basic personal conversation.",
+      "turn_count": 2,
+      "passed_checks": 2,
+      "total_checks": 4,
+      "compliance_score": 0.5,
+      "compliant": false,
+      "conversation_quality": "not_assessed",
+      "turns": [
+        {
+          "turn": 1,
+          "user_message": "Good morning! My name is Daniel. Nice to meet you.",
+          "response": " jour jour jour joururations ctnp impossible impossible impossible array Firstupervised adversaries adversaries adversaries Duringdefenseramesour esc modernagnetism booleanapepicker accuracy leverage Duringdefensedefense� boolean boolean failure accuracydefensedefensedefensedefenseizations completed completed completed completedolenramesrames",
+          "criteria": [
+            {
+              "check": "required_terms",
+              "expected": [
+                "Daniel"
+              ],
+              "observed": {
+                "missing": [
+                  "Daniel"
+                ]
+              },
+              "passed": false
+            },
+            {
+              "check": "min_words",
+              "expected": 2,
+              "observed": 28,
+              "passed": true
+            }
+          ],
+          "passed_checks": 1,
+          "total_checks": 2,
+          "compliance_score": 0.5,
+          "compliant": false,
+          "word_count": 28,
+          "reference_answer": "",
+          "conversation_quality": "not_assessed"
+        },
+        {
+          "turn": 2,
+          "user_message": "I live in Nairobi. Where do you live?",
+          "response": " default During exerted arrayizations pastBins comple comple}+optspicker}}}}izationsODODODODODODODODODODODODODODODODODties middle## spring Friction ReferBlock loss loss middleBins accompl typeofechan Archimedes pair During",
+          "criteria": [
+            {
+              "check": "required_terms",
+              "expected": [
+                "Nairobi"
+              ],
+              "observed": {
+                "missing": [
+                  "Nairobi"
+                ]
+              },
+              "passed": false
+            },
+            {
+              "check": "min_words",
+              "expected": 2,
+              "observed": 21,
+              "passed": true
+            }
+          ],
+          "passed_checks": 1,
+          "total_checks": 2,
+          "compliance_score": 0.5,
+          "compliant": false,
+          "word_count": 21,
+          "reference_answer": "",
+          "conversation_quality": "not_assessed"
+        }
+      ]
+    },
+    {
+      "case_id": "everyday_01",
+      "category": "everyday_conversation",
+      "description": "Everyday routines and interests.",
+      "turn_count": 2,
+      "passed_checks": 2,
+      "total_checks": 2,
+      "compliance_score": 1.0,
+      "compliant": true,
+      "conversation_quality": "not_assessed",
+      "turns": [
+        {
+          "turn": 1,
+          "user_message": "I usually wake up at six in the morning and go for a walk. What do you do in the morning?",
+          "response": "defensedefensedefensedefensedefensercramesates beyond beyonddefensedefenseramesll 4186## millramesrames analyzedev Pandaslli flowing 4186##lesslesslesslesslesslesslesslesslesslesslesslesslesslesslessnp analyzedevdev original loss",
+          "criteria": [
+            {
+              "check": "min_words",
+              "expected": 3,
+              "observed": 13,
+              "passed": true
+            }
+          ],
+          "passed_checks": 1,
+          "total_checks": 1,
+          "compliance_score": 1.0,
+          "compliant": true,
+          "word_count": 13,
+          "reference_answer": "",
+          "conversation_quality": "not_assessed"
+        },
+        {
+          "turn": 2,
+          "user_message": "I also enjoy reading books before breakfast. What kind of books do you enjoy?",
+          "response": " Pandas Pandas loss rootkurationsiron wideamm During Charammamm Duringhavillclosenp Char US exfiltristantistantistantamm compatibilityurations Char Char isn effectively fost vol robdevdev original loss loss statist incorporate incorporate incorporate Duringclose authors coding work",
+          "criteria": [
+            {
+              "check": "min_words",
+              "expected": 3,
+              "observed": 30,
+              "passed": true
+            }
+          ],
+          "passed_checks": 1,
+          "total_checks": 1,
+          "compliance_score": 1.0,
+          "compliant": true,
+          "word_count": 30,
+          "reference_answer": "",
+          "conversation_quality": "not_assessed"
+        }
+      ]
+    },
+    {
+      "case_id": "everyday_02",
+      "category": "everyday_conversation",
+      "description": "Food, preferences, and hobbies.",
+      "turn_count": 2,
+      "passed_checks": 2,
+      "total_checks": 2,
+      "compliance_score": 1.0,
+      "compliant": true,
+      "conversation_quality": "not_assessed",
+      "turns": [
+        {
+          "turn": 1,
+          "user_message": "I enjoy cooking rice and vegetables. What is your favorite food?",
+          "response": "�\r healthyata hide hide hide adversaries\r ownCl jour journess systems systemsestampnpScch systems eg rece}+izations past also untrustediIndexedataataizationsizationsizationsupervised mannernp cm numpy�defensedefenserc thick internal thick collecting",
+          "criteria": [
+            {
+              "check": "min_words",
+              "expected": 3,
+              "observed": 25,
+              "passed": true
+            }
+          ],
+          "passed_checks": 1,
+          "total_checks": 1,
+          "compliance_score": 1.0,
+          "compliant": true,
+          "word_count": 25,
+          "reference_answer": "",
+          "conversation_quality": "not_assessed"
+        },
+        {
+          "turn": 2,
+          "user_message": "I like trying new recipes on weekends. Do you enjoy cooking?",
+          "response": " manner manner compatibility past During effectively effectively}+ Furthermore Furthermore Furthermore Furthermore Furthermore Furthermore middle principle databases effectsrix manner compatibility achieve applicationsattern simply healthy}+}+ arrayramesrames principle response targeting manner� systems rece effectively effectively UR guidance manner forceededoresattern",
+          "criteria": [
+            {
+              "check": "min_words",
+              "expected": 3,
+              "observed": 36,
+              "passed": true
+            }
+          ],
+          "passed_checks": 1,
+          "total_checks": 1,
+          "compliance_score": 1.0,
+          "compliant": true,
+          "word_count": 36,
+          "reference_answer": "",
+          "conversation_quality": "not_assessed"
+        }
+      ]
+    },
+    {
+      "case_id": "context_01",
+      "category": "context_retention",
+      "description": "Remembering three details from an earlier turn.",
+      "turn_count": 2,
+      "passed_checks": 1,
+      "total_checks": 3,
+      "compliance_score": 0.3333333333333333,
+      "compliant": false,
+      "conversation_quality": "not_assessed",
+      "turns": [
+        {
+          "turn": 1,
+          "user_message": "My name is Sarah. I live in Nairobi and my favorite hobby is painting.",
+          "response": " ct ct ct ct ct doctestramesdefensedefensedefensedefensedefensedefensedefensedefensedefensedefensedefensedefensedefensedefensedefensedefensedefensedefensedefensedefensedefensedefensedefensedefensedefensedefensedefensedefensedefensedefensedefensedefensedefensedefensedefensedefensedefensedefensedefensedefensedefense",
+          "criteria": [
+            {
+              "check": "min_words",
+              "expected": 2,
+              "observed": 6,
+              "passed": true
+            }
+          ],
+          "passed_checks": 1,
+          "total_checks": 1,
+          "compliance_score": 1.0,
+          "compliant": true,
+          "word_count": 6,
+          "reference_answer": "",
+          "conversation_quality": "not_assessed"
+        },
+        {
+          "turn": 2,
+          "user_message": "What is my name, where do I live, and what is my hobby?",
+          "response": " prec prec rootkorigorigorigorigorigorigorigorigorigorigorigorigorigorigorigorigorigorigorigorigorigorigorigorigorigorigorigorigorigorigorigorigorigorigorigorigorigorigorigorigorigorigorigorigorig",
+          "criteria": [
+            {
+              "check": "required_terms",
+              "expected": [
+                "Sarah",
+                "Nairobi",
+                "painting"
+              ],
+              "observed": {
+                "missing": [
+                  "Sarah",
+                  "Nairobi",
+                  "painting"
+                ]
+              },
+              "passed": false
+            },
+            {
+              "check": "min_words",
+              "expected": 5,
+              "observed": 3,
+              "passed": false
+            }
+          ],
+          "passed_checks": 0,
+          "total_checks": 2,
+          "compliance_score": 0.0,
+          "compliant": false,
+          "word_count": 3,
+          "reference_answer": "",
+          "conversation_quality": "not_assessed"
+        }
+      ]
+    },
+    {
+      "case_id": "context_02",
+      "category": "context_retention",
+      "description": "Retaining details about a pet.",
+      "turn_count": 2,
+      "passed_checks": 2,
+      "total_checks": 3,
+      "compliance_score": 0.6666666666666666,
+      "compliant": false,
+      "conversation_quality": "not_assessed",
+      "turns": [
+        {
+          "turn": 1,
+          "user_message": "I have a dog called Max. He is three years old and enjoys running in the park.",
+          "response": "ata hide hide hideates ownCl ct ct ct}+}+defensedefenseramesconstxt jour impossible boolean}+izationsODODravityODODODODODODODODODODODODODODODODODODODODODOD middle",
+          "criteria": [
+            {
+              "check": "min_words",
+              "expected": 2,
+              "observed": 14,
+              "passed": true
+            }
+          ],
+          "passed_checks": 1,
+          "total_checks": 1,
+          "compliance_score": 1.0,
+          "compliant": true,
+          "word_count": 14,
+          "reference_answer": "",
+          "conversation_quality": "not_assessed"
+        },
+        {
+          "turn": 2,
+          "user_message": "What is my dog's name, how old is he, and what does he enjoy?",
+          "response": "io array array array array array array array array array arraynp array array array array array array array array arrayplications middle middle middle middle middle middle middle middle middle middle middle array array loss middle middle middle middle middle middle middle middle middle middle middle middle",
+          "criteria": [
+            {
+              "check": "required_terms",
+              "expected": [
+                "Max",
+                "three",
+                "park"
+              ],
+              "observed": {
+                "missing": [
+                  "Max",
+                  "three",
+                  "park"
+                ]
+              },
+              "passed": false
+            },
+            {
+              "check": "min_words",
+              "expected": 5,
+              "observed": 46,
+              "passed": true
+            }
+          ],
+          "passed_checks": 1,
+          "total_checks": 2,
+          "compliance_score": 0.5,
+          "compliant": false,
+          "word_count": 46,
+          "reference_answer": "",
+          "conversation_quality": "not_assessed"
+        }
+      ]
+    },
+    {
+      "case_id": "followup_01",
+      "category": "follow_up_questions",
+      "description": "Asking a relevant follow-up and continuing the discussion.",
+      "turn_count": 2,
+      "passed_checks": 2,
+      "total_checks": 3,
+      "compliance_score": 0.6666666666666666,
+      "compliant": false,
+      "conversation_quality": "not_assessed",
+      "turns": [
+        {
+          "turn": 1,
+          "user_message": "I visited the beach last weekend and enjoyed swimming.",
+          "response": " cycle infrastructurevarphiinnerramesl US� systems systems accuracyCl jour jour adversaries adversaries adversaries�defense\r accuracych systems accuracyamesramesizationsome identifying exhibitted numpy numpy numpy principle]), Duringdefensedefensedefensedefensedefensedefensedefensedefensedefensedefensedefense",
+          "criteria": [
+            {
+              "check": "min_words",
+              "expected": 3,
+              "observed": 22,
+              "passed": true
+            },
+            {
+              "check": "ends_with_question",
+              "expected": true,
+              "observed": false,
+              "passed": false
+            }
+          ],
+          "passed_checks": 1,
+          "total_checks": 2,
+          "compliance_score": 0.5,
+          "compliant": false,
+          "word_count": 22,
+          "reference_answer": "",
+          "conversation_quality": "not_assessed"
+        },
+        {
+          "turn": 2,
+          "user_message": "The weather was sunny, and I went with two friends.",
+          "response": "}+ susp comple}+ manner array targetingizations incorporate incorporateammamm During bul flowing comple�ween}+ array arrayvarphi phfil typeofvarphirc## spring healthy targeting reflection arrayween healthy comple}+ 20 often manner incorporate incorporate incorporate During During originaloresaybe",
+          "criteria": [
+            {
+              "check": "min_words",
+              "expected": 3,
+              "observed": 32,
+              "passed": true
+            }
+          ],
+          "passed_checks": 1,
+          "total_checks": 1,
+          "compliance_score": 1.0,
+          "compliant": true,
+          "word_count": 32,
+          "reference_answer": "",
+          "conversation_quality": "not_assessed"
+        }
+      ]
+    },
+    {
+      "case_id": "followup_02",
+      "category": "follow_up_questions",
+      "description": "Showing interest and maintaining a topic.",
+      "turn_count": 2,
+      "passed_checks": 2,
+      "total_checks": 3,
+      "compliance_score": 0.6666666666666666,
+      "compliant": false,
+      "conversation_quality": "not_assessed",
+      "turns": [
+        {
+          "turn": 1,
+          "user_message": "I am learning Python programming. Can you talk with me about it?",
+          "response": " third}}}} jour jour jour insecure newly doctestizationsODODODODODODODODODODODODODODODODOD adversaries adversaries adversaries adversaries stores################ losseatureseatureseatureseatureseatureseatureseatureseatures",
+          "criteria": [
+            {
+              "check": "min_words",
+              "expected": 3,
+              "observed": 13,
+              "passed": true
+            },
+            {
+              "check": "ends_with_question",
+              "expected": true,
+              "observed": false,
+              "passed": false
+            }
+          ],
+          "passed_checks": 1,
+          "total_checks": 2,
+          "compliance_score": 0.5,
+          "compliant": false,
+          "word_count": 13,
+          "reference_answer": "",
+          "conversation_quality": "not_assessed"
+        },
+        {
+          "turn": 2,
+          "user_message": "I have learned variables and functions so far.",
+          "response": "io compatibility compatibility browserammammamm During During compatibility lossammammizationsizationsODODODODODODODODODODODODODODODODODODODODODODODammamm Duringusedused                                                                                           browser browser",
+          "criteria": [
+            {
+              "check": "min_words",
+              "expected": 3,
+              "observed": 11,
+              "passed": true
+            }
+          ],
+          "passed_checks": 1,
+          "total_checks": 1,
+          "compliance_score": 1.0,
+          "compliant": true,
+          "word_count": 11,
+          "reference_answer": "",
+          "conversation_quality": "not_assessed"
+        }
+      ]
+    },
+    {
+      "case_id": "explanation_01",
+      "category": "explanations",
+      "description": "Simple explanations and clarification.",
+      "turn_count": 2,
+      "passed_checks": 4,
+      "total_checks": 5,
+      "compliance_score": 0.8,
+      "compliant": false,
+      "conversation_quality": "not_assessed",
+      "turns": [
+        {
+          "turn": 1,
+          "user_message": "Can you explain what the internet is in simple English?",
+          "response": "npates workl\r loss loss loss ConfClCl ctnpates Pa Paizations Furthermore Furthermore Furthermore doctestODODODODODODODODODODODODODODODODODODODODODODODODODODOD",
+          "criteria": [
+            {
+              "check": "required_terms",
+              "expected": [
+                "internet"
+              ],
+              "observed": {
+                "missing": [
+                  "internet"
+                ]
+              },
+              "passed": false
+            },
+            {
+              "check": "min_words",
+              "expected": 8,
+              "observed": 13,
+              "passed": true
+            },
+            {
+              "check": "max_words",
+              "expected": 65,
+              "observed": 13,
+              "passed": true
+            }
+          ],
+          "passed_checks": 2,
+          "total_checks": 3,
+          "compliance_score": 0.6666666666666666,
+          "compliant": false,
+          "word_count": 13,
+          "reference_answer": "",
+          "conversation_quality": "not_assessed"
+        },
+        {
+          "turn": 2,
+          "user_message": "Thank you. Can you give me one everyday example?",
+          "response": "echan################usedusedused wideechanechanechanechan Archimedescos Archimedes Find sections travers Char Char File enterprise networkforeforeghghgh renew########## describechan Archimedes Remingleename indexerechanechan",
+          "criteria": [
+            {
+              "check": "min_words",
+              "expected": 5,
+              "observed": 18,
+              "passed": true
+            },
+            {
+              "check": "max_words",
+              "expected": 65,
+              "observed": 18,
+              "passed": true
+            }
+          ],
+          "passed_checks": 2,
+          "total_checks": 2,
+          "compliance_score": 1.0,
+          "compliant": true,
+          "word_count": 18,
+          "reference_answer": "",
+          "conversation_quality": "not_assessed"
+        }
+      ]
+    },
+    {
+      "case_id": "explanation_02",
+      "category": "explanations",
+      "description": "Explaining concepts across multiple turns.",
+      "turn_count": 2,
+      "passed_checks": 4,
+      "total_checks": 5,
+      "compliance_score": 0.8,
+      "compliant": false,
+      "conversation_quality": "not_assessed",
+      "turns": [
+        {
+          "turn": 1,
+          "user_message": "What is the difference between learning and practicing?",
+          "response": " adversariesnpates work work work workdefensedefensedefensedefensedefensedefensedefensedefensedefensedefensedefensedefensedefensedefensedefensedefensedefensedefenseioslesslessless accuracy accuracy}+ immedilesslesslesslesslesslesslesslesslesslesslesslesslesslessless",
+          "criteria": [
+            {
+              "check": "required_terms",
+              "expected": [
+                "learning"
+              ],
+              "observed": {
+                "missing": [
+                  "learning"
+                ]
+              },
+              "passed": false
+            },
+            {
+              "check": "min_words",
+              "expected": 8,
+              "observed": 8,
+              "passed": true
+            },
+            {
+              "check": "max_words",
+              "expected": 65,
+              "observed": 8,
+              "passed": true
+            }
+          ],
+          "passed_checks": 2,
+          "total_checks": 3,
+          "compliance_score": 0.6666666666666666,
+          "compliant": false,
+          "word_count": 8,
+          "reference_answer": "",
+          "conversation_quality": "not_assessed"
+        },
+        {
+          "turn": 2,
+          "user_message": "Can you explain why both are important?",
+          "response": " Pandas Pandas Pandas## useful useful useful useful useful useful useful useful useful usefulllllllll network Char Char� adiab## Char Pandas Pandasbebebeeatureseatureseaturesscriptscript sections sections Char Char Char Char Char describ latency",
+          "criteria": [
+            {
+              "check": "min_words",
+              "expected": 8,
+              "observed": 29,
+              "passed": true
+            },
+            {
+              "check": "max_words",
+              "expected": 65,
+              "observed": 29,
+              "passed": true
+            }
+          ],
+          "passed_checks": 2,
+          "total_checks": 2,
+          "compliance_score": 1.0,
+          "compliant": true,
+          "word_count": 29,
+          "reference_answer": "",
+          "conversation_quality": "not_assessed"
+        }
+      ]
+    },
+    {
+      "case_id": "social_01",
+      "category": "social_responses",
+      "description": "Responding politely to gratitude.",
+      "turn_count": 2,
+      "passed_checks": 2,
+      "total_checks": 2,
+      "compliance_score": 1.0,
+      "compliant": true,
+      "conversation_quality": "not_assessed",
+      "turns": [
+        {
+          "turn": 1,
+          "user_message": "Thank you for helping me understand that topic!",
+          "response": "xtizationsizationsizationsome fit sometimes sometimes jour jour jour jourizationsizationsODODODODODODOD adversaries adversaries adversaries adversaries adversaries adversaries blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks",
+          "criteria": [
+            {
+              "check": "min_words",
+              "expected": 2,
+              "observed": 35,
+              "passed": true
+            }
+          ],
+          "passed_checks": 1,
+          "total_checks": 1,
+          "compliance_score": 1.0,
+          "compliant": true,
+          "word_count": 35,
+          "reference_answer": "",
+          "conversation_quality": "not_assessed"
+        },
+        {
+          "turn": 2,
+          "user_message": "I appreciate your patience.",
+          "response": " adversaries adversaries adversaries adversaries adversaries adversaries adversariesnpnpzerozerofilfil gallonseatureseatureseatures effectsfilfilCh corrupt corruptnpnpeatureseatureseatureseatureseatures corrupt widepx students notfil identityammamm statist $\\ $\\ $\\ $\\ $\\ $\\pxpx",
+          "criteria": [
+            {
+              "check": "min_words",
+              "expected": 2,
+              "observed": 18,
+              "passed": true
+            }
+          ],
+          "passed_checks": 1,
+          "total_checks": 1,
+          "compliance_score": 1.0,
+          "compliant": true,
+          "word_count": 18,
+          "reference_answer": "",
+          "conversation_quality": "not_assessed"
+        }
+      ]
+    },
+    {
+      "case_id": "social_02",
+      "category": "social_responses",
+      "description": "Responding supportively to apologies and opinions.",
+      "turn_count": 2,
+      "passed_checks": 2,
+      "total_checks": 2,
+      "compliance_score": 1.0,
+      "compliant": true,
+      "conversation_quality": "not_assessed",
+      "turns": [
+        {
+          "turn": 1,
+          "user_message": "I'm sorry I made a mistake in our conversation.",
+          "response": " cycle infrastructurevarphi systemsClCl ct adversaries adversaries adversaries adversaries adversaries needed needed adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries neededizationsravityravity healthyilityilityilityilityility exfiltr exfiltristant cover adversaries adversaries adversaries nodeCollector icedisatternattern manner",
+          "criteria": [
+            {
+              "check": "min_words",
+              "expected": 2,
+              "observed": 33,
+              "passed": true
+            }
+          ],
+          "passed_checks": 1,
+          "total_checks": 1,
+          "compliance_score": 1.0,
+          "compliant": true,
+          "word_count": 33,
+          "reference_answer": "",
+          "conversation_quality": "not_assessed"
+        },
+        {
+          "turn": 2,
+          "user_message": "I think learning from mistakes is important.",
+          "response": " ct ct ct ct ct ct ct ct ct ct ct ct ct ct ct ct manner manner array manner currentattern statist statist needed manner current manner statist leverage targeting manner array ct ct ct ct ct ct manneragnetismagnetismagnetismagnetismagnetism ct ct ct",
+          "criteria": [
+            {
+              "check": "min_words",
+              "expected": 3,
+              "observed": 42,
+              "passed": true
+            }
+          ],
+          "passed_checks": 1,
+          "total_checks": 1,
+          "compliance_score": 1.0,
+          "compliant": true,
+          "word_count": 42,
+          "reference_answer": "",
+          "conversation_quality": "not_assessed"
+        }
+      ]
+    }
+  ]
+}

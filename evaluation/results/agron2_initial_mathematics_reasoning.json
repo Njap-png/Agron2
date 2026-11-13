@@ -1,0 +1,203 @@
+{
+  "schema_version": 1,
+  "benchmark": "Agron 2.0 Mathematics and Reasoning",
+  "evaluated_at": "2026-11-13T06:43:37.449995+00:00",
+  "generator": "AgronTextGenerator",
+  "summary": {
+    "total_cases": 12,
+    "correct_cases": 0,
+    "incorrect_cases": 12,
+    "accuracy": 0.0,
+    "reasoning_quality": "not_assessed"
+  },
+  "categories": {
+    "algebra": {
+      "cases": 2,
+      "correct_cases": 0,
+      "accuracy": 0.0
+    },
+    "arithmetic": {
+      "cases": 2,
+      "correct_cases": 0,
+      "accuracy": 0.0
+    },
+    "equations": {
+      "cases": 2,
+      "correct_cases": 0,
+      "accuracy": 0.0
+    },
+    "geometry": {
+      "cases": 2,
+      "correct_cases": 0,
+      "accuracy": 0.0
+    },
+    "mathematical_reasoning": {
+      "cases": 2,
+      "correct_cases": 0,
+      "accuracy": 0.0
+    },
+    "mathematical_word_problems": {
+      "cases": 2,
+      "correct_cases": 0,
+      "accuracy": 0.0
+    }
+  },
+  "results": [
+    {
+      "case_id": "arithmetic_01",
+      "category": "arithmetic",
+      "prompt": "Calculate 17 multiplied by 24. Give the final numerical answer.",
+      "response": " onesventventventventXSSXSSXSSXSSXSSXSSXSSXSSXSSXSS minute minute minute minute minute minute minute minute minute minute minute minute minute minute minute minute minute minute minuteatesatesatesatesatesatesatesatesatesatesatesatesatesates",
+      "final_answer": "onesventventventventXSSXSSXSSXSSXSSXSSXSSXSSXSSXSS minute minute minute minute minute minute minute minute minute minute minute minute minute minute minute minute minute minute minuteatesatesatesatesatesatesatesatesatesatesatesatesatesates",
+      "expected_answer": "408",
+      "extracted_answer": null,
+      "correct": false,
+      "answer_quality": "incorrect",
+      "reasoning_quality": "not_assessed",
+      "reference_solution": "17 ? 24 = 408."
+    },
+    {
+      "case_id": "arithmetic_02",
+      "category": "arithmetic",
+      "prompt": "Calculate 144 divided by 12. Give the final numerical answer.",
+      "response": " jour jourQueryQueryQueryQueryQueryQueryQuery�ureureureureurepickerork sal most most most most most most most most most most most most most most most most most most most most most most mostava most most most most most most",
+      "final_answer": "jour jourQueryQueryQueryQueryQueryQueryQuery�ureureureureurepickerork sal most most most most most most most most most most most most most most most most most most most most most most mostava most most most most most most",
+      "expected_answer": "12",
+      "extracted_answer": null,
+      "correct": false,
+      "answer_quality": "incorrect",
+      "reasoning_quality": "not_assessed",
+      "reference_solution": "144 ? 12 = 12."
+    },
+    {
+      "case_id": "algebra_01",
+      "category": "algebra",
+      "prompt": "If 3x + 5 = 26, find the numerical value of x.",
+      "response": " Archimedes influ influ minute minute minute minute minute minute minute minute minute minute minute minute minute minute minute minute minute minute minute minute minute minute work work work work work work work work work work work work work work work work work work work work work work work",
+      "final_answer": "Archimedes influ influ minute minute minute minute minute minute minute minute minute minute minute minute minute minute minute minute minute minute minute minute minute minute work work work work work work work work work work work work work work work work work work work work work work work",
+      "expected_answer": "7",
+      "extracted_answer": null,
+      "correct": false,
+      "answer_quality": "incorrect",
+      "reasoning_quality": "not_assessed",
+      "reference_solution": "3x = 21, so x = 7."
+    },
+    {
+      "case_id": "algebra_02",
+      "category": "algebra",
+      "prompt": "Simplify 4a + 3a - 2a. Give the coefficient of a.",
+      "response": "varphi Em Em Em Em Em Em Em Em Em Em Em Em Em Em Em Em Em Em Em Emesterdayesterdayesterdayesterdayesterdayesterdayesterdayesterdayesterdayesterdayesterdayesterdayesterdayesterdayesterdayesterdayesterdayesterdayesterdayesterdayesterday inc inc inc inc inc inc",
+      "final_answer": "varphi Em Em Em Em Em Em Em Em Em Em Em Em Em Em Em Em Em Em Em Emesterdayesterdayesterdayesterdayesterdayesterdayesterdayesterdayesterdayesterdayesterdayesterdayesterdayesterdayesterdayesterdayesterdayesterdayesterdayesterdayesterday inc inc inc inc inc inc",
+      "expected_answer": "5",
+      "extracted_answer": null,
+      "correct": false,
+      "answer_quality": "incorrect",
+      "reasoning_quality": "not_assessed",
+      "reference_solution": "4 + 3 - 2 = 5."
+    },
+    {
+      "case_id": "equations_01",
+      "category": "equations",
+      "prompt": "Solve 5x - 9 = 31. Give the numerical value of x.",
+      "response": "SKByKeyByKeyByKeyios validation validation validation gardBinsBinsBinsBinsBinsBins}+specspecspecspecspecspecspecspecspecIONIONIONIONIONIONION}+}+}+ likIONIONIONIONIONIONIONION work work work work",
+      "final_answer": "SKByKeyByKeyByKeyios validation validation validation gardBinsBinsBinsBinsBinsBins}+specspecspecspecspecspecspecspecspecIONIONIONIONIONIONION}+}+}+ likIONIONIONIONIONIONIONION work work work work",
+      "expected_answer": "8",
+      "extracted_answer": null,
+      "correct": false,
+      "answer_quality": "incorrect",
+      "reasoning_quality": "not_assessed",
+      "reference_solution": "5x = 40, so x = 8."
+    },
+    {
+      "case_id": "equations_02",
+      "category": "equations",
+      "prompt": "Solve x/4 + 3 = 10. Give the numerical value of x.",
+      "response": " Archimedes systems systems systems systems systems systems exchange exchange doctest doctest validationilityilityilityilityilityility doctest doctest doctest doctest doctest doctest doctest doctest gather gather gather gather gatherparse doctest gather(( doctest gather gather gatherparse doctest gather gather gather gather gatheringleingle",
+      "final_answer": "Archimedes systems systems systems systems systems systems exchange exchange doctest doctest validationilityilityilityilityilityility doctest doctest doctest doctest doctest doctest doctest doctest gather gather gather gather gatherparse doctest gather(( doctest gather gather gatherparse doctest gather gather gather gather gatheringleingle",
+      "expected_answer": "28",
+      "extracted_answer": null,
+      "correct": false,
+      "answer_quality": "incorrect",
+      "reasoning_quality": "not_assessed",
+      "reference_solution": "x/4 = 7, so x = 28."
+    },
+    {
+      "case_id": "geometry_01",
+      "category": "geometry",
+      "prompt": "A rectangle has length 8 cm and width 5 cm. Calculate its area in square centimeters. Give the numerical answer.",
+      "response": "dditionaldditionaldditionaldditional doctest doctest doctest doctestClatternClClatternCl embedderKe doctest most reach wip wip wip wip}+ most most most most most most most most most most most most most most most most most most most most most most most most",
+      "final_answer": "dditionaldditionaldditionaldditional doctest doctest doctest doctestClatternClClatternCl embedderKe doctest most reach wip wip wip wip}+ most most most most most most most most most most most most most most most most most most most most most most most most",
+      "expected_answer": "40",
+      "extracted_answer": null,
+      "correct": false,
+      "answer_quality": "incorrect",
+      "reasoning_quality": "not_assessed",
+      "reference_solution": "Area = 8 ? 5 = 40 cm?."
+    },
+    {
+      "case_id": "geometry_02",
+      "category": "geometry",
+      "prompt": "A triangle has a base of 10 cm and a height of 6 cm. Calculate its area in square centimeters. Give the numerical answer.",
+      "response": " applications tr tr tr tr trconstconstAL applications applications numpy168 tracrrrrr}+iddle embedder Porixrix adversaries adversaries adversaries adversariesSync Directory Directory Directory Directoryclo persistatternattern newly renewablejsIONaredattern}+ adversaries adversaries adversaries",
+      "final_answer": "applications tr tr tr tr trconstconstAL applications applications numpy168 tracrrrrr}+iddle embedder Porixrix adversaries adversaries adversaries adversariesSync Directory Directory Directory Directoryclo persistatternattern newly renewablejsIONaredattern}+ adversaries adversaries adversaries",
+      "expected_answer": "30",
+      "extracted_answer": null,
+      "correct": false,
+      "answer_quality": "incorrect",
+      "reasoning_quality": "not_assessed",
+      "reference_solution": "Area = (10 ? 6) / 2 = 30 cm?."
+    },
+    {
+      "case_id": "reasoning_01",
+      "category": "mathematical_reasoning",
+      "prompt": "Find the next number in this sequence: 2, 6, 12, 20, 30. Give only the next number.",
+      "response": " equ equXSSXSSXSSXSSXSSXSSXSSXSSitteditteditted\u0004 achieve achieve achieve achieveODODODODODODODODODODODODODODODODODODammammammamm gener var var adversaries adversaries minimize minimize minimize",
+      "final_answer": "equ equXSSXSSXSSXSSXSSXSSXSSXSSitteditteditted\u0004 achieve achieve achieve achieveODODODODODODODODODODODODODODODODODODammammammamm gener var var adversaries adversaries minimize minimize minimize",
+      "expected_answer": "42",
+      "extracted_answer": null,
+      "correct": false,
+      "answer_quality": "incorrect",
+      "reasoning_quality": "not_assessed",
+      "reference_solution": "The differences are 4, 6, 8, 10, and 12."
+    },
+    {
+      "case_id": "reasoning_02",
+      "category": "mathematical_reasoning",
+      "prompt": "A box contains red, blue, and green balls. What is the minimum number of balls you must draw without looking to guarantee that at least two have the same color? Give the numerical answer.",
+      "response": " captureestampestampnpnpooleannpnpnpnpnpnp atm defenseomeALions completed completed completed numpy numpy numpymean woodatternatternnpypypypypLibLibLibLibLibLibLibinglyinglyinglyinglyarednpnpnpnp",
+      "final_answer": "captureestampestampnpnpooleannpnpnpnpnpnp atm defenseomeALions completed completed completed numpy numpy numpymean woodatternatternnpypypypypLibLibLibLibLibLibLibinglyinglyinglyinglyarednpnpnpnp",
+      "expected_answer": "4",
+      "extracted_answer": null,
+      "correct": false,
+      "answer_quality": "incorrect",
+      "reasoning_quality": "not_assessed",
+      "reference_solution": "There are three colors. The fourth ball must match one of the first three."
+    },
+    {
+      "case_id": "word_problem_01",
+      "category": "mathematical_word_problems",
+      "prompt": "A notebook costs 45 units. How much do 3 notebooks cost? Give the numerical answer.",
+      "response": "}+ questnpnpnp doctest achieve achieve achieve achieve achieve achieve achieve achieve achieve achieve achieve applications achieve achieve achieve enables ice ice ice ice ice ice ice ice ice ice ice ice ice ice ice iceinglyinglyinglyinglyinglyinglyinglyinglyinglyingly",
+      "final_answer": "}+ questnpnpnp doctest achieve achieve achieve achieve achieve achieve achieve achieve achieve achieve achieve applications achieve achieve achieve enables ice ice ice ice ice ice ice ice ice ice ice ice ice ice ice iceinglyinglyinglyinglyinglyinglyinglyinglyinglyingly",
+      "expected_answer": "135",
+      "extracted_answer": null,
+      "correct": false,
+      "answer_quality": "incorrect",
+      "reasoning_quality": "not_assessed",
+      "reference_solution": "3 ? 45 = 135."
+    },
+    {
+      "case_id": "word_problem_02",
+      "category": "mathematical_word_problems",
+      "prompt": "A car travels 180 kilometers in 3 hours at a constant speed. What is its speed in kilometers per hour? Give the numerical answer.",
+      "response": " / embedder\r\r\r\r\r\r\r\r\rrix – – – – – – – – manner wordvarphi                            etyetyety boundaries boundaries SMB SMB SMB SMB SMB SMB SMB SMB SMB SMB SMB SMB SMB SMB isClClCl SMB",
+      "final_answer": "rix – – – – – – – – manner wordvarphi                            etyetyety boundaries boundaries SMB SMB SMB SMB SMB SMB SMB SMB SMB SMB SMB SMB SMB SMB isClClCl SMB",
+      "expected_answer": "60",
+      "extracted_answer": null,
+      "correct": false,
+      "answer_quality": "incorrect",
+      "reasoning_quality": "not_assessed",
+      "reference_solution": "Speed = distance / time = 180 / 3 = 60 km/h."
+    }
+  ]
+}

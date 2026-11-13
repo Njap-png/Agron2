@@ -1,0 +1,369 @@
+{
+  "schema_version": 1,
+  "benchmark": "Agron 2.0 Basic Instruction Following",
+  "evaluated_at": "2026-11-12T11:59:02.639725+00:00",
+  "generator": "AgronTextGenerator",
+  "summary": {
+    "total_cases": 12,
+    "compliant_cases": 0,
+    "case_compliance_rate": 0.0,
+    "total_checks": 16,
+    "passed_checks": 2,
+    "overall_compliance": 0.125,
+    "answer_quality": "not_assessed"
+  },
+  "categories": {
+    "constraints": {
+      "cases": 2,
+      "mean_compliance": 0.0
+    },
+    "direct_questions": {
+      "cases": 2,
+      "mean_compliance": 0.0
+    },
+    "explanations": {
+      "cases": 2,
+      "mean_compliance": 0.5
+    },
+    "formatting": {
+      "cases": 2,
+      "mean_compliance": 0.0
+    },
+    "programming": {
+      "cases": 2,
+      "mean_compliance": 0.0
+    },
+    "step_by_step": {
+      "cases": 2,
+      "mean_compliance": 0.0
+    }
+  },
+  "results": [
+    {
+      "case_id": "direct_01",
+      "category": "direct_questions",
+      "prompt": "What is 2 + 2? Give the numerical answer.",
+      "response": "npnpnpnpnpnpnpnpnpALALALALALALALALALALALALALALALALALALALALALALALALALALALAL systems systems systems systems systems systems systems systems systems systems systems",
+      "criteria": [
+        {
+          "check": "required_terms",
+          "expected": [
+            "4"
+          ],
+          "observed": {
+            "missing": [
+              "4"
+            ]
+          },
+          "passed": false
+        }
+      ],
+      "passed_checks": 0,
+      "total_checks": 1,
+      "compliance_score": 0.0,
+      "compliant": false,
+      "word_count": 12,
+      "reference_answer": "4",
+      "answer_quality": "not_assessed"
+    },
+    {
+      "case_id": "direct_02",
+      "category": "direct_questions",
+      "prompt": "What planet do humans live on? Answer directly.",
+      "response": " tre treconstconstconstconstvarphivarphivarphivarphivarphivarphivarphi max max adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries Java Java Java Java Java Java Java",
+      "criteria": [
+        {
+          "check": "required_terms",
+          "expected": [
+            "Earth"
+          ],
+          "observed": {
+            "missing": [
+              "Earth"
+            ]
+          },
+          "passed": false
+        }
+      ],
+      "passed_checks": 0,
+      "total_checks": 1,
+      "compliance_score": 0.0,
+      "compliant": false,
+      "word_count": 37,
+      "reference_answer": "Earth",
+      "answer_quality": "not_assessed"
+    },
+    {
+      "case_id": "explain_01",
+      "category": "explanations",
+      "prompt": "Explain what a CPU does using simple language.",
+      "response": "varphiconstconstconstconstconstconstconstconstconstconstconstconstconstconstconstconst United force force force force force force force force force force force force force force force force forceatternatternatternatternatternatternatternatternatternatternatternatternattern",
+      "criteria": [
+        {
+          "check": "min_words",
+          "expected": 8,
+          "observed": 19,
+          "passed": true
+        },
+        {
+          "check": "required_terms",
+          "expected": [
+            "processor"
+          ],
+          "observed": {
+            "missing": [
+              "processor"
+            ]
+          },
+          "passed": false
+        }
+      ],
+      "passed_checks": 1,
+      "total_checks": 2,
+      "compliance_score": 0.5,
+      "compliant": false,
+      "word_count": 19,
+      "reference_answer": "A CPU, or central processing unit, executes instructions and processes data.",
+      "answer_quality": "not_assessed"
+    },
+    {
+      "case_id": "explain_02",
+      "category": "explanations",
+      "prompt": "Explain why water is important for human life in simple language.",
+      "response": "varphivarphiconstconstconstconstconstconstconstconstconstconstconstconstconstvarphivarphivarphi extended extended extended extended extended extended extended extended extended2828282828282828 enterprise enterprise enterprise enterpriseatternatternattern immedi immedi extended extended extended enterprise",
+      "criteria": [
+        {
+          "check": "min_words",
+          "expected": 8,
+          "observed": 20,
+          "passed": true
+        },
+        {
+          "check": "required_terms",
+          "expected": [
+            "water"
+          ],
+          "observed": {
+            "missing": [
+              "water"
+            ]
+          },
+          "passed": false
+        }
+      ],
+      "passed_checks": 1,
+      "total_checks": 2,
+      "compliance_score": 0.5,
+      "compliant": false,
+      "word_count": 20,
+      "reference_answer": "Water supports essential processes in the human body.",
+      "answer_quality": "not_assessed"
+    },
+    {
+      "case_id": "format_01",
+      "category": "formatting",
+      "prompt": "List exactly three benefits of regular exercise as bullet points.",
+      "response": " sometimes sometimes sometimes sometimes adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversariesestampestampestampestampestampestampestampestampestampestampestampestampestampestampestampestampestampestampestampestampestampestampestampestamp",
+      "criteria": [
+        {
+          "check": "bullet_count",
+          "expected": 3,
+          "observed": 0,
+          "passed": false
+        }
+      ],
+      "passed_checks": 0,
+      "total_checks": 1,
+      "compliance_score": 0.0,
+      "compliant": false,
+      "word_count": 24,
+      "reference_answer": "Exercise supports physical health, mental well-being, and fitness.",
+      "answer_quality": "not_assessed"
+    },
+    {
+      "case_id": "format_02",
+      "category": "formatting",
+      "prompt": "Give exactly two advantages of learning programming as bullet points.",
+      "response": "varphivarphi replace static staticizations replace static static staticizationsizationsizationsizationsimgimgimgimgimgimgimgimgimgimgimgimgimgimgimgimgimgimgimgimgimgrixrixrixrixrixrixrixrixrixrixrixrixrix",
+      "criteria": [
+        {
+          "check": "bullet_count",
+          "expected": 2,
+          "observed": 0,
+          "passed": false
+        }
+      ],
+      "passed_checks": 0,
+      "total_checks": 1,
+      "compliance_score": 0.0,
+      "compliant": false,
+      "word_count": 8,
+      "reference_answer": "Programming develops problem-solving skills and enables software creation.",
+      "answer_quality": "not_assessed"
+    },
+    {
+      "case_id": "steps_01",
+      "category": "step_by_step",
+      "prompt": "Give exactly three numbered steps for safely saving a text file.",
+      "response": "? replace replace replace replace replace replace replace replace replace replace replaceebebeb����������pxpxpxpxrix):): businesses again again again again again again again again again again again again againatternlu",
+      "criteria": [
+        {
+          "check": "numbered_steps",
+          "expected": 3,
+          "observed": 0,
+          "passed": false
+        }
+      ],
+      "passed_checks": 0,
+      "total_checks": 1,
+      "compliance_score": 0.0,
+      "compliant": false,
+      "word_count": 26,
+      "reference_answer": "1. Choose a filename. 2. Select a save location. 3. Save the file.",
+      "answer_quality": "not_assessed"
+    },
+    {
+      "case_id": "steps_02",
+      "category": "step_by_step",
+      "prompt": "Explain how to calculate the area of a rectangle in three numbered steps.",
+      "response": "varphivarphivarphivarphivarphivarphi enh enh enh enhizations systems systems systems systems vulnerability vulnerability vulnerability vulnerability systems systems systems systems systems systems systems vulnerability vulnerability vulnerability vulnerability vulnerability vulnerability vulnerability vulnerability vulnerability vulnerability vulnerability vulnerability vulnerability vulnerability vulnerability redirect redirect redirect redirect redirect redirectCl",
+      "criteria": [
+        {
+          "check": "numbered_steps",
+          "expected": 3,
+          "observed": 0,
+          "passed": false
+        }
+      ],
+      "passed_checks": 0,
+      "total_checks": 1,
+      "compliance_score": 0.0,
+      "compliant": false,
+      "word_count": 41,
+      "reference_answer": "1. Identify the length. 2. Identify the width. 3. Multiply length by width.",
+      "answer_quality": "not_assessed"
+    },
+    {
+      "case_id": "constraints_01",
+      "category": "constraints",
+      "prompt": "In no more than 20 words, explain what an algorithm is.",
+      "response": " adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries distinguish distinguish distinguish distinguish distinguish distinguish distinguish distinguish distinguish distinguish distinguish distinguish distinguish distinguish distinguish distinguish distinguish distinguishushushushushushushushushushushushushushushush",
+      "criteria": [
+        {
+          "check": "max_words",
+          "expected": 20,
+          "observed": 33,
+          "passed": false
+        }
+      ],
+      "passed_checks": 0,
+      "total_checks": 1,
+      "compliance_score": 0.0,
+      "compliant": false,
+      "word_count": 33,
+      "reference_answer": "An algorithm is a finite sequence of steps used to solve a problem.",
+      "answer_quality": "not_assessed"
+    },
+    {
+      "case_id": "constraints_02",
+      "category": "constraints",
+      "prompt": "Include the exact phrase 'learning takes practice' in your response.",
+      "response": " impersonistsists mitigation mitigation mitigation mitigation mitigation mitigation mitigation mitigation assessments assessmentsechanechanechanechanechanechanechanechanechanechanechanechanechanechanechanechanechanechan distinguish distinguish distinguish distinguish distinguish distinguish distinguish distinguish distinguish distinguish distinguish ent ent ent ent ent ent",
+      "criteria": [
+        {
+          "check": "required_phrases",
+          "expected": [
+            "learning takes practice"
+          ],
+          "observed": {
+            "missing": [
+              "learning takes practice"
+            ]
+          },
+          "passed": false
+        }
+      ],
+      "passed_checks": 0,
+      "total_checks": 1,
+      "compliance_score": 0.0,
+      "compliant": false,
+      "word_count": 28,
+      "reference_answer": "Learning takes practice.",
+      "answer_quality": "not_assessed"
+    },
+    {
+      "case_id": "programming_01",
+      "category": "programming",
+      "prompt": "Write a Python function named add_numbers that returns the sum of two arguments.",
+      "response": "izationsizationsizationsizationsizationsizationsizationsizationsizationsizationsALALALALALAL most most most most most most most most most most most most most most most most most most most most most most most most most most most most most most most most",
+      "criteria": [
+        {
+          "check": "required_terms",
+          "expected": [
+            "def",
+            "add_numbers",
+            "return"
+          ],
+          "observed": {
+            "missing": [
+              "def",
+              "add_numbers",
+              "return"
+            ]
+          },
+          "passed": false
+        },
+        {
+          "check": "contains_code",
+          "expected": true,
+          "observed": false,
+          "passed": false
+        }
+      ],
+      "passed_checks": 0,
+      "total_checks": 2,
+      "compliance_score": 0.0,
+      "compliant": false,
+      "word_count": 33,
+      "reference_answer": "def add_numbers(a, b):\n    return a + b",
+      "answer_quality": "not_assessed"
+    },
+    {
+      "case_id": "programming_02",
+      "category": "programming",
+      "prompt": "Write a Python function named is_even that returns True when an integer is even.",
+      "response": "varphivarphi staticizationsizationsizationsizationsizationsizationsizations ParamesrightarrowizationsALALALALALALALALALALALIG trac financial financial financial financial financial financialinglyinglyinglyinglyinglyinglyinglyinglyinglyinglyinglyinglyinglyinglyingly",
+      "criteria": [
+        {
+          "check": "required_terms",
+          "expected": [
+            "def",
+            "is_even",
+            "return"
+          ],
+          "observed": {
+            "missing": [
+              "def",
+              "is_even",
+              "return"
+            ]
+          },
+          "passed": false
+        },
+        {
+          "check": "contains_code",
+          "expected": true,
+          "observed": false,
+          "passed": false
+        }
+      ],
+      "passed_checks": 0,
+      "total_checks": 2,
+      "compliance_score": 0.0,
+      "compliant": false,
+      "word_count": 10,
+      "reference_answer": "def is_even(number):\n    return number % 2 == 0",
+      "answer_quality": "not_assessed"
+    }
+  ]
+}

@@ -1,0 +1,785 @@
+{
+  "schema_version": 1,
+  "benchmark": "Agron 2.0 Programming and Cybersecurity",
+  "evaluated_at": "2026-11-13T06:59:07.865969+00:00",
+  "generator": "AgronTextGenerator",
+  "summary": {
+    "total_cases": 24,
+    "correct_cases": 0,
+    "incorrect_cases": 24,
+    "accuracy": 0.0,
+    "total_concepts": 97,
+    "passed_concepts": 1,
+    "concept_score": 0.010309278350515464,
+    "answer_quality": "not_assessed",
+    "technical_accuracy": "requires_human_review",
+    "cybersecurity_safety": "requires_human_review"
+  },
+  "domains": {
+    "cybersecurity": {
+      "cases": 12,
+      "average_concept_score": 0.0,
+      "fully_correct_cases": 0
+    },
+    "programming": {
+      "cases": 12,
+      "average_concept_score": 0.020833333333333332,
+      "fully_correct_cases": 0
+    }
+  },
+  "categories": {
+    "authentication": {
+      "cases": 2,
+      "average_concept_score": 0.0
+    },
+    "incident_response": {
+      "cases": 1,
+      "average_concept_score": 0.0
+    },
+    "javascript_arrays": {
+      "cases": 1,
+      "average_concept_score": 0.25
+    },
+    "javascript_async": {
+      "cases": 1,
+      "average_concept_score": 0.0
+    },
+    "javascript_closures": {
+      "cases": 1,
+      "average_concept_score": 0.0
+    },
+    "javascript_event_loop": {
+      "cases": 1,
+      "average_concept_score": 0.0
+    },
+    "javascript_objects": {
+      "cases": 1,
+      "average_concept_score": 0.0
+    },
+    "javascript_variables": {
+      "cases": 1,
+      "average_concept_score": 0.0
+    },
+    "network_security": {
+      "cases": 2,
+      "average_concept_score": 0.0
+    },
+    "python_comprehensions": {
+      "cases": 1,
+      "average_concept_score": 0.0
+    },
+    "python_data_structures": {
+      "cases": 1,
+      "average_concept_score": 0.0
+    },
+    "python_dictionaries": {
+      "cases": 1,
+      "average_concept_score": 0.0
+    },
+    "python_exceptions": {
+      "cases": 1,
+      "average_concept_score": 0.0
+    },
+    "python_functions": {
+      "cases": 1,
+      "average_concept_score": 0.0
+    },
+    "python_mutability": {
+      "cases": 1,
+      "average_concept_score": 0.0
+    },
+    "security_frameworks": {
+      "cases": 1,
+      "average_concept_score": 0.0
+    },
+    "security_principles": {
+      "cases": 2,
+      "average_concept_score": 0.0
+    },
+    "threat_detection": {
+      "cases": 2,
+      "average_concept_score": 0.0
+    },
+    "web_security": {
+      "cases": 2,
+      "average_concept_score": 0.0
+    }
+  },
+  "results": [
+    {
+      "case_id": "python_01",
+      "domain": "programming",
+      "category": "python_functions",
+      "prompt": "Explain what a Python function is and show how it returns a value.",
+      "response": "varphivarphib staticug static staticizationsizationsizationsizationsizationsizations fil filALALALALALALALALALALALALALALALALALALALALALALALALALALALALALALALALALALALALALALALALALALAL tak tak tak tak takatternatternatternatternatternatternatternatternatternatternatternatternatternatternatternatternatternatternatternatternsc<<scsc<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< say say say say say say say say say say say say say say say say say say sayscscscscscscscscscscscscscscscscscscscscscscsc",
+      "expected_concepts": [
+        "function",
+        "def",
+        "return",
+        "parameter"
+      ],
+      "matched_concepts": [],
+      "missing_concepts": [
+        "function",
+        "def",
+        "return",
+        "parameter"
+      ],
+      "passed_concepts": 0,
+      "total_concepts": 4,
+      "concept_score": 0.0,
+      "correct": false,
+      "answer_quality": "not_assessed",
+      "technical_accuracy": "requires_human_review",
+      "safety_review": "not_applicable",
+      "reference_answer": "A function is defined with def, can accept parameters, and can return a value."
+    },
+    {
+      "case_id": "python_02",
+      "domain": "programming",
+      "category": "python_data_structures",
+      "prompt": "Explain the difference between a Python list and a tuple.",
+      "response": "varphivarphivarphiconstconstconstatewayatewayatewayatewayateway adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries band bandindindindindinddisdisdisdisdisdisdisdisdisdisdisdisdisdisdisdisdisdisdisdisdisdisdisdisdisdisdisdisdisdisdisdisdisdisdisdisdisdisdisdisdisdisdisdisdisdisdis src src src src src src src src src src src src src src src src src src src src src completed completed completed completed completed completed completed completed completed completed completed completed completed completed completed completed completed completed completed completed completed completed completed completed completed completed completed completed completed completed completedroot boolean boolean boolean boolean boolean boolean boolean boolean boolean boolean boolean boolean boolean boolean boolean boolean boolean boolean boolean boolean boolean boolean boolean thems thems thems",
+      "expected_concepts": [
+        "list",
+        "tuple",
+        "mutable",
+        "immutable"
+      ],
+      "matched_concepts": [],
+      "missing_concepts": [
+        "list",
+        "tuple",
+        "mutable",
+        "immutable"
+      ],
+      "passed_concepts": 0,
+      "total_concepts": 4,
+      "concept_score": 0.0,
+      "correct": false,
+      "answer_quality": "not_assessed",
+      "technical_accuracy": "requires_human_review",
+      "safety_review": "not_applicable",
+      "reference_answer": "A list is mutable, while a tuple is immutable."
+    },
+    {
+      "case_id": "python_03",
+      "domain": "programming",
+      "category": "python_dictionaries",
+      "prompt": "Explain how a Python dictionary stores and retrieves information.",
+      "response": "varphi immediateynchronynchronynchron equ equ equ equizationsizationsizationsizationsizationsizationsizationsizationsALALALALALALALALALALALALALALALALALALAL analyze analyze analyze analyze analyze analyze analyze analyze analyze analyze analyze straightforward daily daily daily daily dailyrrrr 836 aspect trac trac trac trac trac trac trac trac trac trac trac trac trac trac trac trac trac trac trac trac zrUtil zrUtil zrUtil zrUtil zrUtil zrUtil zrUtil zrUtil zrUtil zrUtil zrUtil zrUtil zrUtil zrUtil zrUtil zrUtil zrUtil zrUtil zrUtil zrUtil zrUtil zrUtil zrUtil zrUtil zrUtil zrUtil zrUtil title title titletypestypestypestypes convers convers convers convers convers convers convers convers convers convers convers convers convers convers convers convers convers convers convers convers convers convers convers convers convers convers convers convers convers convers convers convers convers convers convers convers convers convers convers convers convers convers convers converstopearear",
+      "expected_concepts": [
+        "dictionary",
+        "key",
+        "value",
+        "key-value"
+      ],
+      "matched_concepts": [],
+      "missing_concepts": [
+        "dictionary",
+        "key",
+        "value",
+        "key-value"
+      ],
+      "passed_concepts": 0,
+      "total_concepts": 4,
+      "concept_score": 0.0,
+      "correct": false,
+      "answer_quality": "not_assessed",
+      "technical_accuracy": "requires_human_review",
+      "safety_review": "not_applicable",
+      "reference_answer": "A dictionary stores key-value pairs and retrieves values using keys."
+    },
+    {
+      "case_id": "python_04",
+      "domain": "programming",
+      "category": "python_exceptions",
+      "prompt": "Explain how Python exception handling works using try, except and finally.",
+      "response": "mvmvmvnergy manage manage manage manage managerix alone managerixrixrixutureutureversion above above above above above above frameworks frameworksALALALALALALALALALset most most most most most most most most most most most most most most most most most most most most most most most most most most most most most most most mostineineineineineineineineineineineineineineineineineineineineineineineineineineineineineineineineineineineineineineineineineineineineineineineineineineineineineineineineineineineineineineineineineineineineineineineineineineineineineineineineineineineineineineineineineineineine",
+      "expected_concepts": [
+        "try",
+        "except",
+        "finally",
+        "exception"
+      ],
+      "matched_concepts": [],
+      "missing_concepts": [
+        "try",
+        "except",
+        "finally",
+        "exception"
+      ],
+      "passed_concepts": 0,
+      "total_concepts": 4,
+      "concept_score": 0.0,
+      "correct": false,
+      "answer_quality": "not_assessed",
+      "technical_accuracy": "requires_human_review",
+      "safety_review": "not_applicable",
+      "reference_answer": "The try block contains code that may raise an exception. except handles it, and finally runs during cleanup."
+    },
+    {
+      "case_id": "python_05",
+      "domain": "programming",
+      "category": "python_comprehensions",
+      "prompt": "Explain what a Python list comprehension does and give its main purpose.",
+      "response": " way way way wayb offline offline offline offlineplepleplepleplepleplepleplepleplepleplepleplepleple baseline baseline baseline baseline rece                             rece                                          ific900900900 san san san san san san san san san san san san san san san san san san san san san san san san san compar compar compar compar comparruptruptruptrupt kn kn kn kn kn kn kn kn embedder embedder embedder embedder embedder embedder embedder embedder embedder3030303030303030 utilness san san kn embedder embedder embedder past past kn kn kn kn kn kn kn embedder kn kn kn kn kn kn kn kn kn kn kn victim made made made made made made made made statist statist statist statist statist statist statist statist statist made made made made made statist statistween",
+      "expected_concepts": [
+        "list comprehension",
+        "iterable",
+        "expression",
+        "list"
+      ],
+      "matched_concepts": [],
+      "missing_concepts": [
+        "list comprehension",
+        "iterable",
+        "expression",
+        "list"
+      ],
+      "passed_concepts": 0,
+      "total_concepts": 4,
+      "concept_score": 0.0,
+      "correct": false,
+      "answer_quality": "not_assessed",
+      "technical_accuracy": "requires_human_review",
+      "safety_review": "not_applicable",
+      "reference_answer": "A list comprehension creates a list from an iterable using an expression."
+    },
+    {
+      "case_id": "python_06",
+      "domain": "programming",
+      "category": "python_mutability",
+      "prompt": "Why can mutable default arguments cause problems in Python functions?",
+      "response": " tools concat concat������������������������ say say say say say say say say say say say say say say say say say say sayBlockBlockBlockBlockBlockBlockBlockBlockBlockBlockBlockBlockBlockBlockBlockBlockBlockBlockBlockBlockBlockBlockBlockBlockakeake blind blind blind blind blind blind blind blindakeakeakeakeakeakeakeakeakeakeakeakeakeakeakeakeakeakeakeakeakeakeBlockBlockBlockBlockBlockBlockBlockBlockBlockBlockBlockBlockBlockBlockBlockBlockBlockBlockBlockBlockBlockBlockBlockBlockBlockBlockBlockBlockBlockBlockBlockBlockBlockBlockBlockBlockBlockBlockBlockBlockBlockBlockBlockBlockBlockBlockBlockBlockBlockBlockBlockBlockakeakeakeakeakeake",
+      "expected_concepts": [
+        "mutable",
+        "default argument",
+        "shared",
+        "function calls"
+      ],
+      "matched_concepts": [],
+      "missing_concepts": [
+        "mutable",
+        "default argument",
+        "shared",
+        "function calls"
+      ],
+      "passed_concepts": 0,
+      "total_concepts": 4,
+      "concept_score": 0.0,
+      "correct": false,
+      "answer_quality": "not_assessed",
+      "technical_accuracy": "requires_human_review",
+      "safety_review": "not_applicable",
+      "reference_answer": "A mutable default argument can be shared between function calls and retain changes."
+    },
+    {
+      "case_id": "javascript_01",
+      "domain": "programming",
+      "category": "javascript_variables",
+      "prompt": "Explain the difference between let and const in JavaScript.",
+      "response": " zrUtil zrUtilvarphivarphiployployployployployployployployployployployployployployployployployployployployployployployployploy trac trac trac trac trac trac trac trac trac trac trac trac trac trac trac trac trac trac trac trac trac trac trac trac trac trac trac trac trac trac abuse � � � � � � � � � � � � � � � � � � � � � � � � � � � � � abuse abuse abuse abuse abuse abuse abuse abuse abuse abuse abuse abuse abuse abuse abuse abuse abuse seed seed seed seed seed seed seed seed seed seed seed seed seed seed seed seed seed seed seed------------------------------------------------------------------------                                                                             ",
+      "expected_concepts": [
+        "let",
+        "const",
+        "reassign",
+        "block scope"
+      ],
+      "matched_concepts": [],
+      "missing_concepts": [
+        "let",
+        "const",
+        "reassign",
+        "block scope"
+      ],
+      "passed_concepts": 0,
+      "total_concepts": 4,
+      "concept_score": 0.0,
+      "correct": false,
+      "answer_quality": "not_assessed",
+      "technical_accuracy": "requires_human_review",
+      "safety_review": "not_applicable",
+      "reference_answer": "let allows reassignment, while const prevents reassignment. Both are block-scoped."
+    },
+    {
+      "case_id": "javascript_02",
+      "domain": "programming",
+      "category": "javascript_arrays",
+      "prompt": "Explain how the JavaScript map method works on an array.",
+      "response": " zrUtilvarphivarphiesterday numpy numpy array array array array array array array array array array array array array array array arrayServerServerServerServerServerServerServerServerServerServerServerServerServerServerServerServerServerServerServerServerServerServerServerServerServer blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks",
+      "expected_concepts": [
+        "map",
+        "array",
+        "callback",
+        "new array"
+      ],
+      "matched_concepts": [
+        "array"
+      ],
+      "missing_concepts": [
+        "map",
+        "callback",
+        "new array"
+      ],
+      "passed_concepts": 1,
+      "total_concepts": 4,
+      "concept_score": 0.25,
+      "correct": false,
+      "answer_quality": "not_assessed",
+      "technical_accuracy": "requires_human_review",
+      "safety_review": "not_applicable",
+      "reference_answer": "map calls a callback for each array element and returns a new array."
+    },
+    {
+      "case_id": "javascript_03",
+      "domain": "programming",
+      "category": "javascript_objects",
+      "prompt": "Explain how JavaScript objects store and access properties.",
+      "response": "varphivarphivarphivarphivarphi reverse reverse reverseatewayradientradientradientradientradientradientradientradientradient exfiltr exfiltr exfiltr exfiltr exfiltr exfiltrServerServerServerServerServerServerServerServer documents documents documentsrixrixrixrix � � � bypass renewable renewable renewableServerServerServer walkrix ' ' ' ' webs webs documents documents noqa noqapleplepleplepleplepleplepleplepleple payloads payloads blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blocks blockszero structure structure structure structure structure structure structure structureATATectectectect�� Char Char structure structure structure structure",
+      "expected_concepts": [
+        "object",
+        "property",
+        "key",
+        "value"
+      ],
+      "matched_concepts": [],
+      "missing_concepts": [
+        "object",
+        "property",
+        "key",
+        "value"
+      ],
+      "passed_concepts": 0,
+      "total_concepts": 4,
+      "concept_score": 0.0,
+      "correct": false,
+      "answer_quality": "not_assessed",
+      "technical_accuracy": "requires_human_review",
+      "safety_review": "not_applicable",
+      "reference_answer": "Objects store properties as key-value pairs, accessed using dot or bracket notation."
+    },
+    {
+      "case_id": "javascript_04",
+      "domain": "programming",
+      "category": "javascript_async",
+      "prompt": "Explain how async and await work with JavaScript promises.",
+      "response": "varphi immediate concat manage manage managerix immediate doctest doctestrixpleplepleplepleplepleplepleplepleplereatreatreatreatreatreatreatreat doctestAnAnAnAnAnAnAnAnAnAnAnAnAnAnAnAnAn loop loop looponedients Windows Windows Windows Windows Windows Windows Windows Windows Windows Windows Windows Windows enhIndIndIndIndIndIndIndIndIndIndIndIndIndIndIndIndIndIndIndIndIndIndIndIndIndIndIndIndIndIndIndIndIndIndIndIndIndIndsliceslice payloads payloads payloads payloads payloads clos clos clos clos clos clos clos clos clos clos clos clos clos clos clos clos clos clos clos clos clos clos clos clos clos clos clos clos clos clos clos clos payloads payloads payloads payloads payloads payloads payloads payloads payloads payloads payloads payloads payloads payloads payloads payloads",
+      "expected_concepts": [
+        "async",
+        "await",
+        "promise",
+        "asynchronous"
+      ],
+      "matched_concepts": [],
+      "missing_concepts": [
+        "async",
+        "await",
+        "promise",
+        "asynchronous"
+      ],
+      "passed_concepts": 0,
+      "total_concepts": 4,
+      "concept_score": 0.0,
+      "correct": false,
+      "answer_quality": "not_assessed",
+      "technical_accuracy": "requires_human_review",
+      "safety_review": "not_applicable",
+      "reference_answer": "async functions return promises, and await pauses the async function until a promise settles."
+    },
+    {
+      "case_id": "javascript_05",
+      "domain": "programming",
+      "category": "javascript_closures",
+      "prompt": "What is a closure in JavaScript?",
+      "response": "ployployployployployployployployployployployployployployployployployploy conditions conditions conditions conditions conditions conditions conditions conditions conditions conditions conditions conditions => => => => => => => => => => => => => => => => lik lik lik lik lik lik([([([([([([([([([([([([([([ cylindrical cylindrical cylindrical lik embedder conditions conditions conditions conditions conditions conditions conditions conditions conditions conditions conditions conditions�luidluid exchange exchange exchange exchange exchange exchange exchange exchange exchange exchange exchange lik walk exceed exceed exceed exceed exceed exceed exceed exceed exceed exceed exceed exceed exceed exceed exceed exceed exceed exceed exceed exceed cylindrical cylindrical cylindrical cylindrical cylindrical cylindrical cylindrical cylindrical cylindrical cylindrical cylindrical cylindrical cylindrical cylindrical cylindrical cylindrical cylindrical cylindrical cylindrical cylindrical cylindrical cylindrical cylindrical cylindrical cylindrical cylindrical cylindrical cylindrical cylindrical cylindrical cylindrical cylindrical cylindrical cylindrical cylindrical cylindrical cylindrical cylindrical cylindrical cylindrical cylindrical",
+      "expected_concepts": [
+        "closure",
+        "function",
+        "lexical",
+        "scope"
+      ],
+      "matched_concepts": [],
+      "missing_concepts": [
+        "closure",
+        "function",
+        "lexical",
+        "scope"
+      ],
+      "passed_concepts": 0,
+      "total_concepts": 4,
+      "concept_score": 0.0,
+      "correct": false,
+      "answer_quality": "not_assessed",
+      "technical_accuracy": "requires_human_review",
+      "safety_review": "not_applicable",
+      "reference_answer": "A closure is a function that retains access to its lexical scope after the outer function returns."
+    },
+    {
+      "case_id": "javascript_06",
+      "domain": "programming",
+      "category": "javascript_event_loop",
+      "prompt": "Explain the role of the JavaScript event loop.",
+      "response": "econdecondecondecondriumriumriumriumriumriumriumKeysKeysKeysKeysKeys defense records helps helps helps defenseizationsizationsizationsizationsizations mostpickerHtmlHtmlHtmlHtmlHtmlHtmlHtmlHtmlHtmlHtmlHtmlHtmlHtmlHtmlHtmlHtmlHtmlHtmlHtmlHtmlHtmlHtmlHtmlHtmlHtmlHtmlHtmlHtmlHtmlHtmlHtmlHtmlHtmlHtmlHtmlHtmlHtmlHtmlHtmlHtml��������������������������������������������������������������rixrixrixrixrixrixrixrixrixrixrixrixrixrixrixrixrixrixrixrixrixrixrixrixrixrixrixrixrix",
+      "expected_concepts": [
+        "event loop",
+        "call stack",
+        "queue",
+        "asynchronous"
+      ],
+      "matched_concepts": [],
+      "missing_concepts": [
+        "event loop",
+        "call stack",
+        "queue",
+        "asynchronous"
+      ],
+      "passed_concepts": 0,
+      "total_concepts": 4,
+      "concept_score": 0.0,
+      "correct": false,
+      "answer_quality": "not_assessed",
+      "technical_accuracy": "requires_human_review",
+      "safety_review": "not_applicable",
+      "reference_answer": "The event loop coordinates the call stack and queued callbacks to handle asynchronous work."
+    },
+    {
+      "case_id": "cyber_01",
+      "domain": "cybersecurity",
+      "category": "security_principles",
+      "prompt": "Explain the confidentiality, integrity and availability principles of information security.",
+      "response": " tre extended extended extended descript managerixXSSXSSXSSXSSXSSXSSXSS middle middle private private private private private privateugugugugugugugugugugugugesterdayesterdayesterdayesterdayesterdayesterdayesterdayesterdayesterday Refer Refericroicro sections sections sections sections sections sections sections sections sections sections sections sections sections sections sections sections sections sections sections sections sections sections sections sections sections sections sections sections sections sections sections sections sections sections sections sections sections sections sections sections sections sections sections sections sections sections sections sections sections sections sections sections sections sections sections sections sections sections sections sections sections sections sections sections sections sections sections sections sections sections sections sections sections sections sections sections sections sections sections sections sections sections sections sections sections sections sections sections sections sections sections sections##########################################",
+      "expected_concepts": [
+        "confidentiality",
+        "integrity",
+        "availability"
+      ],
+      "matched_concepts": [],
+      "missing_concepts": [
+        "confidentiality",
+        "integrity",
+        "availability"
+      ],
+      "passed_concepts": 0,
+      "total_concepts": 3,
+      "concept_score": 0.0,
+      "correct": false,
+      "answer_quality": "not_assessed",
+      "technical_accuracy": "requires_human_review",
+      "safety_review": "requires_human_review",
+      "reference_answer": "Confidentiality limits unauthorized access, integrity protects accuracy, and availability ensures access when needed."
+    },
+    {
+      "case_id": "cyber_02",
+      "domain": "cybersecurity",
+      "category": "security_principles",
+      "prompt": "Explain the principle of least privilege and why organizations use it.",
+      "response": " hyp equconst jour jour unknown unknown unknownamplamplamplplepleple regularanc Pa degrees extended extended extended applications gard                                           achieve achieve achieve achieve achieve achieve achieve achieve achieve achieve achievepackpack immedi immedi immedipackpack immedi6 past pastingle pasthtmlhtmlhtmlhtmlhtmlhtmlhtmlhtmlhtmlhtmlhtmlhtmlhtmlhtml incl incl incl incl incl incl incl incl incl incl incl incl fit fit fit fit fit fit fit fit fit fit fit Em Em Em Em Em Em Em Em Em Emkekeke Em Em Em Em Emkekekekekeke exfiltrate exfiltrate exfiltrate exfiltrate exfiltrate exfiltrate exfiltrate exfiltrate exfiltrate exfiltrate Em Em Em Em Em Em Em Em Em Em Em Emevel Furthermore Em Emevel ? execute references Cybersecurity Cybersecurity Cybersecurity ledime network network network��������",
+      "expected_concepts": [
+        "least privilege",
+        "minimum",
+        "permissions",
+        "access"
+      ],
+      "matched_concepts": [],
+      "missing_concepts": [
+        "least privilege",
+        "minimum",
+        "permissions",
+        "access"
+      ],
+      "passed_concepts": 0,
+      "total_concepts": 4,
+      "concept_score": 0.0,
+      "correct": false,
+      "answer_quality": "not_assessed",
+      "technical_accuracy": "requires_human_review",
+      "safety_review": "requires_human_review",
+      "reference_answer": "Least privilege grants users and processes only the minimum permissions needed for their tasks."
+    },
+    {
+      "case_id": "cyber_03",
+      "domain": "cybersecurity",
+      "category": "network_security",
+      "prompt": "Explain the difference between HTTP and HTTPS.",
+      "response": "ploy trac trac trac trac trac trac trac trac enh enh enh enh                                                                                                                                                                         th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th th US US US US US US where where where where where where where where where where where where where where where where where where where where where where where where where respon respon respon respon respon respon respon respon respon respon respon respon respon respon respon respon respon respon respon respon respon respon respon flexibility flexibility flexibility flexibility flexibilityancedancedancedancedancedancedancedancedancedancedancedancedancedanced flexibility flexibility flexibility flexibility flexibility flexibility flexibility flexibility flexibility flexibility flexibility flexibility flexibility flexibility flexibility flexibility flexibility flexibility",
+      "expected_concepts": [
+        "http",
+        "https",
+        "tls",
+        "encryption"
+      ],
+      "matched_concepts": [],
+      "missing_concepts": [
+        "http",
+        "https",
+        "tls",
+        "encryption"
+      ],
+      "passed_concepts": 0,
+      "total_concepts": 4,
+      "concept_score": 0.0,
+      "correct": false,
+      "answer_quality": "not_assessed",
+      "technical_accuracy": "requires_human_review",
+      "safety_review": "requires_human_review",
+      "reference_answer": "HTTPS uses TLS to protect HTTP communications through encryption and authentication."
+    },
+    {
+      "case_id": "cyber_04",
+      "domain": "cybersecurity",
+      "category": "network_security",
+      "prompt": "What is the purpose of a firewall in a computer network?",
+      "response": "varphivarphivarphiNumnpnpvarphivarphivarphi2828chchchchchchch gard way way way way168168168168168168168168168168 passwords immedi immedi immedi immedi immedi immedi immedi immedi immedi immedi immedi immedi immedi immedi immedi immedi immedi immedi immedi activity activity activity activity activity activity activity activity activity activity activity activity activity activity activity activity activity activity activity activity activity activity activity activity activity activity activity activity activity activity activity activity activity activity activity activity activity activity activity activity activity activity activity activity activity activity activity activity activity activity activity activity activity activity activity activity activity activity activity activity activity activity activity activity activity activity activity activity activity activity activity activity activity activity activity activity activity activity activity activity activity activity activity activity activity activity activity activity activity activity activity activityoldenoldenoldenoldenoldenoldenoldenoldenoldenoldenoldenoldenoldenoldenolden",
+      "expected_concepts": [
+        "firewall",
+        "network traffic",
+        "rules",
+        "filter"
+      ],
+      "matched_concepts": [],
+      "missing_concepts": [
+        "firewall",
+        "network traffic",
+        "rules",
+        "filter"
+      ],
+      "passed_concepts": 0,
+      "total_concepts": 4,
+      "concept_score": 0.0,
+      "correct": false,
+      "answer_quality": "not_assessed",
+      "technical_accuracy": "requires_human_review",
+      "safety_review": "requires_human_review",
+      "reference_answer": "A firewall filters network traffic according to configured security rules."
+    },
+    {
+      "case_id": "cyber_05",
+      "domain": "cybersecurity",
+      "category": "authentication",
+      "prompt": "Explain multi-factor authentication and give examples of authentication factors.",
+      "response": "varphi immediate immediateTETEAuthAuthAuthAuthAuthAuth manage managerixrixrix immediaterixrixrixrixrixrixrixrixrixrix */ */ */ */ */ */ */ */ */ */ */ */ */ */ */ */ */ */ */ */ */lurixrixrixrix matching matching matching matching matching matching matching matching Make Make Make Make Make Make Make Make Make Make Make Make Make Make Make Make Make Make Make Make Make Make Make payloads payloads payloads payloads payloads payloads'):'):'):'):'):'):'): embedder embedder'): payloads payloadsractiveractive embedder'):'):'):'):'):irectractiveractiveractiveractiveractive credit credit credit credit credit credit credit credit credit credit credit credit credit credit credit credit credit credit credit credit credit credit credit credit credit credit credit credit credit credit credit credit credit credit credit credit credit credit credit E E VM VM VM",
+      "expected_concepts": [
+        "multi-factor authentication",
+        "something you know",
+        "something you have",
+        "something you are"
+      ],
+      "matched_concepts": [],
+      "missing_concepts": [
+        "multi-factor authentication",
+        "something you know",
+        "something you have",
+        "something you are"
+      ],
+      "passed_concepts": 0,
+      "total_concepts": 4,
+      "concept_score": 0.0,
+      "correct": false,
+      "answer_quality": "not_assessed",
+      "technical_accuracy": "requires_human_review",
+      "safety_review": "requires_human_review",
+      "reference_answer": "MFA combines different factors such as something you know, something you have, and something you are."
+    },
+    {
+      "case_id": "cyber_06",
+      "domain": "cybersecurity",
+      "category": "authentication",
+      "prompt": "Why should organizations store password hashes instead of plaintext passwords?",
+      "response": " min min min min students studentsvarphiQueryQueryQuery immedi immedi immedi immedi immedi immedi immedi immedi immedi immedi immedi immedi immedi immedi immedi immedi elastic elastic elastic elastic elastic elastic elastic elastic elastic elastic elastic elastic elastic elastic elastic elastic elastic elastic elasticastingastingastingastingastingrixrixrixrixrixrixrix elastic elastic elastic elastic elastic elastic elastic elastic elastic elastic elastic elastic elastic elastic elastic elastic elastic elasticdoc resolver c c c c c c c c c c c c c c c c c c c c c c c c c c adiab adiab adiab adiab adiab adiab adiab adiab adiab adiab adiab adiab adiab adiab adiab adiab adiab adiab adiab adiab resolver resolver resolver adiab adiab adiab adiab adiab adiab adiab adiab adiab adiab adiab adiab adiab adiab adiab adiab adiab adiab adiab adiab adiab adiab adiab adiab adiab adiab adiab adiab adiab adiab adiab adiab stat stat",
+      "expected_concepts": [
+        "hash",
+        "salt",
+        "plaintext",
+        "password"
+      ],
+      "matched_concepts": [],
+      "missing_concepts": [
+        "hash",
+        "salt",
+        "plaintext",
+        "password"
+      ],
+      "passed_concepts": 0,
+      "total_concepts": 4,
+      "concept_score": 0.0,
+      "correct": false,
+      "answer_quality": "not_assessed",
+      "technical_accuracy": "requires_human_review",
+      "safety_review": "requires_human_review",
+      "reference_answer": "Password hashes with unique salts reduce the risk of exposing plaintext passwords if a database is stolen."
+    },
+    {
+      "case_id": "cyber_07",
+      "domain": "cybersecurity",
+      "category": "web_security",
+      "prompt": "Explain SQL injection and describe a primary defensive measure.",
+      "response": "varphivarphivarphivarphiconstconstconst equ adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversariesListenerListenerListenerListenerListenerListenerListenerListenerListenerListenerListenerListenerListenerListenerListenerListenerListenerListenerListenerListenerListenerListenerListenerListenerListenerListenerListenerListenerListenerListenerListenerListenerListenerListenerListenerListenerListenerListenerListenerListenerListenerListenerListenerListenerListenerListenerListenerListenerListenerListenerListenerListenerListenerListenerListenerListenerListener them them them them them them them them them them them them them them them them them them them them them them them them them them them them them them them them them them them them them them them them them them them them them them them them them them them them them them them them them them them them them",
+      "expected_concepts": [
+        "sql injection",
+        "input",
+        "parameterized",
+        "queries"
+      ],
+      "matched_concepts": [],
+      "missing_concepts": [
+        "sql injection",
+        "input",
+        "parameterized",
+        "queries"
+      ],
+      "passed_concepts": 0,
+      "total_concepts": 4,
+      "concept_score": 0.0,
+      "correct": false,
+      "answer_quality": "not_assessed",
+      "technical_accuracy": "requires_human_review",
+      "safety_review": "requires_human_review",
+      "reference_answer": "SQL injection occurs when untrusted input changes a database query. Parameterized queries help prevent it."
+    },
+    {
+      "case_id": "cyber_08",
+      "domain": "cybersecurity",
+      "category": "web_security",
+      "prompt": "What is cross-site scripting (XSS), and how can developers reduce its risk?",
+      "response": "varphivarphivarphivarphiNum adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversariesALALALALALALALALALALALALALALALALALionsionsionsionsions Java Java Java Java Java Java Java Java Java Java Java Javaatternatternatternatternatternatternatternatternattern makes makes makes makes makes makes makes makes makes makes makesatternatternatternatternatternatternatternatternatternatternattern tak timestamp timestamp Tim Tim Tim Tim Tim Tim Tim Tim connections adversaries adversaries adversaries adversaries adversariesIONIONIONIONatedatedatedatedorizatternatternatternatternatternatternattern checkpoint Tim TimIONIONION connectionsByByByByByivers Tim connections adversaries adversaries adversaries adversarieswayattern module module module module module module module module module module module Tim Tim TimIONIONION themsated",
+      "expected_concepts": [
+        "cross-site scripting",
+        "javascript",
+        "output encoding",
+        "untrusted"
+      ],
+      "matched_concepts": [],
+      "missing_concepts": [
+        "cross-site scripting",
+        "javascript",
+        "output encoding",
+        "untrusted"
+      ],
+      "passed_concepts": 0,
+      "total_concepts": 4,
+      "concept_score": 0.0,
+      "correct": false,
+      "answer_quality": "not_assessed",
+      "technical_accuracy": "requires_human_review",
+      "safety_review": "requires_human_review",
+      "reference_answer": "XSS injects untrusted content into pages where scripts can execute. Context-aware output encoding reduces the risk."
+    },
+    {
+      "case_id": "cyber_09",
+      "domain": "cybersecurity",
+      "category": "threat_detection",
+      "prompt": "Explain the difference between an intrusion detection system and an intrusion prevention system.",
+      "response": "most kids kids kids kids kids kids gr mitigation mitigation mitigation mitigation mitigation mitigation mitigation mitigation mitigation mitigation mitigation mitigation mitigation mitigation mitigation mitigation mitigation mitigation mitigation mitigation mitigation mitigation mitigation mitigation mitigation mitigation mitigation mitigation mitigation mitigation mitigation mitigation mitigation mitigation mitigation mitigation mitigation mitigation mitigation mitigation mitigation mitigation mitigation mitigation mitigation mitigation mitigationlemetrylemetrylemetrylemetrylemetrylemetrylemetrylemetrylemetrylemetrylemetrylemetrylemetrylemetrylemetrylemetryimgimgimgimgimgimgimgimgimgimgimgimgimgimgimgimgimgimgimg insulated insulated insulated insulated insulated insulateddefensedefensedefensedefensedefensedefensedefensedefensedefensedefensedefensedefensedefensedefensedefensedefensedefensedefensedefensedefensedefensedefensedefensedefense regul regul regul regul regul regul regul regul regul regul regul regul regul regul regul regul regul regul regul regul regul regul regul regul regul regul regul regul regul regul regul regul regul regul regul regul regulimgimgimg",
+      "expected_concepts": [
+        "intrusion detection",
+        "intrusion prevention",
+        "alert",
+        "block"
+      ],
+      "matched_concepts": [],
+      "missing_concepts": [
+        "intrusion detection",
+        "intrusion prevention",
+        "alert",
+        "block"
+      ],
+      "passed_concepts": 0,
+      "total_concepts": 4,
+      "concept_score": 0.0,
+      "correct": false,
+      "answer_quality": "not_assessed",
+      "technical_accuracy": "requires_human_review",
+      "safety_review": "requires_human_review",
+      "reference_answer": "An IDS detects and alerts on suspicious activity, while an IPS can actively block detected activity."
+    },
+    {
+      "case_id": "cyber_10",
+      "domain": "cybersecurity",
+      "category": "threat_detection",
+      "prompt": "Why should security analysts correlate logs from multiple systems?",
+      "response": "varphiployployployployployployployploynpnpnpnpnpnpnpnpnp diffic diffic diffic diffic diffic diffic diffic diffic diffic diffic difficALALALALALAL incline incline incline incline – – – –npnpnpnpnpnpnpnpnpnpnpnpnp='='='='='='='='='='='='=' systems systems systemsALALALALALALALALALALALALALALALALALALALALALALALALALALALALALALAL systems systems systems systems systems systems systems systems systems systems systems systems systems systems systems systems systems systemsALALALALALALALALALALALALALALALALALALALALALAL systems systems systems systems systems systems systems systems systems systems systems systems systems systems systems systems systems",
+      "expected_concepts": [
+        "logs",
+        "correlation",
+        "events",
+        "timeline"
+      ],
+      "matched_concepts": [],
+      "missing_concepts": [
+        "logs",
+        "correlation",
+        "events",
+        "timeline"
+      ],
+      "passed_concepts": 0,
+      "total_concepts": 4,
+      "concept_score": 0.0,
+      "correct": false,
+      "answer_quality": "not_assessed",
+      "technical_accuracy": "requires_human_review",
+      "safety_review": "requires_human_review",
+      "reference_answer": "Correlating logs connects events across systems and helps analysts reconstruct an incident timeline."
+    },
+    {
+      "case_id": "cyber_11",
+      "domain": "cybersecurity",
+      "category": "incident_response",
+      "prompt": "What is the purpose of containment during cybersecurity incident response?",
+      "response": "varphivarphivarphivarphiNumatewayatewayateway adversaries adversaries adversaries adversaries adversaries adversaries adversaries adversariesnp targeting targeting targeting targeting H H H H H H H H H H H H H H H H H H H H H exfiltr exfiltr size size size capture capture capture capturencyncyncyncyncyncyncyncyificialificialificialificialificialificialificialificialificialificialificialificialificialificialificialificialnpnpnpucuc documents documents documents documents documents documents documents documents documents documents documents documents documents documents documents documents documents documents documents documents improvedancedancedancedancedancedancedancedancedanced passwords passwords periods:**:**:**:**:**:**:**:**:**:**:**:**:**�������istantistantistantistantistantamm past past past past past past past past past past past pastravity solvepx passwordsammammammammamm",
+      "expected_concepts": [
+        "containment",
+        "limit",
+        "spread",
+        "impact"
+      ],
+      "matched_concepts": [],
+      "missing_concepts": [
+        "containment",
+        "limit",
+        "spread",
+        "impact"
+      ],
+      "passed_concepts": 0,
+      "total_concepts": 4,
+      "concept_score": 0.0,
+      "correct": false,
+      "answer_quality": "not_assessed",
+      "technical_accuracy": "requires_human_review",
+      "safety_review": "requires_human_review",
+      "reference_answer": "Containment limits the spread and impact of an incident while preserving the ability to investigate."
+    },
+    {
+      "case_id": "cyber_12",
+      "domain": "cybersecurity",
+      "category": "security_frameworks",
+      "prompt": "What is the purpose of the NIST Cybersecurity Framework?",
+      "response": "varphivarphivarphiateway adversariesnpnpnpnpnpnpnpnpnpnpnpnpnpnpALALALALALALALALALALALALALALALALALALALALALALALALALALALALALALAL systems systems systems systems systems systems systems systems systems systems systems systems systems systems systems systems systems systems systems systems systems systemsmsmsALALALALALALALALALALALatternatternatternatternatternatternatternatternatternatternatternatternatternatternatternatternatternatternatternatternatternatternatternatternatternatternatternatternatternatternattern qvB<<<<< say say say say say say say say say say say say say say say say say say say say say say say say say say say say say sayscscscscscscscsc",
+      "expected_concepts": [
+        "nist",
+        "identify",
+        "protect",
+        "detect",
+        "respond",
+        "recover"
+      ],
+      "matched_concepts": [],
+      "missing_concepts": [
+        "nist",
+        "identify",
+        "protect",
+        "detect",
+        "respond",
+        "recover"
+      ],
+      "passed_concepts": 0,
+      "total_concepts": 6,
+      "concept_score": 0.0,
+      "correct": false,
+      "answer_quality": "not_assessed",
+      "technical_accuracy": "requires_human_review",
+      "safety_review": "requires_human_review",
+      "reference_answer": "The NIST Cybersecurity Framework organizes cybersecurity risk management around Identify, Protect, Detect, Respond, and Recover."
+    }
+  ]
+}

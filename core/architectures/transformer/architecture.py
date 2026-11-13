@@ -33,7 +33,7 @@ class TransformerArchitecture(ArchitectureInterface):
                     f"Missing Transformer configuration: {key}"
                 )
 
-            if not isinstance(value, int) or value <= 0:
+            if isinstance(value, bool) or not isinstance(value, int) or value <= 0:
                 raise ValueError(
                     f"Configuration '{key}' must be a positive integer."
                 )
@@ -63,4 +63,5 @@ class TransformerArchitecture(ArchitectureInterface):
             normalization=config.get("normalization", "layernorm"),
             use_bias=config.get("use_bias", True),
             activation_checkpointing=config.get("activation_checkpointing", False),
+            initializer_range=config.get("initializer_range", 0.02),
         )

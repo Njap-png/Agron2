@@ -1,0 +1,47 @@
+{
+    "model_name": "Agron-2.0",
+    "tokenizer_type": "Byte-Level BPE",
+    "vocab_size": 8192,
+    "configured_vocab_size": 8192,
+    "min_frequency": 2,
+    "special_tokens": {
+        "[PAD]": 0,
+        "[UNK]": 1,
+        "[BOS]": 2,
+        "[EOS]": 3
+    },
+    "training_files": [
+        {
+            "path": "data\\processed_expanded\\cybersecurity.txt",
+            "size_bytes": 3886015,
+            "sha256": "2b3b7ac62d8338e75ffdfb5e9e1ffcd832cbc8efe56a229265d39bc61ce42eb4"
+        },
+        {
+            "path": "data\\processed_expanded\\english.txt",
+            "size_bytes": 762995,
+            "sha256": "ce5b0c3851c9b96484a17f06a65a7a6312accb9fadea4bbc6bfd199cc1f1adb8"
+        },
+        {
+            "path": "data\\processed_expanded\\javascript.txt",
+            "size_bytes": 1004029,
+            "sha256": "6ecf5614ed4f79082e481c92ef810eb681cbaf081345546dbe09b678272cfa52"
+        },
+        {
+            "path": "data\\processed_expanded\\mathematics.txt",
+            "size_bytes": 545702,
+            "sha256": "c1c7167e40c1867ea6f8bc69b7f3c42bd2c852d25f51869b308bcd3ad149c320"
+        },
+        {
+            "path": "data\\processed_expanded\\python.txt",
+            "size_bytes": 1102758,
+            "sha256": "b193df858dd441d85be03363cd6981cc4a7da4c6e099233586ac61aba9c38191"
+        },
+        {
+            "path": "data\\processed_expanded\\science_physics.txt",
+            "size_bytes": 965549,
+            "sha256": "e34eb26f0bfbf3cebd14323c8480e54d41e7e885c8a2c01502bc2e87ae39271d"
+        }
+    ],
+    "tokenizer_file": "agron_tokenizer.json",
+    "model_config_file": "configs\\model_config.json"
+}
