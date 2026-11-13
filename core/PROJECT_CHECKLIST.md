@@ -122,9 +122,9 @@ Evaluation coverage includes English conversation, instruction-following, mathem
 
 ## PHASE 6 — Training infrastructure
 
-- [ ] Build the dataset pipeline.
-- [ ] Build data cleaning and validation.
-- [ ] Prepare training datasets.
+- [x] Build the dataset pipeline.
+- [x] Build data cleaning and validation.
+- [x] Prepare training datasets.
 - [x] Create initial Hugging Face streaming dataset downloader.
 - [x] Download and verify 10 English examples (Alpaca Cleaned).
 - [x] Download and verify 10 mathematics examples (GSM8K).
@@ -136,8 +136,8 @@ Evaluation coverage includes English conversation, instruction-following, mathem
 - [ ] Implement pretraining.
 - [ ] Implement fine-tuning.
 - [ ] Implement training evaluation.
-- [ ] Implement checkpoint saving.
-- [ ] Implement automatic checkpoint recovery.
+- [x] Implement checkpoint saving.
+- [x] Implement automatic checkpoint recovery.
 - [ ] Save checkpoints and logs to Google Drive.
 - [ ] Configure Google Colab GPU training.
 - [ ] Test recovery after a disconnected session.
