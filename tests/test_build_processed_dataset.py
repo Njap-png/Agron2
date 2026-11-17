@@ -1,7 +1,11 @@
-﻿import json
+import hashlib
+import json
+from pathlib import Path
 
 import pytest
 
+import data.build_processed_dataset as processed_builder
+import data.validate_datasets as dataset_validator
 from data.build_processed_dataset import build_processed_dataset
 
 
@@ -125,3 +129,186 @@ def test_builder_fails_when_source_file_is_missing(tmp_path):
             subjects={"english": ["missing.txt"]},
             improvements={},
         )
+
+
+def test_builder_records_source_provenance_and_content_hashes(tmp_path, monkeypatch):
+    raw_dir = tmp_path / "raw"
+    output_dir = tmp_path / "processed"
+    manifest_path = tmp_path / "processed_manifest.json"
+    acquisition_dir = tmp_path / "acquisition_manifests"
+    acquisition_dir.mkdir()
+
+    source_path = write_source(raw_dir, "english.txt", [
+        "User: Explain a useful programming concept.\nAssistant: A variable stores a value.",
+    ])
+
+    acquisition = {
+        "dataset_name": "synthetic-english",
+        "repository": "example/synthetic-english",
+        "source_revision": "a" * 40,
+        "dataset_card": "https://example.invalid/dataset-card",
+        "configuration": "default",
+        "split": "train",
+        "license": "CC0-1.0",
+        "source_document_ids": ["upstream-doc-001"],
+        "status": "completed",
+        "output_file": str(source_path.resolve()),
+    }
+    (acquisition_dir / "english.json").write_text(
+        json.dumps(acquisition),
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(processed_builder, "MANIFEST_DIR", acquisition_dir)
+
+    manifest = build_processed_dataset(
+        raw_dir=raw_dir,
+        output_dir=output_dir,
+        manifest_path=manifest_path,
+        subjects={"english": ["english.txt"]},
+        improvements={},
+    )
+
+    source = manifest["source_files"]["english.txt"]
+    raw_bytes = source_path.read_bytes()
+    assert source["dataset_name"] == "synthetic-english"
+    assert source["repository"] == "example/synthetic-english"
+    assert source["source_revision"] == "a" * 40
+    assert source["source_url"] == acquisition["dataset_card"]
+    assert source["configuration"] == "default"
+    assert source["split"] == "train"
+    assert source["license"] == "CC0-1.0"
+    assert source["acquisition_status"] == "completed"
+    assert source["raw_content_bytes"] == len(raw_bytes)
+    assert source["raw_content_sha256"] == hashlib.sha256(raw_bytes).hexdigest()
+
+    subject = manifest["subjects"]["english"]
+    output_bytes = (output_dir / "english.txt").read_bytes()
+    assert subject["output_content_bytes"] == len(output_bytes)
+    assert subject["output_content_sha256"] == hashlib.sha256(output_bytes).hexdigest()
+    assert subject["sources"][0]["source_document_id"] == "upstream-doc-001"
+
+
+def test_builder_rejects_acquisition_manifest_for_different_source(tmp_path, monkeypatch):
+    raw_dir = tmp_path / "raw"
+    acquisition_dir = tmp_path / "acquisition_manifests"
+    acquisition_dir.mkdir()
+
+    source_path = write_source(raw_dir, "english.txt", [
+        "User: Explain a useful programming concept.\nAssistant: A variable stores a value.",
+    ])
+    acquisition = {
+        "dataset_name": "synthetic-english",
+        "output_file": str((tmp_path / "different.txt").resolve()),
+    }
+    (acquisition_dir / "english.json").write_text(
+        json.dumps(acquisition),
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(processed_builder, "MANIFEST_DIR", acquisition_dir)
+
+    with pytest.raises(ValueError, match="does not match"):
+        build_processed_dataset(
+            raw_dir=raw_dir,
+            output_dir=tmp_path / "processed",
+            manifest_path=tmp_path / "processed_manifest.json",
+            subjects={"english": ["english.txt"]},
+            improvements={},
+        )
+
+    assert source_path.is_file()
+
+
+def test_validator_records_source_provenance_and_content_hashes(tmp_path, monkeypatch):
+    acquisition_dir = tmp_path / "acquisition_manifests"
+    acquisition_dir.mkdir()
+    source_path = tmp_path / "english.txt"
+    source_bytes = b"User: Explain a concept.\nAssistant: A clear explanation.\n"
+    source_path.write_bytes(source_bytes)
+
+    acquisition = {
+        "dataset_name": "synthetic-english",
+        "repository": "example/synthetic-english",
+        "source_revision": "b" * 40,
+        "dataset_card": "https://example.invalid/dataset-card",
+        "configuration": "default",
+        "split": "train",
+        "license": "CC0-1.0",
+        "status": "completed",
+        "output_file": str(source_path.resolve()),
+    }
+    (acquisition_dir / "english.json").write_text(
+        json.dumps(acquisition),
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(dataset_validator, "MANIFEST_DIR", acquisition_dir)
+
+    provenance = dataset_validator.load_file_provenance(
+        source_path,
+        Path("english.txt"),
+    )
+
+    assert provenance["file"] == "english.txt"
+    assert provenance["dataset_name"] == "synthetic-english"
+    assert provenance["repository"] == "example/synthetic-english"
+    assert provenance["source_revision"] == "b" * 40
+    assert provenance["source_url"] == acquisition["dataset_card"]
+    assert provenance["configuration"] == "default"
+    assert provenance["split"] == "train"
+    assert provenance["license"] == "CC0-1.0"
+    assert provenance["acquisition_status"] == "completed"
+    assert provenance["source_document_id"] is None
+    assert provenance["content_bytes"] == len(source_bytes)
+    assert provenance["content_sha256"] == hashlib.sha256(source_bytes).hexdigest()
+
+
+def test_validator_does_not_invent_missing_acquisition_metadata(tmp_path, monkeypatch):
+    acquisition_dir = tmp_path / "acquisition_manifests"
+    acquisition_dir.mkdir()
+    source_path = tmp_path / "english.txt"
+    source_path.write_text("Synthetic source content.", encoding="utf-8")
+    monkeypatch.setattr(dataset_validator, "MANIFEST_DIR", acquisition_dir)
+
+    provenance = dataset_validator.load_file_provenance(
+        source_path,
+        Path("english.txt"),
+    )
+
+    assert provenance["dataset_name"] == "english"
+    assert provenance["repository"] is None
+    assert provenance["source_revision"] is None
+    assert provenance["source_url"] is None
+    assert provenance["license"] is None
+    assert provenance["acquisition_status"] is None
+    assert provenance["source_document_id"] is None
+    assert provenance["content_bytes"] == len(source_path.read_bytes())
+    assert provenance["content_sha256"] == hashlib.sha256(
+        source_path.read_bytes()
+    ).hexdigest()
+
+
+def test_validator_rejects_acquisition_manifest_for_different_source(
+    tmp_path,
+    monkeypatch,
+):
+    acquisition_dir = tmp_path / "acquisition_manifests"
+    acquisition_dir.mkdir()
+    source_path = tmp_path / "english.txt"
+    source_path.write_text("Synthetic source content.", encoding="utf-8")
+
+    acquisition = {
+        "dataset_name": "synthetic-english",
+        "output_file": str((tmp_path / "different.txt").resolve()),
+    }
+    (acquisition_dir / "english.json").write_text(
+        json.dumps(acquisition),
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(dataset_validator, "MANIFEST_DIR", acquisition_dir)
+
+    with pytest.raises(ValueError, match="does not match"):
+        dataset_validator.load_file_provenance(
+            source_path,
+            Path("english.txt"),
+        )
+
+    assert source_path.is_file()

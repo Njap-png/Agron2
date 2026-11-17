@@ -124,6 +124,64 @@ def inspect_record(record):
     return result
 
 
+def load_file_provenance(source_path, relative_path):
+    """Return observed file identity and available acquisition metadata."""
+    source_path = Path(source_path)
+    source_bytes = source_path.read_bytes()
+    acquisition_path = MANIFEST_DIR / f"{source_path.stem}.json"
+
+    acquisition = None
+    if acquisition_path.is_file():
+        acquisition = json.loads(
+            acquisition_path.read_text(encoding="utf-8")
+        )
+        if not isinstance(acquisition, dict):
+            raise ValueError(
+                f"Acquisition manifest must contain a JSON object: {acquisition_path}"
+            )
+
+        declared_output = acquisition.get("output_file")
+        if declared_output:
+            declared_path = Path(declared_output)
+            if not declared_path.is_absolute():
+                declared_path = PROJECT_ROOT / declared_path
+
+            if declared_path.resolve() != source_path.resolve():
+                raise ValueError(
+                    "Acquisition manifest output_file does not match "
+                    f"the source file: {source_path}"
+                )
+
+    source_document_ids = None
+    if acquisition is not None and "source_document_ids" in acquisition:
+        source_document_ids = acquisition["source_document_ids"]
+        if not isinstance(source_document_ids, list):
+            raise ValueError("source_document_ids must be a list.")
+        for value in source_document_ids:
+            if value is not None and (
+                not isinstance(value, str) or not value.strip()
+            ):
+                raise ValueError(
+                    "source_document_ids entries must be null or non-empty strings."
+                )
+
+    return {
+        "file": str(relative_path),
+        "dataset_name": acquisition.get("dataset_name") if acquisition else source_path.stem,
+        "repository": acquisition.get("repository") if acquisition else None,
+        "source_revision": acquisition.get("source_revision") if acquisition else None,
+        "source_url": acquisition.get("dataset_card") if acquisition else None,
+        "configuration": acquisition.get("configuration") if acquisition else None,
+        "split": acquisition.get("split") if acquisition else None,
+        "license": acquisition.get("license") if acquisition else None,
+        "acquisition_status": acquisition.get("status") if acquisition else None,
+        "source_document_id": None,
+        "source_document_ids": source_document_ids,
+        "content_bytes": len(source_bytes),
+        "content_sha256": hashlib.sha256(source_bytes).hexdigest(),
+    }
+
+
 def main():
     MANIFEST_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -163,17 +221,29 @@ def main():
                 report["missing_files"].append(str(path))
                 continue
 
+            provenance = load_file_provenance(path, relative_path)
             content = path.read_text(encoding="utf-8")
             records = parse_records(content)
 
             file_report = {
-                "file": relative_path,
+                **provenance,
                 "records": len(records),
                 "valid_records": 0,
                 "invalid_records": 0,
+                "record_provenance": [],
             }
 
             for index, record in enumerate(records, start=1):
+                source_ids = provenance["source_document_ids"]
+                source_document_id = (
+                    source_ids[index - 1]
+                    if source_ids is not None and index <= len(source_ids)
+                    else None
+                )
+                file_report["record_provenance"].append({
+                    "record": index,
+                    "source_document_id": source_document_id,
+                })
                 result = inspect_record(record)
 
                 subject_report["records"] += 1

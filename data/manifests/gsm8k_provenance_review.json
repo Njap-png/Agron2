@@ -1,0 +1,71 @@
+{
+  "format_version": 1,
+  "record_type": "dataset_provenance_and_license_review",
+  "dataset_name": "gsm8k",
+  "reviewed_date": "2026-11-16",
+  "source": {
+    "repository": "openai/gsm8k",
+    "original_repository": "https://github.com/openai/grade-school-math",
+    "dataset_card": "https://huggingface.co/datasets/openai/gsm8k",
+    "configuration": "main",
+    "split": "train",
+    "fields": [
+      "question",
+      "answer"
+    ],
+    "pinned_revision": "740312add88f781978c0658806c59bc2815b9866",
+    "pinned_revision_url": "https://huggingface.co/datasets/openai/gsm8k/tree/740312add88f781978c0658806c59bc2815b9866",
+    "source_file": "main/train-00000-of-00001.parquet",
+    "source_file_sha256": "ea82612ea9582142387730c793eb67d3b12849002bc0b7fa6f8efafa7351419d",
+    "source_file_checksum_scope": "SHA-256 published by Hugging Face for the pinned Parquet file; not the checksum of the formatted Agron2 text."
+  },
+  "import_verification": {
+    "existing_file": "data/raw/mathematics/gsm8k.txt",
+    "examples": 1000,
+    "selection_rule": "First 1000 valid records in source order; records require non-empty question and answer.",
+    "format": "User: <question>\\nAssistant: <answer>\\n\\n",
+    "whitespace_rule": "Strip leading and trailing whitespace from both fields.",
+    "existing_file_bytes": 539155,
+    "existing_file_sha256": "631549a6d197300937ec5d47804b7321f3b02dfd52bf9fa54ff0289e4f836535",
+    "regenerated_file_bytes": 539155,
+    "regenerated_file_sha256": "631549a6d197300937ec5d47804b7321f3b02dfd52bf9fa54ff0289e4f836535",
+    "byte_for_byte_match": true,
+    "verification_result": "exact_match",
+    "temporary_audit_directory": "C:/Users/ADMIN/AppData/Local/Temp/agron2_gsm8k_audit_vl0cpwvn",
+    "verification_scope": "The existing formatted file is byte-for-byte identical to a regeneration from the specified pinned revision using the documented import rules."
+  },
+  "historical_acquisition": {
+    "original_manifest_created_at": "2026-11-04T07:34:14.273131+00:00",
+    "original_downloader_pinned_revision": false,
+    "historical_revision_independently_established": false,
+    "note": "The original downloader did not specify a revision. The exact match establishes equivalence to the pinned snapshot, but does not independently prove which revision was fetched originally."
+  },
+  "license_review": {
+    "license": "MIT",
+    "license_review_status": "verified",
+    "dataset_card_license_declaration": "MIT",
+    "original_license_url": "https://raw.githubusercontent.com/openai/grade-school-math/master/LICENSE",
+    "copyright_notice": "Copyright (c) 2021 OpenAI",
+    "required_notice": "The copyright notice and permission notice must be included in copies or substantial portions of the Software.",
+    "full_license_text": "MIT License\n\nCopyright (c) 2021 OpenAI\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.",
+    "notice_preservation_status": "preserved",
+    "planned_notice_location": "data/licenses/gsm8k/LICENSE",
+    "license_file": "data/licenses/gsm8k/LICENSE"
+  },
+  "review_decision": {
+    "provenance_status": "verified_against_pinned_snapshot",
+    "license_terms_status": "verified_mit",
+    "overall_approval_status": "candidate",
+    "training_eligibility": "hold",
+    "reasons_for_hold": [
+      "Historical acquisition revision was not recorded.",
+      "The MIT license notice has not yet been added to the project at the planned dataset-adjacent location."
+    ],
+    "commercial_use_note": "The verified MIT license permits commercial use subject to its conditions, including preservation of the required notices."
+  },
+  "references": {
+    "hugging_face_pinned_dataset_card": "https://huggingface.co/datasets/openai/gsm8k/blob/740312add88f781978c0658806c59bc2815b9866/README.md",
+    "hugging_face_pinned_data_file": "https://huggingface.co/datasets/openai/gsm8k/blob/740312add88f781978c0658806c59bc2815b9866/main/train-00000-of-00001.parquet",
+    "original_openai_license": "https://github.com/openai/grade-school-math/blob/master/LICENSE"
+  }
+}

@@ -423,6 +423,122 @@ class SFTTrainer:
             identity=self.identity,
         )
 
+    def _validate_resume_progress(self, progress, sampler_state):
+        """Validate SFT progress before any checkpoint state is restored."""
+
+        required = set(self.progress)
+        if not isinstance(progress, dict) or set(progress) != required:
+            raise ValueError(
+                "Saved training progress does not match this trainer version."
+            )
+
+        integer_fields = (
+            "optimizer_step",
+            "epochs_completed",
+            "epoch",
+            "epoch_token_count",
+            "epoch_micro_batches",
+        )
+
+        for name in integer_fields:
+            value = progress[name]
+            if isinstance(value, bool) or not isinstance(value, int):
+                raise TypeError(f"Saved {name} must be an integer.")
+            if value < 0:
+                raise ValueError(f"Saved {name} cannot be negative.")
+
+        loss_sum = progress["epoch_loss_sum"]
+        if (
+            isinstance(loss_sum, bool)
+            or not isinstance(loss_sum, (int, float))
+            or not math.isfinite(loss_sum)
+            or loss_sum < 0
+        ):
+            raise ValueError("Saved epoch loss sum must be finite and non-negative.")
+
+        for name in ("last_validation_loss", "best_validation_loss"):
+            value = progress[name]
+            if value is not None and (
+                isinstance(value, bool)
+                or not isinstance(value, (int, float))
+                or not math.isfinite(value)
+                or value < 0
+            ):
+                raise ValueError(
+                    f"Saved {name} must be None or finite and non-negative."
+                )
+
+        if progress["gradient_accumulation_pending"] is not False:
+            raise ValueError(
+                "Cannot resume a checkpoint with pending gradient accumulation."
+            )
+
+        if not isinstance(sampler_state, dict):
+            raise ValueError("Saved sampler state must be a dictionary.")
+
+        sampler_epoch = sampler_state.get("epoch")
+        sampler_cursor = sampler_state.get("cursor")
+        dataset_size = sampler_state.get("dataset_size")
+
+        for name, value in (
+            ("sampler epoch", sampler_epoch),
+            ("sampler cursor", sampler_cursor),
+            ("sampler dataset size", dataset_size),
+        ):
+            if isinstance(value, bool) or not isinstance(value, int):
+                raise TypeError(f"Saved {name} must be an integer.")
+
+        if sampler_epoch < 0 or sampler_cursor < 0 or dataset_size < 1:
+            raise ValueError("Saved sampler progress is out of range.")
+
+        if sampler_cursor > dataset_size:
+            raise ValueError("Saved sampler cursor exceeds the dataset size.")
+
+        total_epochs = self.training_config["epochs"]
+        completed = progress["epochs_completed"]
+        epoch = progress["epoch"]
+
+        if completed > total_epochs or epoch > total_epochs:
+            raise ValueError("Saved epoch count exceeds the configured training.")
+
+        if completed == total_epochs and epoch > 0 and sampler_epoch == epoch:
+            raise ValueError(
+                "Saved checkpoint starts an epoch after training is complete."
+            )
+
+        if epoch == 0:
+            if completed != 0 or sampler_epoch != 0 or sampler_cursor != 0:
+                raise ValueError("Saved initial epoch state is inconsistent.")
+        else:
+            if completed not in (epoch - 1, epoch):
+                raise ValueError("Saved completed epoch count is inconsistent.")
+
+            if sampler_epoch not in (epoch - 1, epoch):
+                raise ValueError("Saved sampler epoch does not match trainer progress.")
+
+        token_count = progress["epoch_token_count"]
+        micro_batches = progress["epoch_micro_batches"]
+
+        if token_count == 0:
+            if micro_batches != 0 or loss_sum != 0:
+                raise ValueError("Saved epoch counters are inconsistent.")
+        elif micro_batches == 0:
+            raise ValueError("Saved epoch counters are inconsistent.")
+
+        counters_are_zero = (
+            loss_sum == 0
+            and token_count == 0
+            and micro_batches == 0
+        )
+
+        if sampler_epoch == epoch and epoch > 0:
+            if completed != epoch or sampler_cursor != 0 or not counters_are_zero:
+                raise ValueError("Saved epoch-boundary state is inconsistent.")
+
+        if completed == epoch and epoch > 0 and sampler_epoch == epoch - 1:
+            if sampler_cursor != dataset_size or not counters_are_zero:
+                raise ValueError("Saved final epoch state is inconsistent.")
+
     def resume_if_available(self):
         """Restore the newest checkpoint belonging to this exact experiment."""
 
@@ -433,27 +549,11 @@ class SFTTrainer:
             scheduler=self.scheduler,
             sampler=self.sampler,
             expected_identity=self.identity,
+            progress_validator=self._validate_resume_progress,
         )
 
         if restored is None:
             return False
-
-        required = set(self.progress)
-        if set(restored) != required:
-            raise ValueError(
-                "Saved training progress does not match this trainer version."
-            )
-
-        if restored["gradient_accumulation_pending"]:
-            raise ValueError(
-                "Cannot resume a checkpoint with pending gradient accumulation."
-            )
-
-        if not 0 <= restored["epochs_completed"] <= self.training_config["epochs"]:
-            raise ValueError("Saved completed epoch count is invalid.")
-
-        if restored["optimizer_step"] < 0:
-            raise ValueError("Saved optimizer step is invalid.")
 
         self.progress = restored
         return True

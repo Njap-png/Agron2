@@ -1,0 +1,190 @@
+{
+  "format_version": 1,
+  "registry_name": "Agron2 Pretraining Source Registry",
+  "registry_version": "1.0.0",
+  "created_date": "2026-11-13",
+  "purpose": "Track candidate pretraining source families, provenance, access conditions and licensing review.",
+  "policy": {
+    "commercial_use_assumption": "Unconfirmed; use conservative source selection until explicitly decided.",
+    "core_license_policy": [
+      "public_domain",
+      "CC0-1.0",
+      "CC-BY-4.0",
+      "clearly_permissive_license_with_verified_terms"
+    ],
+    "review_required_for": [
+      "CC-BY-SA and other share-alike licenses",
+      "non-commercial licenses",
+      "non-derivative licenses",
+      "custom or source-specific licenses",
+      "missing, ambiguous or conflicting license metadata",
+      "third-party copyrighted material"
+    ],
+    "default_decision": "exclude_until_reviewed",
+    "document_level_review_required": true,
+    "preserve_attribution": true,
+    "preserve_source_provenance": true,
+    "respect_opt_out_and_removal_requests": true
+  },
+  "sources": [
+    {
+      "source_id": "common_pile",
+      "name": "Common Pile",
+      "version": "v0.1",
+      "official_url": "https://huggingface.co/collections/common-pile/common-pile-v01",
+      "dataset_card_url": "https://huggingface.co/common-pile",
+      "selected_collection": "Filtered Data Collection",
+      "subjects": [
+        "general_knowledge",
+        "english",
+        "mathematics",
+        "science",
+        "programming"
+      ],
+      "access_method": "Hugging Face dataset repositories; inspect selected subsets before streaming",
+      "license_model": "varies_by_document_and_source",
+      "license_review_status": "pending_review",
+      "content_review_status": "pending_review",
+      "access_review_status": "pending_review",
+      "attribution_required": "Determine from each underlying source and document license",
+      "special_conditions": [
+        "Inspect document-level license metadata",
+        "Do not assume the collection-level description clears every document",
+        "Record exact subset and repository revision",
+        "Review filtering and deduplication provenance"
+      ],
+      "acquisition_status": "not_started",
+      "approval_status": "candidate"
+    },
+    {
+      "source_id": "the_stack",
+      "name": "The Stack",
+      "version": "v1.3",
+      "official_url": "https://huggingface.co/datasets/bigcode/the-stack",
+      "dataset_card_url": "https://huggingface.co/datasets/bigcode/the-stack",
+      "subjects": [
+        "programming",
+        "software_engineering"
+      ],
+      "candidate_languages": [
+        "Python",
+        "JavaScript",
+        "Java",
+        "C",
+        "C++",
+        "Rust",
+        "Go",
+        "SQL"
+      ],
+      "access_method": "Hugging Face gated dataset access; review and accept applicable conditions before access",
+      "license_model": "original_repository_license",
+      "license_review_status": "pending_review",
+      "content_review_status": "pending_review",
+      "access_review_status": "pending_review",
+      "attribution_required": "Determine from each repository license",
+      "special_conditions": [
+        "Verify each repository's original license",
+        "Exclude repositories without acceptable license evidence",
+        "Review credentials, personal data and malicious code risks",
+        "Respect repository opt-outs and removal updates",
+        "Record exact dataset revision and selected languages"
+      ],
+      "acquisition_status": "not_started",
+      "approval_status": "candidate"
+    },
+    {
+      "source_id": "mitre_attack",
+      "name": "MITRE ATT&CK",
+      "version": "v20.1",
+      "official_url": "https://attack.mitre.org/",
+      "version_history_url": "https://attack.mitre.org/resources/versions/",
+      "terms_url": "https://attack.mitre.org/resources/terms-of-use/",
+      "subjects": [
+        "cybersecurity",
+        "threat_intelligence",
+        "defensive_security"
+      ],
+      "access_method": "Official website and MITRE/CTI data",
+      "license_model": "MITRE_specific_royalty_free_license",
+      "license_review_status": "approved",
+      "content_review_status": "pending_review",
+      "access_review_status": "pending_review",
+      "attribution_required": "Reproduce MITRE copyright designation and license in copies",
+      "required_notice": "© 2026 The MITRE Corporation. This work is reproduced and distributed with the permission of The MITRE Corporation.",
+      "special_conditions": [
+        "Preserve required copyright designation and license",
+        "Follow MITRE trademark and reference guidelines",
+        "Record exact ATT&CK release and data revision"
+      ],
+      "acquisition_status": "not_started",
+      "approval_status": "candidate",
+      "selected_collection": "enterprise-attack",
+      "source_revision": "f59b03ecf828579d5f9e93683ce25b7e2e5fd9d7",
+      "selected_file": "enterprise-attack/enterprise-attack-20.1.json",
+      "selected_file_bytes": 55277605,
+      "selected_file_git_blob_sha1": "4acfc94abd56693ca590ccab493c087deaa7cfb5"
+    },
+    {
+      "source_id": "nist_publications",
+      "name": "NIST Publications",
+      "version": "publication_level_selection_required",
+      "official_url": "https://www.nist.gov/publications",
+      "subjects": [
+        "mathematics",
+        "science",
+        "physics",
+        "computer_science",
+        "cybersecurity"
+      ],
+      "access_method": "Official NIST publication pages and publication files",
+      "license_model": "review_each_publication_and_third_party_content",
+      "license_review_status": "pending_review",
+      "content_review_status": "pending_review",
+      "access_review_status": "pending_review",
+      "attribution_required": "Determine for each publication and included third-party material",
+      "special_conditions": [
+        "Record publication number, title, revision and publication date",
+        "Do not assume all material in a NIST publication is government-authored",
+        "Inspect third-party figures, quotations and appendices",
+        "Record applicable jurisdiction and reuse terms"
+      ],
+      "acquisition_status": "not_started",
+      "approval_status": "candidate"
+    },
+    {
+      "source_id": "owasp_docs",
+      "name": "OWASP Documentation",
+      "version": "project_and_document_level_selection_required",
+      "official_url": "https://owasp.org/",
+      "candidate_project": "OWASP API Security Project",
+      "candidate_project_url": "https://owasp.org/projects/api-security-project",
+      "candidate_project_version": "2023",
+      "candidate_project_license": "CC-BY-SA-4.0",
+      "subjects": [
+        "cybersecurity",
+        "application_security",
+        "secure_programming"
+      ],
+      "access_method": "Official OWASP project documentation and repositories",
+      "license_model": "project_specific_license",
+      "license_review_status": "pending_review",
+      "content_review_status": "pending_review",
+      "access_review_status": "pending_review",
+      "attribution_required": "Required for CC BY-SA 4.0 material",
+      "special_conditions": [
+        "Review each OWASP project independently",
+        "Do not assume one license applies to all OWASP documentation",
+        "Review share-alike obligations before including adapted material",
+        "Record exact project revision and document license"
+      ],
+      "acquisition_status": "not_started",
+      "approval_status": "candidate"
+    }
+  ],
+  "corpus_targets": {
+    "initial_planning_target_tokens": 100000000,
+    "larger_planning_target_tokens": 1000000000,
+    "targets_are_estimates_not_verified_counts": true
+  },
+  "global_acquisition_status": "not_started"
+}

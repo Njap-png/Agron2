@@ -371,6 +371,7 @@ class SFTCheckpointManager:
         scheduler,
         sampler,
         expected_identity,
+        progress_validator=None,
     ):
         """Restore training state, rolling back if restoration fails."""
 
@@ -384,6 +385,12 @@ class SFTCheckpointManager:
         checkpoint = cls._safe_torch_load(checkpoint_path)
 
         cls._validate_checkpoint(checkpoint, expected_identity)
+
+        if progress_validator is not None:
+            progress_validator(
+                checkpoint["progress"],
+                checkpoint["sampler_state"],
+            )
 
         cls._validate_model_compatibility(
             model,
@@ -518,6 +525,7 @@ class SFTCheckpointManager:
         scheduler,
         sampler,
         expected_identity,
+        progress_validator=None,
     ):
         """Find and restore the newest valid experiment checkpoint."""
 
@@ -536,4 +544,5 @@ class SFTCheckpointManager:
             scheduler=scheduler,
             sampler=sampler,
             expected_identity=expected_identity,
+            progress_validator=progress_validator,
         )

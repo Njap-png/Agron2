@@ -1,3 +1,4 @@
+import copy
 import random
 import tempfile
 import unittest
@@ -364,6 +365,101 @@ class TestSFTCheckpointManager(unittest.TestCase):
         )
 
         self.assertEqual(latest, newer_path)
+
+    def test_progress_rejection_does_not_mutate_live_training_state(self):
+        import copy
+
+        SFTCheckpointManager.save(
+            path=self.checkpoint_path,
+            model=self.model,
+            optimizer=self.optimizer,
+            scheduler=self.scheduler,
+            sampler=self.sampler,
+            progress=self.progress,
+            identity=self.identity,
+        )
+
+        inputs = torch.randn(4, 4)
+        targets = torch.randn(4, 2)
+        loss = nn.functional.mse_loss(self.model(inputs), targets)
+        loss.backward()
+        self.optimizer.step()
+        self.optimizer.zero_grad()
+        self.scheduler.step()
+        next(iter(self.sampler))
+
+        with torch.no_grad():
+            for parameter in self.model.parameters():
+                parameter.add_(3.0)
+
+        random.random()
+        np.random.random()
+        torch.rand(5)
+
+        expected_model = {
+            name: value.detach().clone()
+            for name, value in self.model.state_dict().items()
+        }
+        expected_optimizer = copy.deepcopy(self.optimizer.state_dict())
+        expected_scheduler = copy.deepcopy(self.scheduler.state_dict())
+        expected_sampler = copy.deepcopy(self.sampler.state_dict())
+        expected_python_rng = random.getstate()
+        expected_numpy_rng = np.random.get_state()
+        expected_torch_rng = torch.get_rng_state().clone()
+
+        def assert_nested_equal(expected, actual):
+            if isinstance(expected, torch.Tensor):
+                self.assertTrue(torch.equal(expected, actual))
+            elif isinstance(expected, np.ndarray):
+                np.testing.assert_array_equal(expected, actual)
+            elif isinstance(expected, dict):
+                self.assertEqual(set(expected), set(actual))
+                for key in expected:
+                    assert_nested_equal(expected[key], actual[key])
+            elif isinstance(expected, (tuple, list)):
+                self.assertEqual(len(expected), len(actual))
+                for expected_item, actual_item in zip(expected, actual):
+                    assert_nested_equal(expected_item, actual_item)
+            else:
+                self.assertEqual(expected, actual)
+
+        def reject_progress(progress, sampler_state):
+            self.assertEqual(progress, self.progress)
+            self.assertIsInstance(sampler_state, dict)
+            raise ValueError("Rejected trainer progress.")
+
+        with self.assertRaisesRegex(ValueError, "Rejected trainer progress"):
+            SFTCheckpointManager.load(
+                path=self.checkpoint_path,
+                model=self.model,
+                optimizer=self.optimizer,
+                scheduler=self.scheduler,
+                sampler=self.sampler,
+                expected_identity=self.identity,
+                progress_validator=reject_progress,
+            )
+
+        for name, value in self.model.state_dict().items():
+            self.assertTrue(
+                torch.equal(value, expected_model[name]),
+                f"Model state changed after progress rejection: {name}",
+            )
+
+        assert_nested_equal(
+            expected_optimizer,
+            self.optimizer.state_dict(),
+        )
+        assert_nested_equal(
+            expected_scheduler,
+            self.scheduler.state_dict(),
+        )
+        assert_nested_equal(
+            expected_sampler,
+            self.sampler.state_dict(),
+        )
+        assert_nested_equal(expected_python_rng, random.getstate())
+        assert_nested_equal(expected_numpy_rng, np.random.get_state())
+        assert_nested_equal(expected_torch_rng, torch.get_rng_state())
 
     def test_failed_restore_rolls_back_model_changes(self):
         SFTCheckpointManager.save(

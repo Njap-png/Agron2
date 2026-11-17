@@ -1,5 +1,6 @@
-﻿import argparse
+import argparse
 import json
+import re
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -157,12 +158,37 @@ def format_example(example, config):
     return "\n".join(parts)
 
 
-def download_dataset(dataset_name, max_examples):
+def extract_source_document_id(example):
+    """Return an explicit upstream document ID, or None if unavailable."""
+    for field in ("id", "_id", "uuid", "document_id", "doc_id"):
+        value = example.get(field)
+
+        if isinstance(value, bool):
+            continue
+
+        if isinstance(value, int):
+            return str(value)
+
+        if isinstance(value, str) and value.strip():
+            return value.strip()
+
+    return None
+
+
+def download_dataset(dataset_name, max_examples, revision):
     if dataset_name not in DATASETS:
         raise ValueError(f"Unknown dataset: {dataset_name}")
 
     if max_examples <= 0:
         raise ValueError("max_examples must be positive.")
+
+    if not isinstance(revision, str) or not re.fullmatch(
+        r"[0-9a-f]{40}", revision
+    ):
+        raise ValueError(
+            "revision must be a full 40-character lowercase "
+            "Hugging Face commit hash."
+        )
 
     config = DATASETS[dataset_name]
 
@@ -183,6 +209,12 @@ def download_dataset(dataset_name, max_examples):
                     f"Dataset manifest {field} does not match "
                     f"the selected dataset configuration."
                 )
+
+        if manifest.get("source_revision") != revision:
+            raise RuntimeError(
+                "Dataset manifest source_revision does not match "
+                "the requested commit. Resume refused."
+            )
 
         optional_identity = {
             "configuration": config["config"],
@@ -224,6 +256,7 @@ def download_dataset(dataset_name, max_examples):
         manifest = {
             "dataset_name": dataset_name,
             "repository": config["repo"],
+            "source_revision": revision,
             "configuration": config["config"],
             "split": config["split"],
             "subject": config["subject"],
@@ -234,6 +267,7 @@ def download_dataset(dataset_name, max_examples):
             ),
             "output_file": str(output_path.relative_to(PROJECT_ROOT)),
             "examples_saved": 0,
+            "source_document_ids": [],
             "status": "in_progress",
             "created_at": datetime.now(timezone.utc).isoformat(),
         }
@@ -255,6 +289,36 @@ def download_dataset(dataset_name, max_examples):
         )
 
     if manifest is not None:
+        source_ids_migrated = False
+
+        if "source_document_ids" not in manifest:
+            manifest["source_document_ids"] = [None] * saved_count
+            source_ids_migrated = True
+        else:
+            source_document_ids = manifest["source_document_ids"]
+
+            if (
+                not isinstance(source_document_ids, list)
+                or len(source_document_ids) != saved_count
+            ):
+                raise ValueError(
+                    "Manifest source_document_ids must be a list "
+                    "aligned with examples_saved."
+                )
+
+            if any(
+                value is not None
+                and (
+                    not isinstance(value, str)
+                    or not value.strip()
+                )
+                for value in source_document_ids
+            ):
+                raise ValueError(
+                    "Manifest source_document_ids entries must be "
+                    "non-empty strings or null."
+                )
+
         migration_metadata = {
             "configuration": config["config"],
             "split": config["split"],
@@ -272,7 +336,7 @@ def download_dataset(dataset_name, max_examples):
             except ValueError:
                 migration_metadata["output_file"] = str(output_path)
 
-        manifest_changed = False
+        manifest_changed = source_ids_migrated
 
         for field, value in migration_metadata.items():
             if field not in manifest:
@@ -304,6 +368,7 @@ def download_dataset(dataset_name, max_examples):
 
     arguments = {
         "path": config["repo"],
+        "revision": revision,
         "split": config["split"],
         "streaming": True,
     }
@@ -339,6 +404,9 @@ def download_dataset(dataset_name, max_examples):
                 output_file.flush()
 
                 current_count += 1
+                manifest["source_document_ids"].append(
+                    extract_source_document_id(example)
+                )
 
                 manifest["examples_saved"] = current_count
                 manifest["status"] = "in_progress"
@@ -405,12 +473,18 @@ def main():
         default=100,
     )
 
+    parser.add_argument(
+        "--revision",
+        required=True,
+        help="Full 40-character Hugging Face dataset commit hash.",
+    )
+
     args = parser.parse_args()
 
     if args.max_examples <= 0:
         parser.error("--max-examples must be positive.")
 
-    download_dataset(args.dataset, args.max_examples)
+    download_dataset(args.dataset, args.max_examples, args.revision)
 
 
 if __name__ == "__main__":

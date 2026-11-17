@@ -1,4 +1,4 @@
-﻿import json
+import json
 import os
 import shutil
 import tempfile
@@ -15,6 +15,73 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 RAW_DIR = PROJECT_ROOT / "data" / "raw"
 PROCESSED_DIR = PROJECT_ROOT / "data" / "processed_expanded"
 MANIFEST_DIR = PROJECT_ROOT / "data" / "manifests"
+
+
+def load_source_provenance(source_path, relative_path):
+    """Collect observed file identity and available acquisition metadata."""
+    import hashlib
+
+    source_path = Path(source_path)
+    source_bytes = source_path.read_bytes()
+    acquisition_path = MANIFEST_DIR / f"{source_path.stem}.json"
+
+    acquisition = None
+    if acquisition_path.is_file():
+        acquisition = json.loads(
+            acquisition_path.read_text(encoding="utf-8")
+        )
+        if not isinstance(acquisition, dict):
+            raise ValueError(
+                f"Acquisition manifest must contain a JSON object: {acquisition_path}"
+            )
+
+        declared_output = acquisition.get("output_file")
+        if declared_output:
+            declared_path = Path(declared_output)
+            if not declared_path.is_absolute():
+                declared_path = PROJECT_ROOT / declared_path
+
+            if declared_path.resolve() != source_path.resolve():
+                raise ValueError(
+                    "Acquisition manifest output_file does not match "
+                    f"the source file: {source_path}"
+                )
+
+    source_document_ids = None
+    if acquisition is not None and "source_document_ids" in acquisition:
+        source_document_ids = acquisition["source_document_ids"]
+
+        if (
+            not isinstance(source_document_ids, list)
+            or any(
+                value is not None
+                and (
+                    not isinstance(value, str)
+                    or not value.strip()
+                )
+                for value in source_document_ids
+            )
+        ):
+            raise ValueError(
+                "Acquisition source_document_ids must be a list "
+                "of non-empty strings or null."
+            )
+
+    return {
+        "source_file": str(relative_path),
+        "dataset_name": acquisition.get("dataset_name") if acquisition else source_path.stem,
+        "repository": acquisition.get("repository") if acquisition else None,
+        "source_revision": acquisition.get("source_revision") if acquisition else None,
+        "source_url": acquisition.get("dataset_card") if acquisition else None,
+        "configuration": acquisition.get("configuration") if acquisition else None,
+        "split": acquisition.get("split") if acquisition else None,
+        "license": acquisition.get("license") if acquisition else None,
+        "acquisition_status": acquisition.get("status") if acquisition else None,
+        "source_document_ids": source_document_ids,
+        "raw_content_bytes": len(source_bytes),
+        "raw_content_sha256": hashlib.sha256(source_bytes).hexdigest(),
+    }
+
 
 # Approved improvements. Record numbers are one-based within each source file.
 APPROVED_IMPROVEMENTS = {
@@ -74,6 +141,7 @@ def build_processed_dataset(
 
     # Read and validate every source before creating any output.
     prepared = {}
+    source_files = {}
     total_examples = 0
     total_improved = 0
     total_excluded = 0
@@ -98,6 +166,12 @@ def build_processed_dataset(
             if not source_path.is_file():
                 raise FileNotFoundError(f"Missing source dataset: {source_path}")
 
+            source_provenance = load_source_provenance(
+                source_path,
+                relative_path,
+            )
+            source_files[str(relative_path)] = source_provenance
+
             content = source_path.read_text(encoding="utf-8")
             records = parse_records(content)
 
@@ -111,6 +185,12 @@ def build_processed_dataset(
                     exclusion = {
                         "source_file": str(relative_path),
                         "record": number,
+                        "source_document_id": (
+                            source_provenance["source_document_ids"][number - 1]
+                            if source_provenance["source_document_ids"] is not None
+                            and number <= len(source_provenance["source_document_ids"])
+                            else None
+                        ),
                         "issues": list(validation["issues"]),
                     }
                     excluded_records.append(exclusion)
@@ -139,6 +219,12 @@ def build_processed_dataset(
                 source_details.append({
                     "source_file": str(relative_path),
                     "record": number,
+                    "source_document_id": (
+                        source_provenance["source_document_ids"][number - 1]
+                        if source_provenance["source_document_ids"] is not None
+                        and number <= len(source_provenance["source_document_ids"])
+                        else None
+                    ),
                     "improved": improved,
                     "warnings": warnings,
                 })
@@ -155,6 +241,7 @@ def build_processed_dataset(
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "source_directory": str(raw_dir),
         "output_directory": str(output_dir),
+        "source_files": source_files,
         "originals_modified": False,
         "validation_policy": {
             "validator": "data.validate_datasets.inspect_record",
@@ -210,6 +297,12 @@ def build_processed_dataset(
             output_file.write_text(
                 "\n\n".join(details["records"]) + "\n",
                 encoding="utf-8",
+            )
+            import hashlib
+            output_bytes = output_file.read_bytes()
+            manifest["subjects"][subject]["output_content_bytes"] = len(output_bytes)
+            manifest["subjects"][subject]["output_content_sha256"] = (
+                hashlib.sha256(output_bytes).hexdigest()
             )
 
         manifest["output_directory"] = str(output_dir)

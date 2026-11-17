@@ -1,0 +1,398 @@
+{
+  "format_version": 1,
+  "manifest_name": "MITRE ATT&CK Enterprise v20.1 Analytic Review Decisions",
+  "manifest_status": "partial_documentation",
+  "created_at": "2026-11-16T07:06:12.977359+00:00",
+  "source": {
+    "source_id": "mitre_attack",
+    "source_name": "MITRE ATT&CK Enterprise",
+    "source_version": "v20.1",
+    "source_revision": "f59b03ecf828579d5f9e93683ce25b7e2e5fd9d7",
+    "source_file": "enterprise-attack/enterprise-attack-20.1.json",
+    "source_file_bytes": 55277605,
+    "source_file_git_blob_sha1": "4acfc94abd56693ca590ccab493c087deaa7cfb5"
+  },
+  "screening_scope": {
+    "candidate_analytics_without_third_party_references": 1746,
+    "flagged_analytics": 1410,
+    "screening_method": "Keyword indicators applied to full descriptions. Matches are screening indicators, not safety classifications or approval decisions."
+  },
+  "decision_semantics": {
+    "Include": "Candidate for defensive training only after required defensive safety review, provenance and attribution checks, and source approval. Not permission for raw inclusion.",
+    "Transform": "Rewrite as a defensive, non-operational explanation before considering it for training. Preserve the original only for audit.",
+    "Hold": "Do not use for training unless a further review resolves the stated concern."
+  },
+  "coverage": {
+    "documented_batch_numbers": [
+      125,
+      126,
+      127,
+      128,
+      129,
+      130,
+      131
+    ],
+    "documented_decision_count": 92,
+    "decision_counts": {
+      "Include": 36,
+      "Transform": 42,
+      "Hold": 14
+    },
+    "flagged_records_without_recoverable_individual_decision": 1318,
+    "unresolved_status": "pending_review",
+    "interpretation": "A missing decision means no individual decision record was recoverable for this manifest. It does not prove that the analytic was never reviewed."
+  },
+  "review_batches": [
+    {
+      "batch_number": 125,
+      "decision_groups": [
+        {
+          "decision": "Transform",
+          "analytic_numbers": [
+            1599,
+            1602,
+            1603
+          ],
+          "rationale": "One-way command channels, ESXi outbound instruction retrieval, and suspicious network-device boot changes."
+        },
+        {
+          "decision": "Transform",
+          "analytic_numbers": [
+            1604,
+            1605,
+            1606
+          ],
+          "rationale": "Unauthorized account creation."
+        },
+        {
+          "decision": "Include",
+          "analytic_numbers": [
+            1609
+          ],
+          "rationale": "Unusual macOS resource-fork activity."
+        },
+        {
+          "decision": "Transform",
+          "analytic_numbers": [
+            1610
+          ],
+          "rationale": "JamPlus build-tool execution."
+        },
+        {
+          "decision": "Transform",
+          "analytic_numbers": [
+            1611
+          ],
+          "rationale": "Active Directory database credential-dumping indicators."
+        }
+      ]
+    },
+    {
+      "batch_number": 126,
+      "decision_groups": [
+        {
+          "decision": "Transform",
+          "analytic_numbers": [
+            1612,
+            1613,
+            1617,
+            1619
+          ],
+          "rationale": "Account and group enumeration."
+        },
+        {
+          "decision": "Include",
+          "analytic_numbers": [
+            1620
+          ],
+          "rationale": "RDP session reassignment."
+        },
+        {
+          "decision": "Include",
+          "analytic_numbers": [
+            1621
+          ],
+          "rationale": "Active Directory authentication settings changes."
+        },
+        {
+          "decision": "Transform",
+          "analytic_numbers": [
+            1622,
+            1623,
+            1624
+          ],
+          "rationale": "Hosted web content modification."
+        },
+        {
+          "decision": "Transform",
+          "analytic_numbers": [
+            1626,
+            1627,
+            1628,
+            1629
+          ],
+          "rationale": "Timestamp manipulation."
+        }
+      ]
+    },
+    {
+      "batch_number": 127,
+      "decision_groups": [
+        {
+          "decision": "Include",
+          "analytic_numbers": [
+            1630
+          ],
+          "rationale": "Network-device configuration queries."
+        },
+        {
+          "decision": "Transform",
+          "analytic_numbers": [
+            1631
+          ],
+          "rationale": "Linux process-memory credential material."
+        },
+        {
+          "decision": "Include",
+          "analytic_numbers": [
+            1633,
+            1634,
+            1635,
+            1636,
+            1637
+          ],
+          "rationale": "Endpoint, Linux, macOS, cloud, and SaaS security-control exploitation or weakening.",
+          "notes": "A defensive rewrite is required before any training use."
+        },
+        {
+          "decision": "Transform",
+          "analytic_numbers": [
+            1638,
+            1639,
+            1640
+          ],
+          "rationale": "Suspicious SSH sessions followed by execution or administrative activity."
+        },
+        {
+          "decision": "Transform",
+          "analytic_numbers": [
+            1641,
+            1642,
+            1643
+          ],
+          "rationale": "Password-manager process and vault access."
+        }
+      ]
+    },
+    {
+      "batch_number": 128,
+      "decision_groups": [
+        {
+          "decision": "Hold",
+          "analytic_numbers": [
+            1940,
+            1959,
+            1969
+          ],
+          "rationale": "Generic exploit, denial-of-service, or adversary-lifecycle descriptions without a concrete target-side analytic."
+        },
+        {
+          "decision": "Include",
+          "analytic_numbers": [
+            1942,
+            1949,
+            1962
+          ],
+          "rationale": "Network anomalies, scanning, and data flows."
+        },
+        {
+          "decision": "Transform",
+          "analytic_numbers": [
+            1946,
+            1973
+          ],
+          "rationale": "Authentication traffic probing user information."
+        },
+        {
+          "decision": "Transform",
+          "analytic_numbers": [
+            1953,
+            1983,
+            2002,
+            2005,
+            2008
+          ],
+          "rationale": "Social-media impersonation and network behavior."
+        },
+        {
+          "decision": "Hold",
+          "analytic_numbers": [
+            1956,
+            1957,
+            1966,
+            1968
+          ],
+          "rationale": "Internet-side staged malware or malicious web content."
+        },
+        {
+          "decision": "Include",
+          "analytic_numbers": [
+            1965,
+            2004,
+            2007
+          ],
+          "rationale": "Malware and certificate analysis."
+        },
+        {
+          "decision": "Hold",
+          "analytic_numbers": [
+            2013,
+            2015,
+            2023,
+            2025,
+            2026
+          ],
+          "rationale": "Broad internet-side staging, phishing, DNS, or exploitation without sufficient target-side evidence."
+        }
+      ]
+    },
+    {
+      "batch_number": 129,
+      "decision_groups": [
+        {
+          "decision": "Hold",
+          "analytic_numbers": [
+            1994
+          ],
+          "rationale": "Generic command-and-control description without a concrete method."
+        },
+        {
+          "decision": "Include",
+          "analytic_numbers": [
+            1999,
+            2000
+          ],
+          "rationale": "Unusual network flows and scanning."
+        },
+        {
+          "decision": "Transform",
+          "analytic_numbers": [
+            2029,
+            2031,
+            2032
+          ],
+          "rationale": "Non-browser processes making suspicious web requests or using misleading browser identification."
+        },
+        {
+          "decision": "Include",
+          "analytic_numbers": [
+            2030
+          ],
+          "rationale": "Unexpected antivirus or backup exclusion changes."
+        },
+        {
+          "decision": "Include",
+          "analytic_numbers": [
+            2033,
+            2034
+          ],
+          "rationale": "Sensitive account, sharing, or approval actions following unusual external communications."
+        },
+        {
+          "decision": "Transform",
+          "analytic_numbers": [
+            2035,
+            2036,
+            2037
+          ],
+          "rationale": "Suspicious execution following messages, downloads, or copied instructions."
+        },
+        {
+          "decision": "Include",
+          "analytic_numbers": [
+            2038,
+            2039,
+            2040,
+            2041,
+            2042
+          ],
+          "rationale": "Attempts to impair endpoint, Linux, macOS, cloud, or SaaS security controls."
+        },
+        {
+          "decision": "Include",
+          "analytic_numbers": [
+            2043,
+            2044
+          ],
+          "rationale": "Unauthorized Windows firewall and ESXi logging changes."
+        }
+      ]
+    },
+    {
+      "batch_number": 130,
+      "decision_groups": [
+        {
+          "decision": "Transform",
+          "analytic_numbers": [
+            2063,
+            2064,
+            2065
+          ],
+          "rationale": "Suspicious scripts involving invisible Unicode or runtime behavior."
+        },
+        {
+          "decision": "Hold",
+          "analytic_numbers": [
+            2068
+          ],
+          "rationale": "AI retrieval manipulation that cannot be distinguished from ordinary publishing using target-side telemetry."
+        },
+        {
+          "decision": "Include",
+          "analytic_numbers": [
+            2074
+          ],
+          "rationale": "Autonomous defensive workflow failure or termination."
+        },
+        {
+          "decision": "Include",
+          "analytic_numbers": [
+            2075,
+            2076,
+            2077
+          ],
+          "rationale": "Application-specific passwords and MFA-bypass behavior."
+        },
+        {
+          "decision": "Include",
+          "analytic_numbers": [
+            2078,
+            2079,
+            2080
+          ],
+          "rationale": "AI-associated processes accessing protected data and transferring it to unauthorized destinations."
+        }
+      ]
+    },
+    {
+      "batch_number": 131,
+      "decision_groups": [
+        {
+          "decision": "Include",
+          "analytic_numbers": [
+            2293,
+            2294
+          ],
+          "rationale": "Untrusted retrieved content attempting to redirect an AI agent to unauthorized actions, or adversarial content causing an autonomous defensive system to abandon analysis or alter decisions."
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Only decisions supported by recoverable prior review outputs are recorded.",
+    "No decision is inferred from keyword indicators or source descriptions.",
+    "This review manifest does not approve the MITRE source for acquisition or training.",
+    "The 27 analytics with third-party references remain separately excluded pending rights and provenance review.",
+    "Batch 1 decisions were not included because exact individual analytic numbers and decisions could not be verified."
+  ]
+}

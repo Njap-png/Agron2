@@ -204,12 +204,17 @@ def test_resume_if_available_restores_valid_progress(monkeypatch):
         "optimizer_step": 7,
         "epochs_completed": 1,
         "epoch": 2,
-        "epoch_loss_sum": 0.0,
-        "epoch_token_count": 0,
-        "epoch_micro_batches": 0,
+        "epoch_loss_sum": 2.0,
+        "epoch_token_count": 4,
+        "epoch_micro_batches": 1,
         "last_validation_loss": 2.5,
         "best_validation_loss": 2.5,
         "gradient_accumulation_pending": False,
+    }
+    sampler_state = {
+        "epoch": 1,
+        "cursor": 4,
+        "dataset_size": 20,
     }
     trainer = SimpleNamespace(
         checkpoint_dir=Path("unused"),
@@ -221,9 +226,22 @@ def test_resume_if_available_restores_valid_progress(monkeypatch):
         progress={key: None for key in progress},
         training_config={"epochs": 3},
     )
+    trainer._validate_resume_progress = (
+        lambda saved_progress, saved_sampler_state:
+            SFTTrainer._validate_resume_progress(
+                trainer,
+                saved_progress,
+                saved_sampler_state,
+            )
+    )
 
     def fake_load_latest(**kwargs):
         assert kwargs["expected_identity"] == trainer.identity
+        assert callable(kwargs["progress_validator"])
+        kwargs["progress_validator"](
+            copy.deepcopy(progress),
+            copy.deepcopy(sampler_state),
+        )
         return copy.deepcopy(progress)
 
     monkeypatch.setattr(
@@ -240,12 +258,17 @@ def test_resume_if_available_rejects_pending_gradient_accumulation(monkeypatch):
         "optimizer_step": 7,
         "epochs_completed": 1,
         "epoch": 2,
-        "epoch_loss_sum": 0.0,
-        "epoch_token_count": 0,
-        "epoch_micro_batches": 0,
+        "epoch_loss_sum": 2.0,
+        "epoch_token_count": 4,
+        "epoch_micro_batches": 1,
         "last_validation_loss": 2.5,
         "best_validation_loss": 2.5,
         "gradient_accumulation_pending": True,
+    }
+    sampler_state = {
+        "epoch": 1,
+        "cursor": 4,
+        "dataset_size": 20,
     }
     trainer = SimpleNamespace(
         checkpoint_dir=Path("unused"),
@@ -257,9 +280,25 @@ def test_resume_if_available_rejects_pending_gradient_accumulation(monkeypatch):
         progress={key: None for key in progress},
         training_config={"epochs": 3},
     )
+    trainer._validate_resume_progress = (
+        lambda saved_progress, saved_sampler_state:
+            SFTTrainer._validate_resume_progress(
+                trainer,
+                saved_progress,
+                saved_sampler_state,
+            )
+    )
+
+    def fake_load_latest(**kwargs):
+        kwargs["progress_validator"](
+            copy.deepcopy(progress),
+            copy.deepcopy(sampler_state),
+        )
+        raise AssertionError("Invalid progress should be rejected first.")
+
     monkeypatch.setattr(
         "training.sft_trainer.SFTCheckpointManager.load_latest",
-        lambda **kwargs: progress,
+        fake_load_latest,
     )
 
     with pytest.raises(ValueError, match="pending gradient accumulation"):
@@ -297,3 +336,363 @@ def test_validate_preserves_evaluation_mode():
 
     assert result["tokens"] == 4
     assert trainer.model.training is False
+
+def make_resume_validator_fixture():
+    progress = {
+        "optimizer_step": 0,
+        "epochs_completed": 0,
+        "epoch": 0,
+        "epoch_loss_sum": 0.0,
+        "epoch_token_count": 0,
+        "epoch_micro_batches": 0,
+        "last_validation_loss": None,
+        "best_validation_loss": None,
+        "gradient_accumulation_pending": False,
+    }
+    trainer = SimpleNamespace(
+        progress=copy.deepcopy(progress),
+        training_config={"epochs": 2},
+    )
+    sampler_state = {
+        "epoch": 0,
+        "cursor": 0,
+        "dataset_size": 20,
+    }
+    return trainer, progress, sampler_state
+
+
+@pytest.mark.parametrize(
+    "checkpoint_state",
+    ["initial", "mid_epoch", "between_epochs", "final_epoch"],
+)
+def test_validate_resume_progress_accepts_valid_checkpoint_states(
+    checkpoint_state,
+):
+    trainer, progress, sampler_state = make_resume_validator_fixture()
+
+    if checkpoint_state == "mid_epoch":
+        progress.update({
+            "epoch": 1,
+            "epoch_loss_sum": 2.0,
+            "epoch_token_count": 4,
+            "epoch_micro_batches": 1,
+        })
+        sampler_state.update({"epoch": 0, "cursor": 4})
+    elif checkpoint_state == "between_epochs":
+        progress.update({
+            "epoch": 1,
+            "epochs_completed": 1,
+        })
+        sampler_state.update({"epoch": 1, "cursor": 0})
+    elif checkpoint_state == "final_epoch":
+        progress.update({
+            "epoch": 2,
+            "epochs_completed": 2,
+        })
+        sampler_state.update({"epoch": 1, "cursor": 20})
+
+    SFTTrainer._validate_resume_progress(
+        trainer,
+        progress,
+        sampler_state,
+    )
+
+
+@pytest.mark.parametrize(
+    "mutation",
+    ["missing_key", "extra_key"],
+)
+def test_validate_resume_progress_rejects_wrong_progress_schema(mutation):
+    trainer, progress, sampler_state = make_resume_validator_fixture()
+
+    if mutation == "missing_key":
+        progress.pop("optimizer_step")
+    else:
+        progress["unexpected"] = 1
+
+    with pytest.raises(ValueError, match="does not match"):
+        SFTTrainer._validate_resume_progress(
+            trainer,
+            progress,
+            sampler_state,
+        )
+
+
+@pytest.mark.parametrize(
+    ("field", "value", "exception"),
+    [
+        ("optimizer_step", True, TypeError),
+        ("epochs_completed", 1.5, TypeError),
+        ("epoch", "1", TypeError),
+        ("epoch_token_count", -1, ValueError),
+        ("epoch_micro_batches", -1, ValueError),
+    ],
+)
+def test_validate_resume_progress_rejects_invalid_integer_counters(
+    field,
+    value,
+    exception,
+):
+    trainer, progress, sampler_state = make_resume_validator_fixture()
+    progress[field] = value
+
+    with pytest.raises(exception):
+        SFTTrainer._validate_resume_progress(
+            trainer,
+            progress,
+            sampler_state,
+        )
+
+
+@pytest.mark.parametrize(
+    "value",
+    [True, "invalid", float("nan"), float("inf"), -1.0],
+)
+def test_validate_resume_progress_rejects_invalid_epoch_loss(value):
+    trainer, progress, sampler_state = make_resume_validator_fixture()
+    progress["epoch_loss_sum"] = value
+
+    with pytest.raises(ValueError, match="epoch loss sum"):
+        SFTTrainer._validate_resume_progress(
+            trainer,
+            progress,
+            sampler_state,
+        )
+
+
+@pytest.mark.parametrize(
+    "field",
+    ["last_validation_loss", "best_validation_loss"],
+)
+@pytest.mark.parametrize(
+    "value",
+    [True, "invalid", float("nan"), float("inf"), -1.0],
+)
+def test_validate_resume_progress_rejects_invalid_validation_losses(
+    field,
+    value,
+):
+    trainer, progress, sampler_state = make_resume_validator_fixture()
+    progress[field] = value
+
+    with pytest.raises(ValueError, match=field):
+        SFTTrainer._validate_resume_progress(
+            trainer,
+            progress,
+            sampler_state,
+        )
+
+
+@pytest.mark.parametrize(
+    "value",
+    [True, None],
+)
+def test_validate_resume_progress_rejects_non_false_accumulation_flag(value):
+    trainer, progress, sampler_state = make_resume_validator_fixture()
+    progress["gradient_accumulation_pending"] = value
+
+    with pytest.raises(ValueError, match="pending gradient accumulation"):
+        SFTTrainer._validate_resume_progress(
+            trainer,
+            progress,
+            sampler_state,
+        )
+
+
+@pytest.mark.parametrize(
+    ("field", "value", "exception"),
+    [
+        ("epoch", True, TypeError),
+        ("cursor", 1.5, TypeError),
+        ("dataset_size", "20", TypeError),
+        ("epoch", -1, ValueError),
+        ("cursor", -1, ValueError),
+        ("dataset_size", 0, ValueError),
+    ],
+)
+def test_validate_resume_progress_rejects_invalid_sampler_fields(
+    field,
+    value,
+    exception,
+):
+    trainer, progress, sampler_state = make_resume_validator_fixture()
+    sampler_state[field] = value
+
+    with pytest.raises(exception):
+        SFTTrainer._validate_resume_progress(
+            trainer,
+            progress,
+            sampler_state,
+        )
+
+
+def test_validate_resume_progress_rejects_non_dictionary_sampler_state():
+    trainer, progress, _ = make_resume_validator_fixture()
+
+    with pytest.raises(ValueError, match="sampler state"):
+        SFTTrainer._validate_resume_progress(
+            trainer,
+            progress,
+            None,
+        )
+
+
+def test_validate_resume_progress_rejects_sampler_cursor_beyond_dataset():
+    trainer, progress, sampler_state = make_resume_validator_fixture()
+    sampler_state["cursor"] = 21
+
+    with pytest.raises(ValueError, match="cursor exceeds"):
+        SFTTrainer._validate_resume_progress(
+            trainer,
+            progress,
+            sampler_state,
+        )
+
+
+@pytest.mark.parametrize(
+    ("progress_updates", "sampler_updates", "message"),
+    [
+        (
+            {"epoch": 0, "epochs_completed": 1},
+            {},
+            "initial epoch state",
+        ),
+        (
+            {"epoch": 3, "epochs_completed": 2},
+            {"epoch": 1, "cursor": 20},
+            "exceeds the configured",
+        ),
+        (
+            {"epoch": 2, "epochs_completed": 0},
+            {"epoch": 1, "cursor": 4},
+            "completed epoch count",
+        ),
+        (
+            {"epoch": 2, "epochs_completed": 1},
+            {"epoch": 0, "cursor": 4},
+            "sampler epoch",
+        ),
+    ],
+)
+def test_validate_resume_progress_rejects_inconsistent_epoch_relationships(
+    progress_updates,
+    sampler_updates,
+    message,
+):
+    trainer, progress, sampler_state = make_resume_validator_fixture()
+    progress.update(progress_updates)
+    sampler_state.update(sampler_updates)
+
+    with pytest.raises(ValueError, match=message):
+        SFTTrainer._validate_resume_progress(
+            trainer,
+            progress,
+            sampler_state,
+        )
+
+
+@pytest.mark.parametrize(
+    ("progress_updates", "message"),
+    [
+        (
+            {"epoch_token_count": 0, "epoch_micro_batches": 1},
+            "epoch counters",
+        ),
+        (
+            {"epoch_token_count": 4, "epoch_micro_batches": 0},
+            "epoch counters",
+        ),
+        (
+            {"epoch_token_count": 0, "epoch_loss_sum": 1.0},
+            "epoch counters",
+        ),
+    ],
+)
+def test_validate_resume_progress_rejects_inconsistent_epoch_counters(
+    progress_updates,
+    message,
+):
+    trainer, progress, sampler_state = make_resume_validator_fixture()
+    progress.update({
+        "epoch": 1,
+        "epoch_loss_sum": 2.0,
+        "epoch_token_count": 4,
+        "epoch_micro_batches": 1,
+    })
+    progress.update(progress_updates)
+    sampler_state.update({"epoch": 0, "cursor": 4})
+
+    with pytest.raises(ValueError, match=message):
+        SFTTrainer._validate_resume_progress(
+            trainer,
+            progress,
+            sampler_state,
+        )
+
+
+@pytest.mark.parametrize(
+    ("progress_updates", "sampler_updates"),
+    [
+        (
+            {"epoch": 1, "epochs_completed": 0},
+            {"epoch": 1, "cursor": 2},
+        ),
+        (
+            {
+                "epoch": 1,
+                "epochs_completed": 1,
+                "epoch_loss_sum": 1.0,
+                "epoch_token_count": 2,
+                "epoch_micro_batches": 1,
+            },
+            {"epoch": 1, "cursor": 0},
+        ),
+        (
+            {"epoch": 2, "epochs_completed": 2},
+            {"epoch": 1, "cursor": 19},
+        ),
+        (
+            {
+                "epoch": 2,
+                "epochs_completed": 2,
+                "epoch_loss_sum": 1.0,
+                "epoch_token_count": 2,
+                "epoch_micro_batches": 1,
+            },
+            {"epoch": 1, "cursor": 20},
+        ),
+    ],
+)
+def test_validate_resume_progress_rejects_inconsistent_epoch_boundaries(
+    progress_updates,
+    sampler_updates,
+):
+    trainer, progress, sampler_state = make_resume_validator_fixture()
+    progress.update(progress_updates)
+    sampler_state.update(sampler_updates)
+
+    with pytest.raises(ValueError):
+        SFTTrainer._validate_resume_progress(
+            trainer,
+            progress,
+            sampler_state,
+        )
+
+
+def test_validate_resume_progress_rejects_epoch_started_after_training_complete():
+    trainer, progress, sampler_state = make_resume_validator_fixture()
+    progress.update({
+        "epoch": 2,
+        "epochs_completed": 2,
+    })
+    sampler_state.update({
+        "epoch": 2,
+        "cursor": 0,
+    })
+
+    with pytest.raises(ValueError, match="after training is complete"):
+        SFTTrainer._validate_resume_progress(
+            trainer,
+            progress,
+            sampler_state,
+        )

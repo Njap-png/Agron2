@@ -1,0 +1,57 @@
+{
+  "format_version": 1,
+  "record_type": "dataset_provenance_and_license_review",
+  "dataset_name": "alpaca_cleaned",
+  "reviewed_date": "2026-11-16",
+  "source": {
+    "repository": "yahma/alpaca-cleaned",
+    "dataset_card": "https://huggingface.co/datasets/yahma/alpaca-cleaned",
+    "upstream_repository": "gururise/AlpacaDataCleaned",
+    "upstream_repository_url": "https://github.com/gururise/AlpacaDataCleaned",
+    "historical_revision": "unknown",
+    "historical_revision_independently_established": false
+  },
+  "import": {
+    "existing_manifest": "data/manifests/alpaca_cleaned.json",
+    "existing_file": "data/raw/english/alpaca_cleaned.txt",
+    "examples_saved": 1003,
+    "original_manifest_license_field": "Check source dataset card before redistribution.",
+    "dataset_modified_by_this_review": false,
+    "file_bytes_at_review": 755135,
+    "file_sha256_at_review": "ed8b1cf7cf8fee1ae3b1d257a299d86cc4a6ad9236c705e626fcac33cc88c637"
+  },
+  "license_review": {
+    "metadata_license_declaration": "CC-BY-4.0",
+    "dataset_card_license_declaration": "CC-BY-NC-4.0",
+    "upstream_dataset_license_declaration": "CC-BY-NC-4.0",
+    "upstream_code_license": "Apache-2.0",
+    "code_license_scope_note": "The Apache-2.0 license applies to repository code and supporting tools; it does not replace the dataset's CC BY-NC 4.0 license.",
+    "evidence": [
+      {
+        "description": "Hugging Face repository metadata declares CC-BY-4.0.",
+        "url": "https://huggingface.co/datasets/yahma/alpaca-cleaned"
+      },
+      {
+        "description": "Dataset card states CC BY-NC 4.0.",
+        "url": "https://huggingface.co/datasets/yahma/alpaca-cleaned"
+      },
+      {
+        "description": "Upstream README identifies the original and cleaned datasets as CC BY-NC 4.0.",
+        "url": "https://github.com/gururise/AlpacaDataCleaned"
+      }
+    ],
+    "conflict_assessment": "The repository metadata and dataset card contain conflicting license declarations. The upstream dataset documentation also identifies the dataset as CC BY-NC 4.0. The separate Apache-2.0 code license does not establish commercial rights for the dataset.",
+    "commercial_use_status": "not_permitted_without_separate_rights_holder_permission"
+  },
+  "review_decision": {
+    "review_status": "completed",
+    "overall_approval_status": "excluded",
+    "training_eligibility": "excluded",
+    "decision_reason": "The dataset is identified as CC BY-NC 4.0 by its dataset card and upstream dataset documentation. Non-commercial terms conflict with Agron2's commercial-use requirement.",
+    "reconsideration_conditions": [
+      "Obtain verifiable written commercial-use permission from the relevant rights holder, or",
+      "Establish a valid alternative license covering the dataset contents and the intended use."
+    ],
+    "dataset_retention": "The existing imported file and original manifest are retained unchanged. This dataset must be excluded from training corpora unless a later documented review changes the decision."
+  }
+}

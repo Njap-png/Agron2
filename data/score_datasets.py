@@ -5,7 +5,9 @@ from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 
-from validate_datasets import SUBJECTS, parse_records, inspect_record
+from validate_datasets import (
+    SUBJECTS, parse_records, inspect_record, load_file_provenance,
+)
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -144,11 +146,18 @@ def main():
             if not path.exists():
                 continue
 
+            provenance = load_file_provenance(path, relative_path)
             content = path.read_text(encoding="utf-8")
             records = parse_records(content)
 
             for index, record in enumerate(records, start=1):
                 result = score_record(record)
+                source_ids = provenance["source_document_ids"]
+                source_document_id = (
+                    source_ids[index - 1]
+                    if source_ids is not None and index <= len(source_ids)
+                    else None
+                )
 
                 subject_scores.append(result["score"])
                 all_scores.append(result["score"])
@@ -157,6 +166,17 @@ def main():
                 examples.append({
                     "file": relative_path,
                     "record": index,
+                    "source_document_id": source_document_id,
+                    "source_provenance": {
+                        "dataset_name": provenance["dataset_name"],
+                        "repository": provenance["repository"],
+                        "source_revision": provenance["source_revision"],
+                        "source_url": provenance["source_url"],
+                        "license": provenance["license"],
+                        "acquisition_status": provenance["acquisition_status"],
+                        "raw_content_bytes": provenance["content_bytes"],
+                        "raw_content_sha256": provenance["content_sha256"],
+                    },
                     **result,
                 })
 
