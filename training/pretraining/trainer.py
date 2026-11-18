@@ -148,12 +148,9 @@ class PretrainingTrainer:
             updates_per_epoch * self.training_config["epochs"]
         )
 
-        warmup_steps = max(
-            1,
-            math.ceil(
-                self.total_optimizer_updates
-                * self.training_config["warmup_fraction"]
-            ),
+        warmup_steps = self._calculate_warmup_steps(
+            self.total_optimizer_updates,
+            self.training_config["warmup_fraction"],
         )
 
         scheduler_config = {
@@ -203,6 +200,21 @@ class PretrainingTrainer:
 
         if torch.cuda.is_available():
             torch.cuda.manual_seed_all(seed)
+
+    @staticmethod
+    def _calculate_warmup_steps(total_optimizer_updates, warmup_fraction):
+        """Calculate warmup while reserving an update after warmup."""
+        if (
+            isinstance(total_optimizer_updates, bool)
+            or not isinstance(total_optimizer_updates, int)
+            or total_optimizer_updates < 1
+        ):
+            raise ValueError("total_optimizer_updates must be a positive integer.")
+
+        return min(
+            max(1, math.ceil(total_optimizer_updates * warmup_fraction)),
+            total_optimizer_updates - 1,
+        )
 
     @staticmethod
     def _project_path(value):
@@ -579,47 +591,98 @@ class PretrainingTrainer:
         if not isinstance(sampler_state, dict):
             raise ValueError("Saved sampler state must be a dictionary.")
 
-        if sampler_state.get("dataset_size") != len(self.train_dataset):
-            raise ValueError(
-                "Saved sampler dataset size does not match this corpus."
-            )
-
-        if (
-            progress["epochs_completed"] > self.training_config["epochs"]
-            or progress["epoch"] > self.training_config["epochs"]
-        ):
-            raise ValueError(
-                "Saved epoch count exceeds configured training."
-            )
-
         sampler_epoch = sampler_state.get("epoch")
         sampler_cursor = sampler_state.get("cursor")
+        dataset_size = sampler_state.get("dataset_size")
 
         for name, value in (
             ("sampler epoch", sampler_epoch),
             ("sampler cursor", sampler_cursor),
+            ("sampler dataset size", dataset_size),
         ):
-            if isinstance(value, bool) or not isinstance(value, int) or value < 0:
-                raise ValueError(f"Saved {name} is invalid.")
+            if isinstance(value, bool) or not isinstance(value, int):
+                raise TypeError(f"Saved {name} must be an integer.")
 
-        if sampler_cursor > sampler_state["dataset_size"]:
+        if sampler_epoch < 0 or sampler_cursor < 0 or dataset_size < 1:
+            raise ValueError("Saved sampler progress is out of range.")
+
+        if dataset_size != len(self.train_dataset):
+            raise ValueError(
+                "Saved sampler dataset size does not match this corpus."
+            )
+
+        if sampler_cursor > dataset_size:
             raise ValueError(
                 "Saved sampler cursor exceeds the dataset size."
             )
 
-        if progress["epoch_token_count"] == 0 and (
-            progress["epoch_micro_batches"] != 0
-            or progress["epoch_loss_sum"] != 0
-        ):
+        total_epochs = self.training_config["epochs"]
+        completed = progress["epochs_completed"]
+        epoch = progress["epoch"]
+
+        if completed > total_epochs or epoch > total_epochs:
+            raise ValueError(
+                "Saved epoch count exceeds configured training."
+            )
+
+        if completed == total_epochs and epoch > 0 and sampler_epoch == epoch:
+            raise ValueError(
+                "Saved checkpoint starts an epoch after training is complete."
+            )
+
+        if epoch == 0:
+            if completed != 0 or sampler_epoch != 0 or sampler_cursor != 0:
+                raise ValueError("Saved initial epoch state is inconsistent.")
+        else:
+            if completed not in (epoch - 1, epoch):
+                raise ValueError(
+                    "Saved completed epoch count is inconsistent."
+                )
+
+            if sampler_epoch not in (epoch - 1, epoch):
+                raise ValueError(
+                    "Saved sampler epoch does not match trainer progress."
+                )
+
+        token_count = progress["epoch_token_count"]
+        micro_batches = progress["epoch_micro_batches"]
+        loss_sum = progress["epoch_loss_sum"]
+
+        if token_count == 0:
+            if micro_batches != 0 or loss_sum != 0:
+                raise ValueError("Saved epoch counters are inconsistent.")
+        elif micro_batches == 0:
             raise ValueError("Saved epoch counters are inconsistent.")
 
-        if (
-            progress["epoch_token_count"] > 0
-            and progress["epoch_micro_batches"] == 0
-        ):
-            raise ValueError("Saved epoch counters are inconsistent.")
+        counters_are_zero = (
+            loss_sum == 0
+            and token_count == 0
+            and micro_batches == 0
+        )
+
+        if sampler_epoch == epoch and epoch > 0:
+            if (
+                completed != epoch
+                or sampler_cursor != 0
+                or not counters_are_zero
+            ):
+                raise ValueError(
+                    "Saved epoch-boundary state is inconsistent."
+                )
+
+        if completed == epoch and epoch > 0 and sampler_epoch == epoch - 1:
+            if sampler_cursor != dataset_size or not counters_are_zero:
+                raise ValueError(
+                    "Saved final epoch state is inconsistent."
+                )
 
     def resume_if_available(self):
+        existing_checkpoints = (
+            list(self.checkpoint_dir.glob("*.pt"))
+            if self.checkpoint_dir.is_dir()
+            else []
+        )
+
         restored = SFTCheckpointManager.load_latest(
             directory=self.checkpoint_dir,
             model=self.model,
@@ -631,6 +694,11 @@ class PretrainingTrainer:
         )
 
         if restored is None:
+            if existing_checkpoints:
+                raise RuntimeError(
+                    "Checkpoint files exist, but none is valid for this "
+                    "experiment. Refusing to start fresh."
+                )
             return False
 
         self.progress = restored

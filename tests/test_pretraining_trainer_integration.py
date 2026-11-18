@@ -1,4 +1,6 @@
-﻿from pathlib import Path
+from pathlib import Path
+
+import pytest
 
 import torch
 from torch import nn
@@ -199,3 +201,66 @@ def test_synthetic_pretraining_interruption_checkpoint_and_resume(
     assert SFTCheckpointManager.identity_fingerprint(
         final_state["identity"]
     ) == SFTCheckpointManager.identity_fingerprint(resumed.identity)
+
+
+def test_resume_refuses_unusable_or_foreign_checkpoints(tmp_path):
+    corrupt_dir = tmp_path / "corrupt"
+    corrupt = make_trainer(corrupt_dir)
+    corrupt_dir.mkdir(parents=True)
+    (corrupt_dir / "step_00000001.pt").write_bytes(b"not a checkpoint")
+
+    with pytest.raises(RuntimeError, match="Refusing to start fresh"):
+        corrupt.resume_if_available()
+
+    foreign_dir = tmp_path / "foreign"
+    current = make_trainer(foreign_dir)
+    foreign = make_trainer(foreign_dir)
+    foreign.identity = {
+        "experiment": "different-experiment",
+        "model": "tiny-language-model",
+        "dataset": "different-dataset",
+    }
+    foreign._save_checkpoint()
+
+    with pytest.raises(RuntimeError, match="Refusing to start fresh"):
+        current.resume_if_available()
+
+
+def test_resume_returns_false_when_no_checkpoint_exists(tmp_path):
+    trainer = make_trainer(tmp_path / "empty")
+
+    assert trainer.resume_if_available() is False
+    assert trainer.progress["optimizer_step"] == 0
+    assert trainer.progress["epochs_completed"] == 0
+
+
+def test_run_flushes_final_partial_gradient_accumulation(tmp_path):
+    trainer = make_trainer(tmp_path / "partial")
+
+    trainer.training_config["gradient_accumulation_steps"] = 3
+    trainer.learning = SupervisedLearning(
+        gradient_accumulation_steps=3,
+        mixed_precision="none",
+        gradient_clip=1.0,
+    )
+
+    result = trainer.run(resume=False)
+
+    assert result["status"] == "completed"
+    assert result["optimizer_steps"] == 1
+    assert trainer.progress["epochs_completed"] == 1
+    assert trainer.learning._accumulation_micro_batches == 0
+    assert trainer.learning._accumulation_tokens == 0
+
+    checkpoints = list(
+        (tmp_path / "partial").glob("epoch_01_step_*.pt")
+    )
+    assert len(checkpoints) == 1
+
+    saved = torch.load(
+        checkpoints[0],
+        map_location="cpu",
+        weights_only=True,
+    )
+    assert saved["progress"]["optimizer_step"] == 1
+    assert saved["progress"]["epochs_completed"] == 1

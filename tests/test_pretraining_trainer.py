@@ -1,4 +1,4 @@
-﻿from pathlib import Path
+from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
@@ -123,6 +123,32 @@ def make_validation_trainer(model_training=True):
         if isinstance(value, torch.Tensor)
     }
     return instance
+
+
+@pytest.mark.parametrize(
+    ("total_updates", "fraction", "expected"),
+    [
+        (1, 0.1, 0),
+        (2, 0.1, 1),
+        (10, 0.1, 1),
+        (11, 0.1, 2),
+        (100, 0.1, 10),
+    ],
+)
+def test_calculate_warmup_steps_reserves_an_update(
+    total_updates, fraction, expected
+):
+    assert PretrainingTrainer._calculate_warmup_steps(
+        total_updates, fraction
+    ) == expected
+
+
+@pytest.mark.parametrize("total_updates", [0, -1, True, 1.5])
+def test_calculate_warmup_steps_rejects_invalid_update_counts(
+    total_updates,
+):
+    with pytest.raises(ValueError, match="positive integer"):
+        PretrainingTrainer._calculate_warmup_steps(total_updates, 0.1)
 
 
 def test_validate_config_accepts_valid_configuration():
@@ -434,6 +460,105 @@ def test_resume_progress_rejects_cursor_beyond_dataset():
     }
 
     with pytest.raises(ValueError, match="cursor"):
+        instance._validate_resume_progress(make_progress(), sampler_state)
+
+
+@pytest.mark.parametrize(
+    (
+        "epoch",
+        "completed",
+        "sampler_epoch",
+        "cursor",
+        "token_count",
+        "micro_batches",
+        "loss_sum",
+    ),
+    [
+        (1, 0, 0, 2, 4, 1, 2.0),
+        (1, 1, 1, 0, 0, 0, 0.0),
+        (2, 2, 1, 3, 0, 0, 0.0),
+    ],
+)
+def test_resume_progress_accepts_consistent_epoch_states(
+    epoch,
+    completed,
+    sampler_epoch,
+    cursor,
+    token_count,
+    micro_batches,
+    loss_sum,
+):
+    instance = PretrainingTrainer.__new__(PretrainingTrainer)
+    instance.progress = make_progress()
+    instance.train_dataset = [0, 1, 2]
+    instance.training_config = {"epochs": 2}
+
+    progress = make_progress()
+    progress.update(
+        {
+            "epoch": epoch,
+            "epochs_completed": completed,
+            "epoch_token_count": token_count,
+            "epoch_micro_batches": micro_batches,
+            "epoch_loss_sum": loss_sum,
+        }
+    )
+    sampler_state = {
+        "dataset_size": 3,
+        "epoch": sampler_epoch,
+        "cursor": cursor,
+    }
+
+    instance._validate_resume_progress(progress, sampler_state)
+
+
+@pytest.mark.parametrize(
+    ("epoch", "completed", "sampler_epoch", "cursor"),
+    [
+        (0, 1, 0, 0),
+        (1, 0, 1, 0),
+        (1, 1, 0, 1),
+        (2, 2, 2, 0),
+        (2, 1, 0, 3),
+    ],
+)
+def test_resume_progress_rejects_inconsistent_epoch_states(
+    epoch,
+    completed,
+    sampler_epoch,
+    cursor,
+):
+    instance = PretrainingTrainer.__new__(PretrainingTrainer)
+    instance.progress = make_progress()
+    instance.train_dataset = [0, 1, 2]
+    instance.training_config = {"epochs": 2}
+
+    progress = make_progress()
+    progress["epoch"] = epoch
+    progress["epochs_completed"] = completed
+    sampler_state = {
+        "dataset_size": 3,
+        "epoch": sampler_epoch,
+        "cursor": cursor,
+    }
+
+    with pytest.raises(ValueError, match="inconsistent|does not match|after training"):
+        instance._validate_resume_progress(progress, sampler_state)
+
+
+def test_resume_progress_rejects_invalid_sampler_dataset_size_type():
+    instance = PretrainingTrainer.__new__(PretrainingTrainer)
+    instance.progress = make_progress()
+    instance.train_dataset = [0, 1, 2]
+    instance.training_config = {"epochs": 2}
+
+    sampler_state = {
+        "dataset_size": True,
+        "epoch": 0,
+        "cursor": 0,
+    }
+
+    with pytest.raises(TypeError, match="dataset size"):
         instance._validate_resume_progress(make_progress(), sampler_state)
 
 

@@ -1,4 +1,4 @@
-﻿import pytest
+import pytest
 import torch
 from torch import nn
 
@@ -778,3 +778,67 @@ def test_fp16_cuda_training_updates_parameters(batch):
     assert result["optimizer_step"] == 1.0
     assert result["optimizer_step_skipped"] == 0.0
     assert changed
+
+
+@pytest.mark.parametrize(
+    "failure_kind",
+    ["forward", "logits", "loss"],
+)
+def test_forward_and_loss_failures_clear_accumulation(
+    model, batch, optimizer, monkeypatch, failure_kind
+):
+    algorithm = SupervisedLearning(gradient_accumulation_steps=2)
+    original_forward = model.forward
+    failure_calls = 0
+
+    def failing_forward(input_ids):
+        nonlocal failure_calls
+        failure_calls += 1
+
+        if failure_calls == 1:
+            if failure_kind == "forward":
+                raise RuntimeError("Simulated forward failure.")
+
+            valid_logits = original_forward(input_ids)
+
+            if failure_kind == "logits":
+                return valid_logits[:, :-1, :]
+
+            return valid_logits
+
+        return original_forward(input_ids)
+
+    monkeypatch.setattr(model, "forward", failing_forward)
+
+    failing_batch = batch
+
+    if failure_kind == "loss":
+        failing_batch = {
+            "input_ids": batch["input_ids"].clone(),
+            "labels": batch["labels"].clone(),
+        }
+        vocab_size = original_forward(
+            failing_batch["input_ids"]
+        ).shape[-1]
+        failing_batch["labels"][0, 1] = vocab_size
+
+    with pytest.raises(
+        (RuntimeError, ValueError, IndexError),
+    ):
+        algorithm.train_step(model, failing_batch, optimizer)
+
+    assert algorithm._accumulation_micro_batches == 0
+    assert algorithm._accumulation_tokens == 0
+    assert algorithm._accumulation_model is None
+    assert algorithm._accumulation_optimizer is None
+    assert all(
+        parameter.grad is None
+        for parameter in model.parameters()
+    )
+
+    # A failed batch must not prevent a clean subsequent training attempt.
+    recovered = algorithm.train_step(model, batch, optimizer)
+
+    assert recovered["optimizer_step"] == 0.0
+    assert recovered["accumulated_micro_batches"] == 1.0
+    assert recovered["accumulated_tokens"] > 0

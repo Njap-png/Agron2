@@ -1,0 +1,86 @@
+{
+  "format_version": 1,
+  "record_type": "dataset_provenance_and_license_review",
+  "dataset_name": "nan_do_javascript",
+  "reviewed_date": "2026-11-17",
+  "review_scope": "Document currently observable upstream metadata and local acquisition evidence. This record is not a legal opinion or training approval.",
+  "source": {
+    "repository": "Nan-Do/instructional_code-search-net-javacript",
+    "original_repository": "Nan-Do/code-search-net-javascript",
+    "dataset_card": "https://huggingface.co/datasets/Nan-Do/instructional_code-search-net-javacript",
+    "configuration": null,
+    "split": "train",
+    "fields": [
+      "INSTRUCTION",
+      "RESPONSE",
+      "SOURCE"
+    ],
+    "source_field_semantics": "The dataset card describes SOURCE as the CodeSearchNet source generally. The local acquisition record does not establish the original GitHub repository or license for each underlying code example.",
+    "dataset_card_license_declaration": "Apache-2.0",
+    "current_upstream_revision_observed": "fd5c7162245201239cb44863334ef01ca9457a6d",
+    "current_upstream_revision_last_modified": "2023-05-20T05:26:15.000Z",
+    "current_revision_is_historical_acquisition_revision": false,
+    "historical_acquisition_revision": null,
+    "upstream_parquet_file": "data/train-00000-of-00001-5a48b8ed1d8c234e.parquet",
+    "upstream_source_dataset": "Nan-Do/code-search-net-javascript",
+    "upstream_source_dataset_url": "https://huggingface.co/datasets/Nan-Do/code-search-net-javascript"
+  },
+  "import_verification": {
+    "local_acquisition_manifest": "data/manifests/nan_do_javascript.json",
+    "existing_file": "data/raw/programming/nan_do_javascript.txt",
+    "examples_recorded_in_acquisition_manifest": 1000,
+    "acquisition_status_recorded": "completed",
+    "existing_file_present": true,
+    "existing_file_bytes": 974098,
+    "existing_file_sha256": "1c75b00a48479bad169c7303a6d23d43c96bb267a1713fabd6d3cc958e563c03",
+    "upstream_parquet_sha256": null,
+    "upstream_record_ids_preserved": false,
+    "upstream_record_level_match": false,
+    "byte_for_byte_match": null,
+    "verification_result": "Local file integrity recorded; historical upstream revision and record-level correspondence have not been established."
+  },
+  "historical_acquisition": {
+    "original_manifest_created_at": "2026-11-04T07:42:10.958266+00:00",
+    "original_manifest_last_updated": "2026-11-12T07:08:07.736119+00:00",
+    "original_downloader_pinned_revision": null,
+    "historical_revision_independently_established": false,
+    "current_revision_observed_during_review": "fd5c7162245201239cb44863334ef01ca9457a6d",
+    "note": "The current upstream commit is recorded only as an observation. The original acquisition manifest does not identify the commit used when the local examples were downloaded. The current commit must not be represented as the historical acquisition revision."
+  },
+  "license_review": {
+    "license": "Apache-2.0",
+    "license_review_status": "partial_pending_underlying_source_review",
+    "dataset_card_license_declaration": "The Nan-Do dataset card declares Apache 2.0 for the instructional dataset.",
+    "original_license_url": "https://github.com/github/CodeSearchNet",
+    "underlying_source_license_model": "CodeSearchNet source repositories have repository-specific licensing information. The relevant language-specific _licenses.pkl metadata and its mapping to the examples used by Nan-Do have not been verified for this local acquisition.",
+    "full_license_text": "Not independently collected or reviewed as part of this record.",
+    "copyright_notice": "Underlying source repository attribution and notice requirements have not been established for the local examples.",
+    "required_notice": "To be determined after source-level provenance and license review.",
+    "notice_preservation_status": "not_verified",
+    "planned_notice_location": null,
+    "license_file": "CodeSearchNet language-specific _licenses.pkl metadata; exact revision and per-example mapping remain unverified.",
+    "commercial_use_note": "No conclusion about commercial-use eligibility is made by this review."
+  },
+  "review_decision": {
+    "provenance_status": "partial_unresolved",
+    "license_terms_status": "dataset_card_apache_2_0_declared_underlying_code_terms_unverified",
+    "overall_approval_status": "candidate",
+    "training_eligibility": "held_pending_provenance_and_license_review",
+    "training_approval_granted": false,
+    "reasons_for_hold": [
+      "The original local acquisition manifest does not record the upstream commit SHA.",
+      "The current upstream commit cannot establish which revision was downloaded historically.",
+      "The Nan-Do dataset card points to a separate CodeSearchNet source dataset.",
+      "The local acquisition does not preserve verified original GitHub repository identifiers for each underlying code example.",
+      "Repository-specific source licenses and required notices have not been mapped to the local examples.",
+      "No record-level comparison between the local examples and a pinned upstream snapshot has been completed."
+    ]
+  },
+  "references": {
+    "nan_do_dataset_card": "https://huggingface.co/datasets/Nan-Do/instructional_code-search-net-javacript",
+    "nan_do_dataset_card_at_observed_revision": "https://huggingface.co/datasets/Nan-Do/instructional_code-search-net-javacript/tree/fd5c7162245201239cb44863334ef01ca9457a6d",
+    "nan_do_upstream_source_dataset": "https://huggingface.co/datasets/Nan-Do/code-search-net-javascript",
+    "github_codesearchnet_project": "https://github.com/github/CodeSearchNet",
+    "codesearchnet_license_metadata_description": "The CodeSearchNet source project documents repository-level license metadata; the relevant exact revision and record mapping remain to be verified."
+  }
+}

@@ -1,4 +1,4 @@
-﻿import math
+import math
 from contextlib import nullcontext
 
 import torch
@@ -375,44 +375,64 @@ class SupervisedLearning(LearningAlgorithmInterface):
             self._accumulation_model = model
             self._accumulation_optimizer = optimizer
 
-        model.train()
-        with self._autocast_context(input_ids.device):
-            output = model(input_ids)
-            logits = self._extract_logits(output)
+        try:
+            model.train()
+            with self._autocast_context(input_ids.device):
+                output = model(input_ids)
+                logits = self._extract_logits(output)
 
-            if logits.shape[:2] != input_ids.shape:
-                raise ValueError(
-                    "Model logits batch and sequence dimensions "
-                    "must match input_ids."
+                if logits.shape[:2] != input_ids.shape:
+                    raise ValueError(
+                        "Model logits batch and sequence dimensions "
+                        "must match input_ids."
+                    )
+
+                if logits.device != labels.device:
+                    raise ValueError(
+                        "Model logits and labels must share a device."
+                    )
+
+                predictions = logits[:, :-1, :].contiguous()
+                targets = labels[:, 1:].contiguous()
+
+                valid_tokens = int(
+                    targets.ne(self.ignore_index).sum().item()
                 )
 
-            if logits.device != labels.device:
-                raise ValueError("Model logits and labels must share a device.")
+                if valid_tokens == 0:
+                    raise ValueError(
+                        "Batch contains no valid next-token targets."
+                    )
 
-            predictions = logits[:, :-1, :].contiguous()
-            targets = labels[:, 1:].contiguous()
+                # Sum token losses so micro-batches with different valid-token
+                # counts receive the correct relative weighting.
+                loss_sum = F.cross_entropy(
+                    predictions.reshape(-1, predictions.size(-1)),
+                    targets.reshape(-1).long(),
+                    ignore_index=self.ignore_index,
+                    reduction="sum",
+                )
 
-            valid_tokens = int(targets.ne(self.ignore_index).sum().item())
+            if not torch.isfinite(loss_sum).item():
+                raise FloatingPointError(
+                    "Supervised learning loss is not finite."
+                )
 
-            if valid_tokens == 0:
-                raise ValueError("Batch contains no valid next-token targets.")
-
-            # Sum token losses so micro-batches with different valid-token
-            # counts receive the correct relative weighting.
-            loss_sum = F.cross_entropy(
-                predictions.reshape(-1, predictions.size(-1)),
-                targets.reshape(-1).long(),
-                ignore_index=self.ignore_index,
-                reduction="sum",
+            loss_value = float(
+                (loss_sum.detach() / valid_tokens).item()
             )
 
-        if not torch.isfinite(loss_sum).item():
-            raise FloatingPointError("Supervised learning loss is not finite.")
+            if not math.isfinite(loss_value):
+                raise FloatingPointError(
+                    "Training produced a non-finite loss."
+                )
 
-        loss_value = float((loss_sum.detach() / valid_tokens).item())
-
-        if not math.isfinite(loss_value):
-            raise FloatingPointError("Training produced a non-finite loss.")
+        except Exception:
+            # A failed forward pass or loss calculation invalidates the
+            # entire accumulation window, including earlier micro-batches.
+            optimizer.zero_grad(set_to_none=True)
+            self._reset_accumulation()
+            raise
 
         scaler = self._get_grad_scaler() if self.mixed_precision == "fp16" else None
 

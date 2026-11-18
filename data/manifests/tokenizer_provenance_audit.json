@@ -1,0 +1,252 @@
+{
+  "report_type": "agron2_tokenizer_training_data_provenance_audit",
+  "format_version": 1,
+  "generated_at": "2026-11-17T11:33:14.183338+00:00",
+  "read_only_audit": true,
+  "tokenizer": {
+    "model_name": "Agron-2.0",
+    "tokenizer_type": "Byte-Level BPE",
+    "vocab_size": 8192,
+    "configured_vocab_size": 8192,
+    "metadata_file": "data/processed_expanded/tokenizer_metadata.json"
+  },
+  "summary": {
+    "tokenizer_training_files": 6,
+    "files_integrity_verified": 6,
+    "source_entries": 7,
+    "source_status_counts": {
+      "pending_provenance_review": 4,
+      "reviewed_excluded": 1,
+      "candidate_held_pending_review": 1,
+      "acquisition_incomplete": 1
+    },
+    "training_eligibility_established": false
+  },
+  "tokenizer_files": [
+    {
+      "tokenizer_file": "data\\processed_expanded\\cybersecurity.txt",
+      "exists": true,
+      "expected_size_bytes": 3886015,
+      "actual_size_bytes": 3886015,
+      "expected_sha256": "2b3b7ac62d8338e75ffdfb5e9e1ffcd832cbc8efe56a229265d39bc61ce42eb4",
+      "actual_sha256": "2b3b7ac62d8338e75ffdfb5e9e1ffcd832cbc8efe56a229265d39bc61ce42eb4",
+      "integrity_status": "verified",
+      "mapped_source_count": 1
+    },
+    {
+      "tokenizer_file": "data\\processed_expanded\\english.txt",
+      "exists": true,
+      "expected_size_bytes": 762995,
+      "actual_size_bytes": 762995,
+      "expected_sha256": "ce5b0c3851c9b96484a17f06a65a7a6312accb9fadea4bbc6bfd199cc1f1adb8",
+      "actual_sha256": "ce5b0c3851c9b96484a17f06a65a7a6312accb9fadea4bbc6bfd199cc1f1adb8",
+      "integrity_status": "verified",
+      "mapped_source_count": 1
+    },
+    {
+      "tokenizer_file": "data\\processed_expanded\\javascript.txt",
+      "exists": true,
+      "expected_size_bytes": 1004029,
+      "actual_size_bytes": 1004029,
+      "expected_sha256": "6ecf5614ed4f79082e481c92ef810eb681cbaf081345546dbe09b678272cfa52",
+      "actual_sha256": "6ecf5614ed4f79082e481c92ef810eb681cbaf081345546dbe09b678272cfa52",
+      "integrity_status": "verified",
+      "mapped_source_count": 1
+    },
+    {
+      "tokenizer_file": "data\\processed_expanded\\mathematics.txt",
+      "exists": true,
+      "expected_size_bytes": 545702,
+      "actual_size_bytes": 545702,
+      "expected_sha256": "c1c7167e40c1867ea6f8bc69b7f3c42bd2c852d25f51869b308bcd3ad149c320",
+      "actual_sha256": "c1c7167e40c1867ea6f8bc69b7f3c42bd2c852d25f51869b308bcd3ad149c320",
+      "integrity_status": "verified",
+      "mapped_source_count": 1
+    },
+    {
+      "tokenizer_file": "data\\processed_expanded\\python.txt",
+      "exists": true,
+      "expected_size_bytes": 1102758,
+      "actual_size_bytes": 1102758,
+      "expected_sha256": "b193df858dd441d85be03363cd6981cc4a7da4c6e099233586ac61aba9c38191",
+      "actual_sha256": "b193df858dd441d85be03363cd6981cc4a7da4c6e099233586ac61aba9c38191",
+      "integrity_status": "verified",
+      "mapped_source_count": 1
+    },
+    {
+      "tokenizer_file": "data\\processed_expanded\\science_physics.txt",
+      "exists": true,
+      "expected_size_bytes": 965549,
+      "actual_size_bytes": 965549,
+      "expected_sha256": "e34eb26f0bfbf3cebd14323c8480e54d41e7e885c8a2c01502bc2e87ae39271d",
+      "actual_sha256": "e34eb26f0bfbf3cebd14323c8480e54d41e7e885c8a2c01502bc2e87ae39271d",
+      "integrity_status": "verified",
+      "mapped_source_count": 2
+    }
+  ],
+  "sources": [
+    {
+      "dataset": "heimdall_cybersecurity",
+      "tokenizer_file": "data\\processed_expanded\\cybersecurity.txt",
+      "processed_source_file": "cybersecurity/heimdall_cybersecurity.txt",
+      "records_in_tokenizer_corpus": 1000,
+      "processed_manifest_reference_found": true,
+      "dataset_manifest": "data/manifests/heimdall_cybersecurity.json",
+      "dataset_manifest_present": true,
+      "acquisition_status": "completed",
+      "license_declaration": "Apache-2.0",
+      "review_file": null,
+      "review_present": false,
+      "review_decision": null,
+      "revision_evidence": [],
+      "provenance_status": "pending_provenance_review",
+      "training_approval_granted_by_this_audit": false
+    },
+    {
+      "dataset": "alpaca_cleaned",
+      "tokenizer_file": "data\\processed_expanded\\english.txt",
+      "processed_source_file": "english/alpaca_cleaned.txt",
+      "records_in_tokenizer_corpus": 1000,
+      "processed_manifest_reference_found": true,
+      "dataset_manifest": "data/manifests/alpaca_cleaned.json",
+      "dataset_manifest_present": true,
+      "acquisition_status": "completed",
+      "license_declaration": "Check source dataset card before redistribution.",
+      "review_file": "data/manifests/alpaca_cleaned_provenance_review.json",
+      "review_present": true,
+      "review_decision": {
+        "review_status": "completed",
+        "overall_approval_status": "excluded",
+        "training_eligibility": "excluded",
+        "decision_reason": "The dataset is identified as CC BY-NC 4.0 by its dataset card and upstream dataset documentation. Non-commercial terms conflict with Agron2's commercial-use requirement.",
+        "reconsideration_conditions": [
+          "Obtain verifiable written commercial-use permission from the relevant rights holder, or",
+          "Establish a valid alternative license covering the dataset contents and the intended use."
+        ],
+        "dataset_retention": "The existing imported file and original manifest are retained unchanged. This dataset must be excluded from training corpora unless a later documented review changes the decision."
+      },
+      "revision_evidence": [
+        {
+          "field": "$.source.historical_revision",
+          "value": "unknown"
+        }
+      ],
+      "provenance_status": "reviewed_excluded",
+      "training_approval_granted_by_this_audit": false
+    },
+    {
+      "dataset": "nan_do_javascript",
+      "tokenizer_file": "data\\processed_expanded\\javascript.txt",
+      "processed_source_file": "programming/nan_do_javascript.txt",
+      "records_in_tokenizer_corpus": 1000,
+      "processed_manifest_reference_found": false,
+      "dataset_manifest": "data/manifests/nan_do_javascript.json",
+      "dataset_manifest_present": true,
+      "acquisition_status": "completed",
+      "license_declaration": "Apache-2.0",
+      "review_file": null,
+      "review_present": false,
+      "review_decision": null,
+      "revision_evidence": [],
+      "provenance_status": "pending_provenance_review",
+      "training_approval_granted_by_this_audit": false
+    },
+    {
+      "dataset": "gsm8k",
+      "tokenizer_file": "data\\processed_expanded\\mathematics.txt",
+      "processed_source_file": "mathematics/gsm8k.txt",
+      "records_in_tokenizer_corpus": 1000,
+      "processed_manifest_reference_found": true,
+      "dataset_manifest": "data/manifests/gsm8k.json",
+      "dataset_manifest_present": true,
+      "acquisition_status": "completed",
+      "license_declaration": "MIT",
+      "review_file": "data/manifests/gsm8k_provenance_review.json",
+      "review_present": true,
+      "review_decision": {
+        "provenance_status": "verified_against_pinned_snapshot",
+        "license_terms_status": "verified_mit",
+        "overall_approval_status": "candidate",
+        "training_eligibility": "hold",
+        "reasons_for_hold": [
+          "Historical acquisition revision was not recorded.",
+          "The MIT license notice has not yet been added to the project at the planned dataset-adjacent location."
+        ],
+        "commercial_use_note": "The verified MIT license permits commercial use subject to its conditions, including preservation of the required notices."
+      },
+      "revision_evidence": [
+        {
+          "field": "$.source.pinned_revision",
+          "value": "740312add88f781978c0658806c59bc2815b9866"
+        },
+        {
+          "field": "$.source.pinned_revision_url",
+          "value": "https://huggingface.co/datasets/openai/gsm8k/tree/740312add88f781978c0658806c59bc2815b9866"
+        }
+      ],
+      "provenance_status": "candidate_held_pending_review",
+      "training_approval_granted_by_this_audit": false
+    },
+    {
+      "dataset": "nan_do_python",
+      "tokenizer_file": "data\\processed_expanded\\python.txt",
+      "processed_source_file": "python/nan_do_python.txt",
+      "records_in_tokenizer_corpus": 1000,
+      "processed_manifest_reference_found": true,
+      "dataset_manifest": "data/manifests/nan_do_python.json",
+      "dataset_manifest_present": true,
+      "acquisition_status": "completed",
+      "license_declaration": "Apache-2.0",
+      "review_file": null,
+      "review_present": false,
+      "review_decision": null,
+      "revision_evidence": [],
+      "provenance_status": "pending_provenance_review",
+      "training_approval_granted_by_this_audit": false
+    },
+    {
+      "dataset": "physgym",
+      "tokenizer_file": "data\\processed_expanded\\science_physics.txt",
+      "processed_source_file": "science_physics/physgym.txt",
+      "records_in_tokenizer_corpus": 97,
+      "processed_manifest_reference_found": true,
+      "dataset_manifest": "data/manifests/physgym.json",
+      "dataset_manifest_present": true,
+      "acquisition_status": "incomplete",
+      "license_declaration": "CC0-1.0",
+      "review_file": null,
+      "review_present": false,
+      "review_decision": null,
+      "revision_evidence": [],
+      "provenance_status": "acquisition_incomplete",
+      "training_approval_granted_by_this_audit": false
+    },
+    {
+      "dataset": "physics_reasoning_dataset",
+      "tokenizer_file": "data\\processed_expanded\\science_physics.txt",
+      "processed_source_file": "science_physics/physics_reasoning_dataset.txt",
+      "records_in_tokenizer_corpus": 903,
+      "processed_manifest_reference_found": true,
+      "dataset_manifest": "data/manifests/physics_reasoning_dataset.json",
+      "dataset_manifest_present": true,
+      "acquisition_status": "completed",
+      "license_declaration": "MIT",
+      "review_file": null,
+      "review_present": false,
+      "review_decision": null,
+      "revision_evidence": [],
+      "provenance_status": "pending_provenance_review",
+      "training_approval_granted_by_this_audit": false
+    }
+  ],
+  "warnings": [],
+  "limitations": [
+    "Matching file size and SHA-256 proves local file integrity, not licensing or permission.",
+    "An import manifest license label is a declaration, not independent license verification.",
+    "A completed download does not establish training eligibility.",
+    "A processed manifest mapping does not independently prove upstream record-level provenance.",
+    "Tokenizer training data history is reported; this audit does not decide whether existing tokenizer weights may be retained or used.",
+    "No source is approved, excluded, downloaded, modified, or assigned a corpus split by this audit."
+  ],
+  "decision": "Provenance evidence is incomplete; do not treat this report as training authorization."
+}
