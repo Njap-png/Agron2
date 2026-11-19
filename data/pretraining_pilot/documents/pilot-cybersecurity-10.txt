@@ -1,0 +1,3 @@
+Subject: cybersecurity
+Question: What should happen after detecting a suspected compromised account?
+Answer: Follow the incident-response procedure: report the event, preserve evidence, contain the account using authorised controls, and investigate the activity.

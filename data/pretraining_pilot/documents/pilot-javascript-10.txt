@@ -1,0 +1,3 @@
+Subject: javascript
+Question: How do you check whether a value is an array?
+Answer: Use Array.isArray(value). It returns true for arrays and false for other values.

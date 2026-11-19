@@ -1,0 +1,6 @@
+Subject: python
+Question: How do you handle a possible division by zero?
+Answer: Check the denominator before dividing: if denominator != 0:
+    result = numerator / denominator
+else:
+    print('Cannot divide by zero')

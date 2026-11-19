@@ -1,0 +1,3 @@
+Subject: javascript
+Question: Write an arrow function that adds two values.
+Answer: const add = (a, b) => a + b;

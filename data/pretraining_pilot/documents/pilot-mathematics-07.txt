@@ -1,0 +1,3 @@
+Subject: mathematics
+Question: Solve x + 13 = 29.
+Answer: Subtract 13 from both sides: x = 29 - 13 = 16.

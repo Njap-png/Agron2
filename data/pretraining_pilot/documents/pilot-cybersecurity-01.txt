@@ -1,0 +1,3 @@
+Subject: cybersecurity
+Question: What is the principle of least privilege?
+Answer: Give each account only the permissions needed for its tasks. Review permissions regularly and remove access that is no longer required.

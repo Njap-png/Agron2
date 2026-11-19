@@ -1,0 +1,3 @@
+Subject: physics
+Question: State Newton's second law.
+Answer: Newton's second law states that the resultant force equals mass multiplied by acceleration: F = ma.

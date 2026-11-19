@@ -1,0 +1,3 @@
+Subject: physics
+Question: Explain the difference between mass and weight.
+Answer: Mass measures the amount of matter and is measured in kilograms. Weight is the gravitational force on that mass and is measured in newtons.

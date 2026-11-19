@@ -1,0 +1,3 @@
+Subject: physics
+Question: Calculate the kinetic energy of a 2 kg object moving at 3 m/s.
+Answer: Kinetic energy = one half * mass * speed squared = 0.5 * 2 * 3^2 = 9 joules.

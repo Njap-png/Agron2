@@ -1,0 +1,3 @@
+Subject: cybersecurity
+Question: Name two signs of a phishing message.
+Answer: Warning signs include an unexpected request for credentials and a link whose destination does not match the claimed organisation. Verify through a trusted channel.

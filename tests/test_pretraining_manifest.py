@@ -1,4 +1,4 @@
-﻿from copy import deepcopy
+from copy import deepcopy
 from pathlib import Path
 import json
 
@@ -87,11 +87,47 @@ def make_document(
     }
 
 
-def test_registry_loads_five_candidate_sources(registry):
-    assert len(registry["sources"]) == 5
-    assert all(
-        source["approval_status"] == "candidate"
+def test_registry_loads_original_and_seven_dataset_sources(registry):
+    sources = {
+        source["source_id"]: source
         for source in registry["sources"]
+    }
+
+    assert len(sources) == 12
+
+    original_ids = {
+        "common_pile",
+        "the_stack",
+        "mitre_attack",
+        "nist_publications",
+        "owasp_docs",
+    }
+    assert original_ids.issubset(sources)
+    assert all(
+        sources[source_id]["approval_status"] == "candidate"
+        for source_id in original_ids
+    )
+
+    expected_new_statuses = {
+        "alpaca_cleaned": ("rejected", "rejected"),
+        "gsm8k": ("candidate", "approved"),
+        "nan_do_python": ("candidate", "pending_review"),
+        "nan_do_javascript": ("candidate", "pending_review"),
+        "heimdall_cybersecurity": ("candidate", "pending_review"),
+        "physgym": ("candidate", "pending_review"),
+        "physics_reasoning_dataset": ("candidate", "pending_review"),
+    }
+
+    for source_id, (approval, license_review) in expected_new_statuses.items():
+        source = sources[source_id]
+        assert source["approval_status"] == approval
+        assert source["license_review_status"] == license_review
+        assert source["content_review_status"] == "pending_review"
+        assert source["access_review_status"] == "pending_review"
+
+    assert sources["alpaca_cleaned"]["training_eligibility"] == "excluded"
+    assert sources["gsm8k"]["training_eligibility"] == (
+        "held_pending_content_and_document_review"
     )
 
 

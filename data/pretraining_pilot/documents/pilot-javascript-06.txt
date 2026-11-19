@@ -1,0 +1,5 @@
+Subject: javascript
+Question: Write a loop that prints numbers from zero to four.
+Answer: for (let i = 0; i < 5; i++) {
+  console.log(i);
+}

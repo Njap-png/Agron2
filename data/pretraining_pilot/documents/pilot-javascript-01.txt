@@ -1,0 +1,3 @@
+Subject: javascript
+Question: Print Hello, Agron in JavaScript.
+Answer: console.log('Hello, Agron');

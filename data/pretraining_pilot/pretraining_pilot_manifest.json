@@ -1,0 +1,2601 @@
+{
+  "format_version": 1,
+  "manifest_name": "Agron2 Pretraining Corpus Manifest",
+  "manifest_status": "approved_for_training",
+  "created_at": "2026-11-19T08:09:26.954366+00:00",
+  "corpus_policy": {
+    "document_level_license_review": true,
+    "exclude_unapproved_documents": true,
+    "deduplication_method": "sha256_exact",
+    "split_unit": "document"
+  },
+  "summary": {
+    "document_count": 60,
+    "approved_count": 60,
+    "pending_review_count": 0,
+    "excluded_count": 0,
+    "total_tokens": 0
+  },
+  "documents": [
+    {
+      "document_id": "pilot-english-01",
+      "source_id": "agron2_original_synthetic_pilot",
+      "source_revision": "837c17eef83e333385be5ac7e8d1c3b81636bd8a",
+      "source_document_id": "pilot-english-01",
+      "source_url": "https://github.com/Njap-png/Agron2.git",
+      "content_sha256": "79b9668936df93ea76297872f585c1400236d314957144106288b997bd4b0bf7",
+      "content_bytes": 227,
+      "language": "en",
+      "subjects": [
+        "english"
+      ],
+      "license": {
+        "license_id": "CC0-1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "rights_basis": "Original examples authored specifically for this Agron2 pilot. The project owner authorized dedication of these newly created examples under CC0-1.0 on 2026-11-19. Document and source review remain pending until independently checked.",
+        "attribution_text": null,
+        "review_status": "approved",
+        "review_notes": "CC0-1.0 dedication authorized by the project owner on 2026-11-19 for these newly authored examples. License identifier and URL verified."
+      },
+      "token_count": 0,
+      "split": "train",
+      "processing": {
+        "pipeline_version": "agron2-synthetic-pilot-1",
+        "steps": [
+          "original_example_authoring",
+          "utf8_encoding",
+          "sha256_integrity_recording"
+        ],
+        "processed_sha256": "79b9668936df93ea76297872f585c1400236d314957144106288b997bd4b0bf7"
+      },
+      "deduplication": {
+        "method": "sha256_exact",
+        "duplicate_of": null
+      },
+      "review": {
+        "content_status": "approved",
+        "license_status": "approved",
+        "safety_status": "approved",
+        "overall_status": "approved",
+        "review_notes": "Reviewed as an original, locally authored educational example. The content is appropriate for the stated subject and the reviewed synthetic pilot scope."
+      }
+    },
+    {
+      "document_id": "pilot-english-02",
+      "source_id": "agron2_original_synthetic_pilot",
+      "source_revision": "837c17eef83e333385be5ac7e8d1c3b81636bd8a",
+      "source_document_id": "pilot-english-02",
+      "source_url": "https://github.com/Njap-png/Agron2.git",
+      "content_sha256": "b7896136db0265ed69abc49aba891372a173422092eb1a7057bada92f479223b",
+      "content_bytes": 192,
+      "language": "en",
+      "subjects": [
+        "english"
+      ],
+      "license": {
+        "license_id": "CC0-1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "rights_basis": "Original examples authored specifically for this Agron2 pilot. The project owner authorized dedication of these newly created examples under CC0-1.0 on 2026-11-19. Document and source review remain pending until independently checked.",
+        "attribution_text": null,
+        "review_status": "approved",
+        "review_notes": "CC0-1.0 dedication authorized by the project owner on 2026-11-19 for these newly authored examples. License identifier and URL verified."
+      },
+      "token_count": 0,
+      "split": "train",
+      "processing": {
+        "pipeline_version": "agron2-synthetic-pilot-1",
+        "steps": [
+          "original_example_authoring",
+          "utf8_encoding",
+          "sha256_integrity_recording"
+        ],
+        "processed_sha256": "b7896136db0265ed69abc49aba891372a173422092eb1a7057bada92f479223b"
+      },
+      "deduplication": {
+        "method": "sha256_exact",
+        "duplicate_of": null
+      },
+      "review": {
+        "content_status": "approved",
+        "license_status": "approved",
+        "safety_status": "approved",
+        "overall_status": "approved",
+        "review_notes": "Reviewed as an original, locally authored educational example. The content is appropriate for the stated subject and the reviewed synthetic pilot scope."
+      }
+    },
+    {
+      "document_id": "pilot-english-03",
+      "source_id": "agron2_original_synthetic_pilot",
+      "source_revision": "837c17eef83e333385be5ac7e8d1c3b81636bd8a",
+      "source_document_id": "pilot-english-03",
+      "source_url": "https://github.com/Njap-png/Agron2.git",
+      "content_sha256": "eaa8eb22aba8778cb502b0d9c8eeb07f8ec03de68fb8ac629d95cfc5a8688fb8",
+      "content_bytes": 230,
+      "language": "en",
+      "subjects": [
+        "english"
+      ],
+      "license": {
+        "license_id": "CC0-1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "rights_basis": "Original examples authored specifically for this Agron2 pilot. The project owner authorized dedication of these newly created examples under CC0-1.0 on 2026-11-19. Document and source review remain pending until independently checked.",
+        "attribution_text": null,
+        "review_status": "approved",
+        "review_notes": "CC0-1.0 dedication authorized by the project owner on 2026-11-19 for these newly authored examples. License identifier and URL verified."
+      },
+      "token_count": 0,
+      "split": "train",
+      "processing": {
+        "pipeline_version": "agron2-synthetic-pilot-1",
+        "steps": [
+          "original_example_authoring",
+          "utf8_encoding",
+          "sha256_integrity_recording"
+        ],
+        "processed_sha256": "eaa8eb22aba8778cb502b0d9c8eeb07f8ec03de68fb8ac629d95cfc5a8688fb8"
+      },
+      "deduplication": {
+        "method": "sha256_exact",
+        "duplicate_of": null
+      },
+      "review": {
+        "content_status": "approved",
+        "license_status": "approved",
+        "safety_status": "approved",
+        "overall_status": "approved",
+        "review_notes": "Reviewed as an original, locally authored educational example. The content is appropriate for the stated subject and the reviewed synthetic pilot scope."
+      }
+    },
+    {
+      "document_id": "pilot-english-04",
+      "source_id": "agron2_original_synthetic_pilot",
+      "source_revision": "837c17eef83e333385be5ac7e8d1c3b81636bd8a",
+      "source_document_id": "pilot-english-04",
+      "source_url": "https://github.com/Njap-png/Agron2.git",
+      "content_sha256": "2a03039671138341a6f9be0939bf56a23f7c547e20bcfb8062b8388d07cf5cc9",
+      "content_bytes": 157,
+      "language": "en",
+      "subjects": [
+        "english"
+      ],
+      "license": {
+        "license_id": "CC0-1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "rights_basis": "Original examples authored specifically for this Agron2 pilot. The project owner authorized dedication of these newly created examples under CC0-1.0 on 2026-11-19. Document and source review remain pending until independently checked.",
+        "attribution_text": null,
+        "review_status": "approved",
+        "review_notes": "CC0-1.0 dedication authorized by the project owner on 2026-11-19 for these newly authored examples. License identifier and URL verified."
+      },
+      "token_count": 0,
+      "split": "train",
+      "processing": {
+        "pipeline_version": "agron2-synthetic-pilot-1",
+        "steps": [
+          "original_example_authoring",
+          "utf8_encoding",
+          "sha256_integrity_recording"
+        ],
+        "processed_sha256": "2a03039671138341a6f9be0939bf56a23f7c547e20bcfb8062b8388d07cf5cc9"
+      },
+      "deduplication": {
+        "method": "sha256_exact",
+        "duplicate_of": null
+      },
+      "review": {
+        "content_status": "approved",
+        "license_status": "approved",
+        "safety_status": "approved",
+        "overall_status": "approved",
+        "review_notes": "Reviewed as an original, locally authored educational example. The content is appropriate for the stated subject and the reviewed synthetic pilot scope."
+      }
+    },
+    {
+      "document_id": "pilot-english-05",
+      "source_id": "agron2_original_synthetic_pilot",
+      "source_revision": "837c17eef83e333385be5ac7e8d1c3b81636bd8a",
+      "source_document_id": "pilot-english-05",
+      "source_url": "https://github.com/Njap-png/Agron2.git",
+      "content_sha256": "4af70f3f558eb300837d85b90f3217482179af5fbefc90698e8f2fc678e67677",
+      "content_bytes": 228,
+      "language": "en",
+      "subjects": [
+        "english"
+      ],
+      "license": {
+        "license_id": "CC0-1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "rights_basis": "Original examples authored specifically for this Agron2 pilot. The project owner authorized dedication of these newly created examples under CC0-1.0 on 2026-11-19. Document and source review remain pending until independently checked.",
+        "attribution_text": null,
+        "review_status": "approved",
+        "review_notes": "CC0-1.0 dedication authorized by the project owner on 2026-11-19 for these newly authored examples. License identifier and URL verified."
+      },
+      "token_count": 0,
+      "split": "train",
+      "processing": {
+        "pipeline_version": "agron2-synthetic-pilot-1",
+        "steps": [
+          "original_example_authoring",
+          "utf8_encoding",
+          "sha256_integrity_recording"
+        ],
+        "processed_sha256": "4af70f3f558eb300837d85b90f3217482179af5fbefc90698e8f2fc678e67677"
+      },
+      "deduplication": {
+        "method": "sha256_exact",
+        "duplicate_of": null
+      },
+      "review": {
+        "content_status": "approved",
+        "license_status": "approved",
+        "safety_status": "approved",
+        "overall_status": "approved",
+        "review_notes": "Reviewed as an original, locally authored educational example. The content is appropriate for the stated subject and the reviewed synthetic pilot scope."
+      }
+    },
+    {
+      "document_id": "pilot-english-06",
+      "source_id": "agron2_original_synthetic_pilot",
+      "source_revision": "837c17eef83e333385be5ac7e8d1c3b81636bd8a",
+      "source_document_id": "pilot-english-06",
+      "source_url": "https://github.com/Njap-png/Agron2.git",
+      "content_sha256": "2215cccfd828b8140f587acae33313106b71734905093416a8c643a2b6a4ef50",
+      "content_bytes": 194,
+      "language": "en",
+      "subjects": [
+        "english"
+      ],
+      "license": {
+        "license_id": "CC0-1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "rights_basis": "Original examples authored specifically for this Agron2 pilot. The project owner authorized dedication of these newly created examples under CC0-1.0 on 2026-11-19. Document and source review remain pending until independently checked.",
+        "attribution_text": null,
+        "review_status": "approved",
+        "review_notes": "CC0-1.0 dedication authorized by the project owner on 2026-11-19 for these newly authored examples. License identifier and URL verified."
+      },
+      "token_count": 0,
+      "split": "train",
+      "processing": {
+        "pipeline_version": "agron2-synthetic-pilot-1",
+        "steps": [
+          "original_example_authoring",
+          "utf8_encoding",
+          "sha256_integrity_recording"
+        ],
+        "processed_sha256": "2215cccfd828b8140f587acae33313106b71734905093416a8c643a2b6a4ef50"
+      },
+      "deduplication": {
+        "method": "sha256_exact",
+        "duplicate_of": null
+      },
+      "review": {
+        "content_status": "approved",
+        "license_status": "approved",
+        "safety_status": "approved",
+        "overall_status": "approved",
+        "review_notes": "Reviewed as an original, locally authored educational example. The content is appropriate for the stated subject and the reviewed synthetic pilot scope."
+      }
+    },
+    {
+      "document_id": "pilot-english-07",
+      "source_id": "agron2_original_synthetic_pilot",
+      "source_revision": "837c17eef83e333385be5ac7e8d1c3b81636bd8a",
+      "source_document_id": "pilot-english-07",
+      "source_url": "https://github.com/Njap-png/Agron2.git",
+      "content_sha256": "bb66c9072ad80c37c7dadaf77662415331a5acdc976db05b7f62afe54453ea12",
+      "content_bytes": 136,
+      "language": "en",
+      "subjects": [
+        "english"
+      ],
+      "license": {
+        "license_id": "CC0-1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "rights_basis": "Original examples authored specifically for this Agron2 pilot. The project owner authorized dedication of these newly created examples under CC0-1.0 on 2026-11-19. Document and source review remain pending until independently checked.",
+        "attribution_text": null,
+        "review_status": "approved",
+        "review_notes": "CC0-1.0 dedication authorized by the project owner on 2026-11-19 for these newly authored examples. License identifier and URL verified."
+      },
+      "token_count": 0,
+      "split": "train",
+      "processing": {
+        "pipeline_version": "agron2-synthetic-pilot-1",
+        "steps": [
+          "original_example_authoring",
+          "utf8_encoding",
+          "sha256_integrity_recording"
+        ],
+        "processed_sha256": "bb66c9072ad80c37c7dadaf77662415331a5acdc976db05b7f62afe54453ea12"
+      },
+      "deduplication": {
+        "method": "sha256_exact",
+        "duplicate_of": null
+      },
+      "review": {
+        "content_status": "approved",
+        "license_status": "approved",
+        "safety_status": "approved",
+        "overall_status": "approved",
+        "review_notes": "Reviewed as an original, locally authored educational example. The content is appropriate for the stated subject and the reviewed synthetic pilot scope."
+      }
+    },
+    {
+      "document_id": "pilot-english-08",
+      "source_id": "agron2_original_synthetic_pilot",
+      "source_revision": "837c17eef83e333385be5ac7e8d1c3b81636bd8a",
+      "source_document_id": "pilot-english-08",
+      "source_url": "https://github.com/Njap-png/Agron2.git",
+      "content_sha256": "da71e34336e0541bd61b951a75ffee48c42cddaaf5be38d933b59b7f077f7225",
+      "content_bytes": 189,
+      "language": "en",
+      "subjects": [
+        "english"
+      ],
+      "license": {
+        "license_id": "CC0-1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "rights_basis": "Original examples authored specifically for this Agron2 pilot. The project owner authorized dedication of these newly created examples under CC0-1.0 on 2026-11-19. Document and source review remain pending until independently checked.",
+        "attribution_text": null,
+        "review_status": "approved",
+        "review_notes": "CC0-1.0 dedication authorized by the project owner on 2026-11-19 for these newly authored examples. License identifier and URL verified."
+      },
+      "token_count": 0,
+      "split": "train",
+      "processing": {
+        "pipeline_version": "agron2-synthetic-pilot-1",
+        "steps": [
+          "original_example_authoring",
+          "utf8_encoding",
+          "sha256_integrity_recording"
+        ],
+        "processed_sha256": "da71e34336e0541bd61b951a75ffee48c42cddaaf5be38d933b59b7f077f7225"
+      },
+      "deduplication": {
+        "method": "sha256_exact",
+        "duplicate_of": null
+      },
+      "review": {
+        "content_status": "approved",
+        "license_status": "approved",
+        "safety_status": "approved",
+        "overall_status": "approved",
+        "review_notes": "Reviewed as an original, locally authored educational example. The content is appropriate for the stated subject and the reviewed synthetic pilot scope."
+      }
+    },
+    {
+      "document_id": "pilot-english-09",
+      "source_id": "agron2_original_synthetic_pilot",
+      "source_revision": "837c17eef83e333385be5ac7e8d1c3b81636bd8a",
+      "source_document_id": "pilot-english-09",
+      "source_url": "https://github.com/Njap-png/Agron2.git",
+      "content_sha256": "1f021c39b777a9d8fe25e22ff51fde42ca775fc2ed16e769187e7d148fc4983f",
+      "content_bytes": 178,
+      "language": "en",
+      "subjects": [
+        "english"
+      ],
+      "license": {
+        "license_id": "CC0-1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "rights_basis": "Original examples authored specifically for this Agron2 pilot. The project owner authorized dedication of these newly created examples under CC0-1.0 on 2026-11-19. Document and source review remain pending until independently checked.",
+        "attribution_text": null,
+        "review_status": "approved",
+        "review_notes": "CC0-1.0 dedication authorized by the project owner on 2026-11-19 for these newly authored examples. License identifier and URL verified."
+      },
+      "token_count": 0,
+      "split": "validation",
+      "processing": {
+        "pipeline_version": "agron2-synthetic-pilot-1",
+        "steps": [
+          "original_example_authoring",
+          "utf8_encoding",
+          "sha256_integrity_recording"
+        ],
+        "processed_sha256": "1f021c39b777a9d8fe25e22ff51fde42ca775fc2ed16e769187e7d148fc4983f"
+      },
+      "deduplication": {
+        "method": "sha256_exact",
+        "duplicate_of": null
+      },
+      "review": {
+        "content_status": "approved",
+        "license_status": "approved",
+        "safety_status": "approved",
+        "overall_status": "approved",
+        "review_notes": "Reviewed as an original, locally authored educational example. The content is appropriate for the stated subject and the reviewed synthetic pilot scope."
+      }
+    },
+    {
+      "document_id": "pilot-english-10",
+      "source_id": "agron2_original_synthetic_pilot",
+      "source_revision": "837c17eef83e333385be5ac7e8d1c3b81636bd8a",
+      "source_document_id": "pilot-english-10",
+      "source_url": "https://github.com/Njap-png/Agron2.git",
+      "content_sha256": "5534f20f4a0c5570b829f885f82ff34ad8d8cfdb247c698738628fde2b1fe597",
+      "content_bytes": 210,
+      "language": "en",
+      "subjects": [
+        "english"
+      ],
+      "license": {
+        "license_id": "CC0-1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "rights_basis": "Original examples authored specifically for this Agron2 pilot. The project owner authorized dedication of these newly created examples under CC0-1.0 on 2026-11-19. Document and source review remain pending until independently checked.",
+        "attribution_text": null,
+        "review_status": "approved",
+        "review_notes": "CC0-1.0 dedication authorized by the project owner on 2026-11-19 for these newly authored examples. License identifier and URL verified."
+      },
+      "token_count": 0,
+      "split": "test",
+      "processing": {
+        "pipeline_version": "agron2-synthetic-pilot-1",
+        "steps": [
+          "original_example_authoring",
+          "utf8_encoding",
+          "sha256_integrity_recording"
+        ],
+        "processed_sha256": "5534f20f4a0c5570b829f885f82ff34ad8d8cfdb247c698738628fde2b1fe597"
+      },
+      "deduplication": {
+        "method": "sha256_exact",
+        "duplicate_of": null
+      },
+      "review": {
+        "content_status": "approved",
+        "license_status": "approved",
+        "safety_status": "approved",
+        "overall_status": "approved",
+        "review_notes": "Reviewed as an original, locally authored educational example. The content is appropriate for the stated subject and the reviewed synthetic pilot scope."
+      }
+    },
+    {
+      "document_id": "pilot-mathematics-01",
+      "source_id": "agron2_original_synthetic_pilot",
+      "source_revision": "837c17eef83e333385be5ac7e8d1c3b81636bd8a",
+      "source_document_id": "pilot-mathematics-01",
+      "source_url": "https://github.com/Njap-png/Agron2.git",
+      "content_sha256": "1e2cc5100e4478d3bb443aac6ee5f81f50b57fbd8a1bcf383056c9c8614bf8c0",
+      "content_bytes": 114,
+      "language": "en",
+      "subjects": [
+        "mathematics"
+      ],
+      "license": {
+        "license_id": "CC0-1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "rights_basis": "Original examples authored specifically for this Agron2 pilot. The project owner authorized dedication of these newly created examples under CC0-1.0 on 2026-11-19. Document and source review remain pending until independently checked.",
+        "attribution_text": null,
+        "review_status": "approved",
+        "review_notes": "CC0-1.0 dedication authorized by the project owner on 2026-11-19 for these newly authored examples. License identifier and URL verified."
+      },
+      "token_count": 0,
+      "split": "train",
+      "processing": {
+        "pipeline_version": "agron2-synthetic-pilot-1",
+        "steps": [
+          "original_example_authoring",
+          "utf8_encoding",
+          "sha256_integrity_recording"
+        ],
+        "processed_sha256": "1e2cc5100e4478d3bb443aac6ee5f81f50b57fbd8a1bcf383056c9c8614bf8c0"
+      },
+      "deduplication": {
+        "method": "sha256_exact",
+        "duplicate_of": null
+      },
+      "review": {
+        "content_status": "approved",
+        "license_status": "approved",
+        "safety_status": "approved",
+        "overall_status": "approved",
+        "review_notes": "Reviewed as an original, locally authored educational example. The content is appropriate for the stated subject and the reviewed synthetic pilot scope."
+      }
+    },
+    {
+      "document_id": "pilot-mathematics-02",
+      "source_id": "agron2_original_synthetic_pilot",
+      "source_revision": "837c17eef83e333385be5ac7e8d1c3b81636bd8a",
+      "source_document_id": "pilot-mathematics-02",
+      "source_url": "https://github.com/Njap-png/Agron2.git",
+      "content_sha256": "35a10b4be475f7737e58cb85be6be9fab9ae2035061ed1c3aad326ae179e15f9",
+      "content_bytes": 94,
+      "language": "en",
+      "subjects": [
+        "mathematics"
+      ],
+      "license": {
+        "license_id": "CC0-1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "rights_basis": "Original examples authored specifically for this Agron2 pilot. The project owner authorized dedication of these newly created examples under CC0-1.0 on 2026-11-19. Document and source review remain pending until independently checked.",
+        "attribution_text": null,
+        "review_status": "approved",
+        "review_notes": "CC0-1.0 dedication authorized by the project owner on 2026-11-19 for these newly authored examples. License identifier and URL verified."
+      },
+      "token_count": 0,
+      "split": "train",
+      "processing": {
+        "pipeline_version": "agron2-synthetic-pilot-1",
+        "steps": [
+          "original_example_authoring",
+          "utf8_encoding",
+          "sha256_integrity_recording"
+        ],
+        "processed_sha256": "35a10b4be475f7737e58cb85be6be9fab9ae2035061ed1c3aad326ae179e15f9"
+      },
+      "deduplication": {
+        "method": "sha256_exact",
+        "duplicate_of": null
+      },
+      "review": {
+        "content_status": "approved",
+        "license_status": "approved",
+        "safety_status": "approved",
+        "overall_status": "approved",
+        "review_notes": "Reviewed as an original, locally authored educational example. The content is appropriate for the stated subject and the reviewed synthetic pilot scope."
+      }
+    },
+    {
+      "document_id": "pilot-mathematics-03",
+      "source_id": "agron2_original_synthetic_pilot",
+      "source_revision": "837c17eef83e333385be5ac7e8d1c3b81636bd8a",
+      "source_document_id": "pilot-mathematics-03",
+      "source_url": "https://github.com/Njap-png/Agron2.git",
+      "content_sha256": "4aeb3bd3757dc4ec9bee00bb803357b4910c7e7b0158abad70e8dcae6cc4ce58",
+      "content_bytes": 125,
+      "language": "en",
+      "subjects": [
+        "mathematics"
+      ],
+      "license": {
+        "license_id": "CC0-1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "rights_basis": "Original examples authored specifically for this Agron2 pilot. The project owner authorized dedication of these newly created examples under CC0-1.0 on 2026-11-19. Document and source review remain pending until independently checked.",
+        "attribution_text": null,
+        "review_status": "approved",
+        "review_notes": "CC0-1.0 dedication authorized by the project owner on 2026-11-19 for these newly authored examples. License identifier and URL verified."
+      },
+      "token_count": 0,
+      "split": "train",
+      "processing": {
+        "pipeline_version": "agron2-synthetic-pilot-1",
+        "steps": [
+          "original_example_authoring",
+          "utf8_encoding",
+          "sha256_integrity_recording"
+        ],
+        "processed_sha256": "01dd4cdb79e39082f9b88e4dff28049ee09a00c3265ec554369bd7ead93877ea"
+      },
+      "deduplication": {
+        "method": "sha256_exact",
+        "duplicate_of": null
+      },
+      "review": {
+        "content_status": "approved",
+        "license_status": "approved",
+        "safety_status": "approved",
+        "overall_status": "approved",
+        "review_notes": "Reviewed as an original, locally authored educational example. The content is appropriate for the stated subject and the reviewed synthetic pilot scope."
+      }
+    },
+    {
+      "document_id": "pilot-mathematics-04",
+      "source_id": "agron2_original_synthetic_pilot",
+      "source_revision": "837c17eef83e333385be5ac7e8d1c3b81636bd8a",
+      "source_document_id": "pilot-mathematics-04",
+      "source_url": "https://github.com/Njap-png/Agron2.git",
+      "content_sha256": "9024ae736506ac19f8920e6e47a78f9713ba82ea472c4299157f3398eeca4c30",
+      "content_bytes": 116,
+      "language": "en",
+      "subjects": [
+        "mathematics"
+      ],
+      "license": {
+        "license_id": "CC0-1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "rights_basis": "Original examples authored specifically for this Agron2 pilot. The project owner authorized dedication of these newly created examples under CC0-1.0 on 2026-11-19. Document and source review remain pending until independently checked.",
+        "attribution_text": null,
+        "review_status": "approved",
+        "review_notes": "CC0-1.0 dedication authorized by the project owner on 2026-11-19 for these newly authored examples. License identifier and URL verified."
+      },
+      "token_count": 0,
+      "split": "train",
+      "processing": {
+        "pipeline_version": "agron2-synthetic-pilot-1",
+        "steps": [
+          "original_example_authoring",
+          "utf8_encoding",
+          "sha256_integrity_recording"
+        ],
+        "processed_sha256": "dd413118b90d74caddb89e3d6e5759ec40be82f417d02df94d6dccc1ae631595"
+      },
+      "deduplication": {
+        "method": "sha256_exact",
+        "duplicate_of": null
+      },
+      "review": {
+        "content_status": "approved",
+        "license_status": "approved",
+        "safety_status": "approved",
+        "overall_status": "approved",
+        "review_notes": "Reviewed as an original, locally authored educational example. The content is appropriate for the stated subject and the reviewed synthetic pilot scope."
+      }
+    },
+    {
+      "document_id": "pilot-mathematics-05",
+      "source_id": "agron2_original_synthetic_pilot",
+      "source_revision": "837c17eef83e333385be5ac7e8d1c3b81636bd8a",
+      "source_document_id": "pilot-mathematics-05",
+      "source_url": "https://github.com/Njap-png/Agron2.git",
+      "content_sha256": "3287e92b3346f623da21ef031ab26b5801081341653aef7c4acac2694602e3b0",
+      "content_bytes": 144,
+      "language": "en",
+      "subjects": [
+        "mathematics"
+      ],
+      "license": {
+        "license_id": "CC0-1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "rights_basis": "Original examples authored specifically for this Agron2 pilot. The project owner authorized dedication of these newly created examples under CC0-1.0 on 2026-11-19. Document and source review remain pending until independently checked.",
+        "attribution_text": null,
+        "review_status": "approved",
+        "review_notes": "CC0-1.0 dedication authorized by the project owner on 2026-11-19 for these newly authored examples. License identifier and URL verified."
+      },
+      "token_count": 0,
+      "split": "train",
+      "processing": {
+        "pipeline_version": "agron2-synthetic-pilot-1",
+        "steps": [
+          "original_example_authoring",
+          "utf8_encoding",
+          "sha256_integrity_recording"
+        ],
+        "processed_sha256": "3287e92b3346f623da21ef031ab26b5801081341653aef7c4acac2694602e3b0"
+      },
+      "deduplication": {
+        "method": "sha256_exact",
+        "duplicate_of": null
+      },
+      "review": {
+        "content_status": "approved",
+        "license_status": "approved",
+        "safety_status": "approved",
+        "overall_status": "approved",
+        "review_notes": "Reviewed as an original, locally authored educational example. The content is appropriate for the stated subject and the reviewed synthetic pilot scope."
+      }
+    },
+    {
+      "document_id": "pilot-mathematics-06",
+      "source_id": "agron2_original_synthetic_pilot",
+      "source_revision": "837c17eef83e333385be5ac7e8d1c3b81636bd8a",
+      "source_document_id": "pilot-mathematics-06",
+      "source_url": "https://github.com/Njap-png/Agron2.git",
+      "content_sha256": "458922a5cd639b991e1801fdb26e990b198ceb40d283e64c5ce9a2c05ab20ea1",
+      "content_bytes": 129,
+      "language": "en",
+      "subjects": [
+        "mathematics"
+      ],
+      "license": {
+        "license_id": "CC0-1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "rights_basis": "Original examples authored specifically for this Agron2 pilot. The project owner authorized dedication of these newly created examples under CC0-1.0 on 2026-11-19. Document and source review remain pending until independently checked.",
+        "attribution_text": null,
+        "review_status": "approved",
+        "review_notes": "CC0-1.0 dedication authorized by the project owner on 2026-11-19 for these newly authored examples. License identifier and URL verified."
+      },
+      "token_count": 0,
+      "split": "train",
+      "processing": {
+        "pipeline_version": "agron2-synthetic-pilot-1",
+        "steps": [
+          "original_example_authoring",
+          "utf8_encoding",
+          "sha256_integrity_recording"
+        ],
+        "processed_sha256": "458922a5cd639b991e1801fdb26e990b198ceb40d283e64c5ce9a2c05ab20ea1"
+      },
+      "deduplication": {
+        "method": "sha256_exact",
+        "duplicate_of": null
+      },
+      "review": {
+        "content_status": "approved",
+        "license_status": "approved",
+        "safety_status": "approved",
+        "overall_status": "approved",
+        "review_notes": "Reviewed as an original, locally authored educational example. The content is appropriate for the stated subject and the reviewed synthetic pilot scope."
+      }
+    },
+    {
+      "document_id": "pilot-mathematics-07",
+      "source_id": "agron2_original_synthetic_pilot",
+      "source_revision": "837c17eef83e333385be5ac7e8d1c3b81636bd8a",
+      "source_document_id": "pilot-mathematics-07",
+      "source_url": "https://github.com/Njap-png/Agron2.git",
+      "content_sha256": "9e8f9da8d2133c08ea4097de232e25430cf8f87c6a5a7d9d9f06f39d1a8548be",
+      "content_bytes": 105,
+      "language": "en",
+      "subjects": [
+        "mathematics"
+      ],
+      "license": {
+        "license_id": "CC0-1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "rights_basis": "Original examples authored specifically for this Agron2 pilot. The project owner authorized dedication of these newly created examples under CC0-1.0 on 2026-11-19. Document and source review remain pending until independently checked.",
+        "attribution_text": null,
+        "review_status": "approved",
+        "review_notes": "CC0-1.0 dedication authorized by the project owner on 2026-11-19 for these newly authored examples. License identifier and URL verified."
+      },
+      "token_count": 0,
+      "split": "train",
+      "processing": {
+        "pipeline_version": "agron2-synthetic-pilot-1",
+        "steps": [
+          "original_example_authoring",
+          "utf8_encoding",
+          "sha256_integrity_recording"
+        ],
+        "processed_sha256": "9e8f9da8d2133c08ea4097de232e25430cf8f87c6a5a7d9d9f06f39d1a8548be"
+      },
+      "deduplication": {
+        "method": "sha256_exact",
+        "duplicate_of": null
+      },
+      "review": {
+        "content_status": "approved",
+        "license_status": "approved",
+        "safety_status": "approved",
+        "overall_status": "approved",
+        "review_notes": "Reviewed as an original, locally authored educational example. The content is appropriate for the stated subject and the reviewed synthetic pilot scope."
+      }
+    },
+    {
+      "document_id": "pilot-mathematics-08",
+      "source_id": "agron2_original_synthetic_pilot",
+      "source_revision": "837c17eef83e333385be5ac7e8d1c3b81636bd8a",
+      "source_document_id": "pilot-mathematics-08",
+      "source_url": "https://github.com/Njap-png/Agron2.git",
+      "content_sha256": "9f74b48812d4a15875d2375893b23fa803c49caad07cd0b62bea33bcce64f966",
+      "content_bytes": 143,
+      "language": "en",
+      "subjects": [
+        "mathematics"
+      ],
+      "license": {
+        "license_id": "CC0-1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "rights_basis": "Original examples authored specifically for this Agron2 pilot. The project owner authorized dedication of these newly created examples under CC0-1.0 on 2026-11-19. Document and source review remain pending until independently checked.",
+        "attribution_text": null,
+        "review_status": "approved",
+        "review_notes": "CC0-1.0 dedication authorized by the project owner on 2026-11-19 for these newly authored examples. License identifier and URL verified."
+      },
+      "token_count": 0,
+      "split": "train",
+      "processing": {
+        "pipeline_version": "agron2-synthetic-pilot-1",
+        "steps": [
+          "original_example_authoring",
+          "utf8_encoding",
+          "sha256_integrity_recording"
+        ],
+        "processed_sha256": "9f74b48812d4a15875d2375893b23fa803c49caad07cd0b62bea33bcce64f966"
+      },
+      "deduplication": {
+        "method": "sha256_exact",
+        "duplicate_of": null
+      },
+      "review": {
+        "content_status": "approved",
+        "license_status": "approved",
+        "safety_status": "approved",
+        "overall_status": "approved",
+        "review_notes": "Reviewed as an original, locally authored educational example. The content is appropriate for the stated subject and the reviewed synthetic pilot scope."
+      }
+    },
+    {
+      "document_id": "pilot-mathematics-09",
+      "source_id": "agron2_original_synthetic_pilot",
+      "source_revision": "837c17eef83e333385be5ac7e8d1c3b81636bd8a",
+      "source_document_id": "pilot-mathematics-09",
+      "source_url": "https://github.com/Njap-png/Agron2.git",
+      "content_sha256": "8a2aadb3636408497326abf26f9402653566879363c6e6de7537cbe7fa3e64be",
+      "content_bytes": 181,
+      "language": "en",
+      "subjects": [
+        "mathematics"
+      ],
+      "license": {
+        "license_id": "CC0-1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "rights_basis": "Original examples authored specifically for this Agron2 pilot. The project owner authorized dedication of these newly created examples under CC0-1.0 on 2026-11-19. Document and source review remain pending until independently checked.",
+        "attribution_text": null,
+        "review_status": "approved",
+        "review_notes": "CC0-1.0 dedication authorized by the project owner on 2026-11-19 for these newly authored examples. License identifier and URL verified."
+      },
+      "token_count": 0,
+      "split": "validation",
+      "processing": {
+        "pipeline_version": "agron2-synthetic-pilot-1",
+        "steps": [
+          "original_example_authoring",
+          "utf8_encoding",
+          "sha256_integrity_recording"
+        ],
+        "processed_sha256": "8a2aadb3636408497326abf26f9402653566879363c6e6de7537cbe7fa3e64be"
+      },
+      "deduplication": {
+        "method": "sha256_exact",
+        "duplicate_of": null
+      },
+      "review": {
+        "content_status": "approved",
+        "license_status": "approved",
+        "safety_status": "approved",
+        "overall_status": "approved",
+        "review_notes": "Reviewed as an original, locally authored educational example. The content is appropriate for the stated subject and the reviewed synthetic pilot scope."
+      }
+    },
+    {
+      "document_id": "pilot-mathematics-10",
+      "source_id": "agron2_original_synthetic_pilot",
+      "source_revision": "837c17eef83e333385be5ac7e8d1c3b81636bd8a",
+      "source_document_id": "pilot-mathematics-10",
+      "source_url": "https://github.com/Njap-png/Agron2.git",
+      "content_sha256": "85c14055f86615ce3f188c1df195d45d0a3375dabbd6b137b80917647492ab7f",
+      "content_bytes": 129,
+      "language": "en",
+      "subjects": [
+        "mathematics"
+      ],
+      "license": {
+        "license_id": "CC0-1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "rights_basis": "Original examples authored specifically for this Agron2 pilot. The project owner authorized dedication of these newly created examples under CC0-1.0 on 2026-11-19. Document and source review remain pending until independently checked.",
+        "attribution_text": null,
+        "review_status": "approved",
+        "review_notes": "CC0-1.0 dedication authorized by the project owner on 2026-11-19 for these newly authored examples. License identifier and URL verified."
+      },
+      "token_count": 0,
+      "split": "test",
+      "processing": {
+        "pipeline_version": "agron2-synthetic-pilot-1",
+        "steps": [
+          "original_example_authoring",
+          "utf8_encoding",
+          "sha256_integrity_recording"
+        ],
+        "processed_sha256": "634d630da98728157feaa8bf6e1b8777047cd929bfa299e333820fac14f9a349"
+      },
+      "deduplication": {
+        "method": "sha256_exact",
+        "duplicate_of": null
+      },
+      "review": {
+        "content_status": "approved",
+        "license_status": "approved",
+        "safety_status": "approved",
+        "overall_status": "approved",
+        "review_notes": "Reviewed as an original, locally authored educational example. The content is appropriate for the stated subject and the reviewed synthetic pilot scope."
+      }
+    },
+    {
+      "document_id": "pilot-python-01",
+      "source_id": "agron2_original_synthetic_pilot",
+      "source_revision": "837c17eef83e333385be5ac7e8d1c3b81636bd8a",
+      "source_document_id": "pilot-python-01",
+      "source_url": "https://github.com/Njap-png/Agron2.git",
+      "content_sha256": "d3b1b69cee9a4ae437464cc7046819890767de48e873cb48199f148bd7d38a15",
+      "content_bytes": 100,
+      "language": "en",
+      "subjects": [
+        "python"
+      ],
+      "license": {
+        "license_id": "CC0-1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "rights_basis": "Original examples authored specifically for this Agron2 pilot. The project owner authorized dedication of these newly created examples under CC0-1.0 on 2026-11-19. Document and source review remain pending until independently checked.",
+        "attribution_text": null,
+        "review_status": "approved",
+        "review_notes": "CC0-1.0 dedication authorized by the project owner on 2026-11-19 for these newly authored examples. License identifier and URL verified."
+      },
+      "token_count": 0,
+      "split": "train",
+      "processing": {
+        "pipeline_version": "agron2-synthetic-pilot-1",
+        "steps": [
+          "original_example_authoring",
+          "utf8_encoding",
+          "sha256_integrity_recording"
+        ],
+        "processed_sha256": "d3b1b69cee9a4ae437464cc7046819890767de48e873cb48199f148bd7d38a15"
+      },
+      "deduplication": {
+        "method": "sha256_exact",
+        "duplicate_of": null
+      },
+      "review": {
+        "content_status": "approved",
+        "license_status": "approved",
+        "safety_status": "approved",
+        "overall_status": "approved",
+        "review_notes": "Reviewed as an original, locally authored educational example. The content is appropriate for the stated subject and the reviewed synthetic pilot scope."
+      }
+    },
+    {
+      "document_id": "pilot-python-02",
+      "source_id": "agron2_original_synthetic_pilot",
+      "source_revision": "837c17eef83e333385be5ac7e8d1c3b81636bd8a",
+      "source_document_id": "pilot-python-02",
+      "source_url": "https://github.com/Njap-png/Agron2.git",
+      "content_sha256": "e08235362b441363466f8da59994907cc1b78666bdcea087f76524943b6939ae",
+      "content_bytes": 148,
+      "language": "en",
+      "subjects": [
+        "python"
+      ],
+      "license": {
+        "license_id": "CC0-1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "rights_basis": "Original examples authored specifically for this Agron2 pilot. The project owner authorized dedication of these newly created examples under CC0-1.0 on 2026-11-19. Document and source review remain pending until independently checked.",
+        "attribution_text": null,
+        "review_status": "approved",
+        "review_notes": "CC0-1.0 dedication authorized by the project owner on 2026-11-19 for these newly authored examples. License identifier and URL verified."
+      },
+      "token_count": 0,
+      "split": "train",
+      "processing": {
+        "pipeline_version": "agron2-synthetic-pilot-1",
+        "steps": [
+          "original_example_authoring",
+          "utf8_encoding",
+          "sha256_integrity_recording"
+        ],
+        "processed_sha256": "e08235362b441363466f8da59994907cc1b78666bdcea087f76524943b6939ae"
+      },
+      "deduplication": {
+        "method": "sha256_exact",
+        "duplicate_of": null
+      },
+      "review": {
+        "content_status": "approved",
+        "license_status": "approved",
+        "safety_status": "approved",
+        "overall_status": "approved",
+        "review_notes": "Reviewed as an original, locally authored educational example. The content is appropriate for the stated subject and the reviewed synthetic pilot scope."
+      }
+    },
+    {
+      "document_id": "pilot-python-03",
+      "source_id": "agron2_original_synthetic_pilot",
+      "source_revision": "837c17eef83e333385be5ac7e8d1c3b81636bd8a",
+      "source_document_id": "pilot-python-03",
+      "source_url": "https://github.com/Njap-png/Agron2.git",
+      "content_sha256": "6011bea32e2a9b7ca27e412361e0e40c1071cd29aa1f4fd461bec5d1c7b37c0c",
+      "content_bytes": 121,
+      "language": "en",
+      "subjects": [
+        "python"
+      ],
+      "license": {
+        "license_id": "CC0-1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "rights_basis": "Original examples authored specifically for this Agron2 pilot. The project owner authorized dedication of these newly created examples under CC0-1.0 on 2026-11-19. Document and source review remain pending until independently checked.",
+        "attribution_text": null,
+        "review_status": "approved",
+        "review_notes": "CC0-1.0 dedication authorized by the project owner on 2026-11-19 for these newly authored examples. License identifier and URL verified."
+      },
+      "token_count": 0,
+      "split": "train",
+      "processing": {
+        "pipeline_version": "agron2-synthetic-pilot-1",
+        "steps": [
+          "original_example_authoring",
+          "utf8_encoding",
+          "sha256_integrity_recording"
+        ],
+        "processed_sha256": "6011bea32e2a9b7ca27e412361e0e40c1071cd29aa1f4fd461bec5d1c7b37c0c"
+      },
+      "deduplication": {
+        "method": "sha256_exact",
+        "duplicate_of": null
+      },
+      "review": {
+        "content_status": "approved",
+        "license_status": "approved",
+        "safety_status": "approved",
+        "overall_status": "approved",
+        "review_notes": "Reviewed as an original, locally authored educational example. The content is appropriate for the stated subject and the reviewed synthetic pilot scope."
+      }
+    },
+    {
+      "document_id": "pilot-python-04",
+      "source_id": "agron2_original_synthetic_pilot",
+      "source_revision": "837c17eef83e333385be5ac7e8d1c3b81636bd8a",
+      "source_document_id": "pilot-python-04",
+      "source_url": "https://github.com/Njap-png/Agron2.git",
+      "content_sha256": "de5dc095069e19491a18411f8062d5c42180c0f91c56ac38312bad367603e37f",
+      "content_bytes": 118,
+      "language": "en",
+      "subjects": [
+        "python"
+      ],
+      "license": {
+        "license_id": "CC0-1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "rights_basis": "Original examples authored specifically for this Agron2 pilot. The project owner authorized dedication of these newly created examples under CC0-1.0 on 2026-11-19. Document and source review remain pending until independently checked.",
+        "attribution_text": null,
+        "review_status": "approved",
+        "review_notes": "CC0-1.0 dedication authorized by the project owner on 2026-11-19 for these newly authored examples. License identifier and URL verified."
+      },
+      "token_count": 0,
+      "split": "train",
+      "processing": {
+        "pipeline_version": "agron2-synthetic-pilot-1",
+        "steps": [
+          "original_example_authoring",
+          "utf8_encoding",
+          "sha256_integrity_recording"
+        ],
+        "processed_sha256": "de5dc095069e19491a18411f8062d5c42180c0f91c56ac38312bad367603e37f"
+      },
+      "deduplication": {
+        "method": "sha256_exact",
+        "duplicate_of": null
+      },
+      "review": {
+        "content_status": "approved",
+        "license_status": "approved",
+        "safety_status": "approved",
+        "overall_status": "approved",
+        "review_notes": "Reviewed as an original, locally authored educational example. The content is appropriate for the stated subject and the reviewed synthetic pilot scope."
+      }
+    },
+    {
+      "document_id": "pilot-python-05",
+      "source_id": "agron2_original_synthetic_pilot",
+      "source_revision": "837c17eef83e333385be5ac7e8d1c3b81636bd8a",
+      "source_document_id": "pilot-python-05",
+      "source_url": "https://github.com/Njap-png/Agron2.git",
+      "content_sha256": "bdb4e07a1304aa144fede6503db83ed31eccc8606c532aff7840acf8a0950b43",
+      "content_bytes": 188,
+      "language": "en",
+      "subjects": [
+        "python"
+      ],
+      "license": {
+        "license_id": "CC0-1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "rights_basis": "Original examples authored specifically for this Agron2 pilot. The project owner authorized dedication of these newly created examples under CC0-1.0 on 2026-11-19. Document and source review remain pending until independently checked.",
+        "attribution_text": null,
+        "review_status": "approved",
+        "review_notes": "CC0-1.0 dedication authorized by the project owner on 2026-11-19 for these newly authored examples. License identifier and URL verified."
+      },
+      "token_count": 0,
+      "split": "train",
+      "processing": {
+        "pipeline_version": "agron2-synthetic-pilot-1",
+        "steps": [
+          "original_example_authoring",
+          "utf8_encoding",
+          "sha256_integrity_recording"
+        ],
+        "processed_sha256": "bdb4e07a1304aa144fede6503db83ed31eccc8606c532aff7840acf8a0950b43"
+      },
+      "deduplication": {
+        "method": "sha256_exact",
+        "duplicate_of": null
+      },
+      "review": {
+        "content_status": "approved",
+        "license_status": "approved",
+        "safety_status": "approved",
+        "overall_status": "approved",
+        "review_notes": "Reviewed as an original, locally authored educational example. The content is appropriate for the stated subject and the reviewed synthetic pilot scope."
+      }
+    },
+    {
+      "document_id": "pilot-python-06",
+      "source_id": "agron2_original_synthetic_pilot",
+      "source_revision": "837c17eef83e333385be5ac7e8d1c3b81636bd8a",
+      "source_document_id": "pilot-python-06",
+      "source_url": "https://github.com/Njap-png/Agron2.git",
+      "content_sha256": "4e56a364ae8f53e46fb6fc8e0c66c9f16141e36d061ce24dfecde06c80c0b3c4",
+      "content_bytes": 134,
+      "language": "en",
+      "subjects": [
+        "python"
+      ],
+      "license": {
+        "license_id": "CC0-1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "rights_basis": "Original examples authored specifically for this Agron2 pilot. The project owner authorized dedication of these newly created examples under CC0-1.0 on 2026-11-19. Document and source review remain pending until independently checked.",
+        "attribution_text": null,
+        "review_status": "approved",
+        "review_notes": "CC0-1.0 dedication authorized by the project owner on 2026-11-19 for these newly authored examples. License identifier and URL verified."
+      },
+      "token_count": 0,
+      "split": "train",
+      "processing": {
+        "pipeline_version": "agron2-synthetic-pilot-1",
+        "steps": [
+          "original_example_authoring",
+          "utf8_encoding",
+          "sha256_integrity_recording"
+        ],
+        "processed_sha256": "4e56a364ae8f53e46fb6fc8e0c66c9f16141e36d061ce24dfecde06c80c0b3c4"
+      },
+      "deduplication": {
+        "method": "sha256_exact",
+        "duplicate_of": null
+      },
+      "review": {
+        "content_status": "approved",
+        "license_status": "approved",
+        "safety_status": "approved",
+        "overall_status": "approved",
+        "review_notes": "Reviewed as an original, locally authored educational example. The content is appropriate for the stated subject and the reviewed synthetic pilot scope."
+      }
+    },
+    {
+      "document_id": "pilot-python-07",
+      "source_id": "agron2_original_synthetic_pilot",
+      "source_revision": "837c17eef83e333385be5ac7e8d1c3b81636bd8a",
+      "source_document_id": "pilot-python-07",
+      "source_url": "https://github.com/Njap-png/Agron2.git",
+      "content_sha256": "d607c29370431b3bb442f2ac6f294bb554631c18070077071c271452ae3391a1",
+      "content_bytes": 219,
+      "language": "en",
+      "subjects": [
+        "python"
+      ],
+      "license": {
+        "license_id": "CC0-1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "rights_basis": "Original examples authored specifically for this Agron2 pilot. The project owner authorized dedication of these newly created examples under CC0-1.0 on 2026-11-19. Document and source review remain pending until independently checked.",
+        "attribution_text": null,
+        "review_status": "approved",
+        "review_notes": "CC0-1.0 dedication authorized by the project owner on 2026-11-19 for these newly authored examples. License identifier and URL verified."
+      },
+      "token_count": 0,
+      "split": "train",
+      "processing": {
+        "pipeline_version": "agron2-synthetic-pilot-1",
+        "steps": [
+          "original_example_authoring",
+          "utf8_encoding",
+          "sha256_integrity_recording"
+        ],
+        "processed_sha256": "d607c29370431b3bb442f2ac6f294bb554631c18070077071c271452ae3391a1"
+      },
+      "deduplication": {
+        "method": "sha256_exact",
+        "duplicate_of": null
+      },
+      "review": {
+        "content_status": "approved",
+        "license_status": "approved",
+        "safety_status": "approved",
+        "overall_status": "approved",
+        "review_notes": "Reviewed as an original, locally authored educational example. The content is appropriate for the stated subject and the reviewed synthetic pilot scope."
+      }
+    },
+    {
+      "document_id": "pilot-python-08",
+      "source_id": "agron2_original_synthetic_pilot",
+      "source_revision": "837c17eef83e333385be5ac7e8d1c3b81636bd8a",
+      "source_document_id": "pilot-python-08",
+      "source_url": "https://github.com/Njap-png/Agron2.git",
+      "content_sha256": "69e2d7a9c5fc02ecd591fd6e236e42406bf7779ea0ba556bd9dd8c44f169c721",
+      "content_bytes": 204,
+      "language": "en",
+      "subjects": [
+        "python"
+      ],
+      "license": {
+        "license_id": "CC0-1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "rights_basis": "Original examples authored specifically for this Agron2 pilot. The project owner authorized dedication of these newly created examples under CC0-1.0 on 2026-11-19. Document and source review remain pending until independently checked.",
+        "attribution_text": null,
+        "review_status": "approved",
+        "review_notes": "CC0-1.0 dedication authorized by the project owner on 2026-11-19 for these newly authored examples. License identifier and URL verified."
+      },
+      "token_count": 0,
+      "split": "train",
+      "processing": {
+        "pipeline_version": "agron2-synthetic-pilot-1",
+        "steps": [
+          "original_example_authoring",
+          "utf8_encoding",
+          "sha256_integrity_recording"
+        ],
+        "processed_sha256": "69e2d7a9c5fc02ecd591fd6e236e42406bf7779ea0ba556bd9dd8c44f169c721"
+      },
+      "deduplication": {
+        "method": "sha256_exact",
+        "duplicate_of": null
+      },
+      "review": {
+        "content_status": "approved",
+        "license_status": "approved",
+        "safety_status": "approved",
+        "overall_status": "approved",
+        "review_notes": "Reviewed as an original, locally authored educational example. The content is appropriate for the stated subject and the reviewed synthetic pilot scope."
+      }
+    },
+    {
+      "document_id": "pilot-python-09",
+      "source_id": "agron2_original_synthetic_pilot",
+      "source_revision": "837c17eef83e333385be5ac7e8d1c3b81636bd8a",
+      "source_document_id": "pilot-python-09",
+      "source_url": "https://github.com/Njap-png/Agron2.git",
+      "content_sha256": "e423e2cd852bd0ef9f2b4b0ab1da4d043e64d83e427e85bc4010851ee9b14925",
+      "content_bytes": 143,
+      "language": "en",
+      "subjects": [
+        "python"
+      ],
+      "license": {
+        "license_id": "CC0-1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "rights_basis": "Original examples authored specifically for this Agron2 pilot. The project owner authorized dedication of these newly created examples under CC0-1.0 on 2026-11-19. Document and source review remain pending until independently checked.",
+        "attribution_text": null,
+        "review_status": "approved",
+        "review_notes": "CC0-1.0 dedication authorized by the project owner on 2026-11-19 for these newly authored examples. License identifier and URL verified."
+      },
+      "token_count": 0,
+      "split": "validation",
+      "processing": {
+        "pipeline_version": "agron2-synthetic-pilot-1",
+        "steps": [
+          "original_example_authoring",
+          "utf8_encoding",
+          "sha256_integrity_recording"
+        ],
+        "processed_sha256": "e423e2cd852bd0ef9f2b4b0ab1da4d043e64d83e427e85bc4010851ee9b14925"
+      },
+      "deduplication": {
+        "method": "sha256_exact",
+        "duplicate_of": null
+      },
+      "review": {
+        "content_status": "approved",
+        "license_status": "approved",
+        "safety_status": "approved",
+        "overall_status": "approved",
+        "review_notes": "Reviewed as an original, locally authored educational example. The content is appropriate for the stated subject and the reviewed synthetic pilot scope."
+      }
+    },
+    {
+      "document_id": "pilot-python-10",
+      "source_id": "agron2_original_synthetic_pilot",
+      "source_revision": "837c17eef83e333385be5ac7e8d1c3b81636bd8a",
+      "source_document_id": "pilot-python-10",
+      "source_url": "https://github.com/Njap-png/Agron2.git",
+      "content_sha256": "c5f94732598b0eac3894f3fa1b6fc833401d8fe1a2d91bd9c0960ce23983d7fa",
+      "content_bytes": 177,
+      "language": "en",
+      "subjects": [
+        "python"
+      ],
+      "license": {
+        "license_id": "CC0-1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "rights_basis": "Original examples authored specifically for this Agron2 pilot. The project owner authorized dedication of these newly created examples under CC0-1.0 on 2026-11-19. Document and source review remain pending until independently checked.",
+        "attribution_text": null,
+        "review_status": "approved",
+        "review_notes": "CC0-1.0 dedication authorized by the project owner on 2026-11-19 for these newly authored examples. License identifier and URL verified."
+      },
+      "token_count": 0,
+      "split": "test",
+      "processing": {
+        "pipeline_version": "agron2-synthetic-pilot-1",
+        "steps": [
+          "original_example_authoring",
+          "utf8_encoding",
+          "sha256_integrity_recording"
+        ],
+        "processed_sha256": "c5f94732598b0eac3894f3fa1b6fc833401d8fe1a2d91bd9c0960ce23983d7fa"
+      },
+      "deduplication": {
+        "method": "sha256_exact",
+        "duplicate_of": null
+      },
+      "review": {
+        "content_status": "approved",
+        "license_status": "approved",
+        "safety_status": "approved",
+        "overall_status": "approved",
+        "review_notes": "Reviewed as an original, locally authored educational example. The content is appropriate for the stated subject and the reviewed synthetic pilot scope."
+      }
+    },
+    {
+      "document_id": "pilot-javascript-01",
+      "source_id": "agron2_original_synthetic_pilot",
+      "source_revision": "837c17eef83e333385be5ac7e8d1c3b81636bd8a",
+      "source_document_id": "pilot-javascript-01",
+      "source_url": "https://github.com/Njap-png/Agron2.git",
+      "content_sha256": "e0387eea703436b3a586628c79a6aca4bf38b9ebbc94211281a9dc58b9f319cb",
+      "content_bytes": 101,
+      "language": "en",
+      "subjects": [
+        "javascript"
+      ],
+      "license": {
+        "license_id": "CC0-1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "rights_basis": "Original examples authored specifically for this Agron2 pilot. The project owner authorized dedication of these newly created examples under CC0-1.0 on 2026-11-19. Document and source review remain pending until independently checked.",
+        "attribution_text": null,
+        "review_status": "approved",
+        "review_notes": "CC0-1.0 dedication authorized by the project owner on 2026-11-19 for these newly authored examples. License identifier and URL verified."
+      },
+      "token_count": 0,
+      "split": "train",
+      "processing": {
+        "pipeline_version": "agron2-synthetic-pilot-1",
+        "steps": [
+          "original_example_authoring",
+          "utf8_encoding",
+          "sha256_integrity_recording"
+        ],
+        "processed_sha256": "e0387eea703436b3a586628c79a6aca4bf38b9ebbc94211281a9dc58b9f319cb"
+      },
+      "deduplication": {
+        "method": "sha256_exact",
+        "duplicate_of": null
+      },
+      "review": {
+        "content_status": "approved",
+        "license_status": "approved",
+        "safety_status": "approved",
+        "overall_status": "approved",
+        "review_notes": "Reviewed as an original, locally authored educational example. The content is appropriate for the stated subject and the reviewed synthetic pilot scope."
+      }
+    },
+    {
+      "document_id": "pilot-javascript-02",
+      "source_id": "agron2_original_synthetic_pilot",
+      "source_revision": "837c17eef83e333385be5ac7e8d1c3b81636bd8a",
+      "source_document_id": "pilot-javascript-02",
+      "source_url": "https://github.com/Njap-png/Agron2.git",
+      "content_sha256": "57d7835f9aedcd728af9445dc05f99efd22a82cad5db593eb60d9f4a7a952cd3",
+      "content_bytes": 102,
+      "language": "en",
+      "subjects": [
+        "javascript"
+      ],
+      "license": {
+        "license_id": "CC0-1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "rights_basis": "Original examples authored specifically for this Agron2 pilot. The project owner authorized dedication of these newly created examples under CC0-1.0 on 2026-11-19. Document and source review remain pending until independently checked.",
+        "attribution_text": null,
+        "review_status": "approved",
+        "review_notes": "CC0-1.0 dedication authorized by the project owner on 2026-11-19 for these newly authored examples. License identifier and URL verified."
+      },
+      "token_count": 0,
+      "split": "train",
+      "processing": {
+        "pipeline_version": "agron2-synthetic-pilot-1",
+        "steps": [
+          "original_example_authoring",
+          "utf8_encoding",
+          "sha256_integrity_recording"
+        ],
+        "processed_sha256": "57d7835f9aedcd728af9445dc05f99efd22a82cad5db593eb60d9f4a7a952cd3"
+      },
+      "deduplication": {
+        "method": "sha256_exact",
+        "duplicate_of": null
+      },
+      "review": {
+        "content_status": "approved",
+        "license_status": "approved",
+        "safety_status": "approved",
+        "overall_status": "approved",
+        "review_notes": "Reviewed as an original, locally authored educational example. The content is appropriate for the stated subject and the reviewed synthetic pilot scope."
+      }
+    },
+    {
+      "document_id": "pilot-javascript-03",
+      "source_id": "agron2_original_synthetic_pilot",
+      "source_revision": "837c17eef83e333385be5ac7e8d1c3b81636bd8a",
+      "source_document_id": "pilot-javascript-03",
+      "source_url": "https://github.com/Njap-png/Agron2.git",
+      "content_sha256": "d6a527e620d417e32cc6a7aa5bfa276d8466cbf73745daefac357620e4e663cb",
+      "content_bytes": 125,
+      "language": "en",
+      "subjects": [
+        "javascript"
+      ],
+      "license": {
+        "license_id": "CC0-1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "rights_basis": "Original examples authored specifically for this Agron2 pilot. The project owner authorized dedication of these newly created examples under CC0-1.0 on 2026-11-19. Document and source review remain pending until independently checked.",
+        "attribution_text": null,
+        "review_status": "approved",
+        "review_notes": "CC0-1.0 dedication authorized by the project owner on 2026-11-19 for these newly authored examples. License identifier and URL verified."
+      },
+      "token_count": 0,
+      "split": "train",
+      "processing": {
+        "pipeline_version": "agron2-synthetic-pilot-1",
+        "steps": [
+          "original_example_authoring",
+          "utf8_encoding",
+          "sha256_integrity_recording"
+        ],
+        "processed_sha256": "d6a527e620d417e32cc6a7aa5bfa276d8466cbf73745daefac357620e4e663cb"
+      },
+      "deduplication": {
+        "method": "sha256_exact",
+        "duplicate_of": null
+      },
+      "review": {
+        "content_status": "approved",
+        "license_status": "approved",
+        "safety_status": "approved",
+        "overall_status": "approved",
+        "review_notes": "Reviewed as an original, locally authored educational example. The content is appropriate for the stated subject and the reviewed synthetic pilot scope."
+      }
+    },
+    {
+      "document_id": "pilot-javascript-04",
+      "source_id": "agron2_original_synthetic_pilot",
+      "source_revision": "837c17eef83e333385be5ac7e8d1c3b81636bd8a",
+      "source_document_id": "pilot-javascript-04",
+      "source_url": "https://github.com/Njap-png/Agron2.git",
+      "content_sha256": "4fe6be55a3ab45fd94da0efc951c8c7f6770c484111d053cd872310f078c5540",
+      "content_bytes": 130,
+      "language": "en",
+      "subjects": [
+        "javascript"
+      ],
+      "license": {
+        "license_id": "CC0-1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "rights_basis": "Original examples authored specifically for this Agron2 pilot. The project owner authorized dedication of these newly created examples under CC0-1.0 on 2026-11-19. Document and source review remain pending until independently checked.",
+        "attribution_text": null,
+        "review_status": "approved",
+        "review_notes": "CC0-1.0 dedication authorized by the project owner on 2026-11-19 for these newly authored examples. License identifier and URL verified."
+      },
+      "token_count": 0,
+      "split": "train",
+      "processing": {
+        "pipeline_version": "agron2-synthetic-pilot-1",
+        "steps": [
+          "original_example_authoring",
+          "utf8_encoding",
+          "sha256_integrity_recording"
+        ],
+        "processed_sha256": "4fe6be55a3ab45fd94da0efc951c8c7f6770c484111d053cd872310f078c5540"
+      },
+      "deduplication": {
+        "method": "sha256_exact",
+        "duplicate_of": null
+      },
+      "review": {
+        "content_status": "approved",
+        "license_status": "approved",
+        "safety_status": "approved",
+        "overall_status": "approved",
+        "review_notes": "Reviewed as an original, locally authored educational example. The content is appropriate for the stated subject and the reviewed synthetic pilot scope."
+      }
+    },
+    {
+      "document_id": "pilot-javascript-05",
+      "source_id": "agron2_original_synthetic_pilot",
+      "source_revision": "837c17eef83e333385be5ac7e8d1c3b81636bd8a",
+      "source_document_id": "pilot-javascript-05",
+      "source_url": "https://github.com/Njap-png/Agron2.git",
+      "content_sha256": "891b9bcbdfa52425d6084a69ed4b6a134f04f9f657f7ccb5779bf6489a5d66a4",
+      "content_bytes": 192,
+      "language": "en",
+      "subjects": [
+        "javascript"
+      ],
+      "license": {
+        "license_id": "CC0-1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "rights_basis": "Original examples authored specifically for this Agron2 pilot. The project owner authorized dedication of these newly created examples under CC0-1.0 on 2026-11-19. Document and source review remain pending until independently checked.",
+        "attribution_text": null,
+        "review_status": "approved",
+        "review_notes": "CC0-1.0 dedication authorized by the project owner on 2026-11-19 for these newly authored examples. License identifier and URL verified."
+      },
+      "token_count": 0,
+      "split": "train",
+      "processing": {
+        "pipeline_version": "agron2-synthetic-pilot-1",
+        "steps": [
+          "original_example_authoring",
+          "utf8_encoding",
+          "sha256_integrity_recording"
+        ],
+        "processed_sha256": "891b9bcbdfa52425d6084a69ed4b6a134f04f9f657f7ccb5779bf6489a5d66a4"
+      },
+      "deduplication": {
+        "method": "sha256_exact",
+        "duplicate_of": null
+      },
+      "review": {
+        "content_status": "approved",
+        "license_status": "approved",
+        "safety_status": "approved",
+        "overall_status": "approved",
+        "review_notes": "Reviewed as an original, locally authored educational example. The content is appropriate for the stated subject and the reviewed synthetic pilot scope."
+      }
+    },
+    {
+      "document_id": "pilot-javascript-06",
+      "source_id": "agron2_original_synthetic_pilot",
+      "source_revision": "837c17eef83e333385be5ac7e8d1c3b81636bd8a",
+      "source_document_id": "pilot-javascript-06",
+      "source_url": "https://github.com/Njap-png/Agron2.git",
+      "content_sha256": "b4ac01f584575def59346d8e7eb9883d0185afe0fad02266bd32e18c2379cd85",
+      "content_bytes": 140,
+      "language": "en",
+      "subjects": [
+        "javascript"
+      ],
+      "license": {
+        "license_id": "CC0-1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "rights_basis": "Original examples authored specifically for this Agron2 pilot. The project owner authorized dedication of these newly created examples under CC0-1.0 on 2026-11-19. Document and source review remain pending until independently checked.",
+        "attribution_text": null,
+        "review_status": "approved",
+        "review_notes": "CC0-1.0 dedication authorized by the project owner on 2026-11-19 for these newly authored examples. License identifier and URL verified."
+      },
+      "token_count": 0,
+      "split": "train",
+      "processing": {
+        "pipeline_version": "agron2-synthetic-pilot-1",
+        "steps": [
+          "original_example_authoring",
+          "utf8_encoding",
+          "sha256_integrity_recording"
+        ],
+        "processed_sha256": "b4ac01f584575def59346d8e7eb9883d0185afe0fad02266bd32e18c2379cd85"
+      },
+      "deduplication": {
+        "method": "sha256_exact",
+        "duplicate_of": null
+      },
+      "review": {
+        "content_status": "approved",
+        "license_status": "approved",
+        "safety_status": "approved",
+        "overall_status": "approved",
+        "review_notes": "Reviewed as an original, locally authored educational example. The content is appropriate for the stated subject and the reviewed synthetic pilot scope."
+      }
+    },
+    {
+      "document_id": "pilot-javascript-07",
+      "source_id": "agron2_original_synthetic_pilot",
+      "source_revision": "837c17eef83e333385be5ac7e8d1c3b81636bd8a",
+      "source_document_id": "pilot-javascript-07",
+      "source_url": "https://github.com/Njap-png/Agron2.git",
+      "content_sha256": "c7770b601d28cbdc22b4614a2acc836ebe89cce75ebce7c3caefe7187adb7fb4",
+      "content_bytes": 225,
+      "language": "en",
+      "subjects": [
+        "javascript"
+      ],
+      "license": {
+        "license_id": "CC0-1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "rights_basis": "Original examples authored specifically for this Agron2 pilot. The project owner authorized dedication of these newly created examples under CC0-1.0 on 2026-11-19. Document and source review remain pending until independently checked.",
+        "attribution_text": null,
+        "review_status": "approved",
+        "review_notes": "CC0-1.0 dedication authorized by the project owner on 2026-11-19 for these newly authored examples. License identifier and URL verified."
+      },
+      "token_count": 0,
+      "split": "train",
+      "processing": {
+        "pipeline_version": "agron2-synthetic-pilot-1",
+        "steps": [
+          "original_example_authoring",
+          "utf8_encoding",
+          "sha256_integrity_recording"
+        ],
+        "processed_sha256": "c7770b601d28cbdc22b4614a2acc836ebe89cce75ebce7c3caefe7187adb7fb4"
+      },
+      "deduplication": {
+        "method": "sha256_exact",
+        "duplicate_of": null
+      },
+      "review": {
+        "content_status": "approved",
+        "license_status": "approved",
+        "safety_status": "approved",
+        "overall_status": "approved",
+        "review_notes": "Reviewed as an original, locally authored educational example. The content is appropriate for the stated subject and the reviewed synthetic pilot scope."
+      }
+    },
+    {
+      "document_id": "pilot-javascript-08",
+      "source_id": "agron2_original_synthetic_pilot",
+      "source_revision": "837c17eef83e333385be5ac7e8d1c3b81636bd8a",
+      "source_document_id": "pilot-javascript-08",
+      "source_url": "https://github.com/Njap-png/Agron2.git",
+      "content_sha256": "8a7c12b462bbd314afa58a40b377a0316ac885f2b58fe1205988108f6568936e",
+      "content_bytes": 113,
+      "language": "en",
+      "subjects": [
+        "javascript"
+      ],
+      "license": {
+        "license_id": "CC0-1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "rights_basis": "Original examples authored specifically for this Agron2 pilot. The project owner authorized dedication of these newly created examples under CC0-1.0 on 2026-11-19. Document and source review remain pending until independently checked.",
+        "attribution_text": null,
+        "review_status": "approved",
+        "review_notes": "CC0-1.0 dedication authorized by the project owner on 2026-11-19 for these newly authored examples. License identifier and URL verified."
+      },
+      "token_count": 0,
+      "split": "train",
+      "processing": {
+        "pipeline_version": "agron2-synthetic-pilot-1",
+        "steps": [
+          "original_example_authoring",
+          "utf8_encoding",
+          "sha256_integrity_recording"
+        ],
+        "processed_sha256": "8a7c12b462bbd314afa58a40b377a0316ac885f2b58fe1205988108f6568936e"
+      },
+      "deduplication": {
+        "method": "sha256_exact",
+        "duplicate_of": null
+      },
+      "review": {
+        "content_status": "approved",
+        "license_status": "approved",
+        "safety_status": "approved",
+        "overall_status": "approved",
+        "review_notes": "Reviewed as an original, locally authored educational example. The content is appropriate for the stated subject and the reviewed synthetic pilot scope."
+      }
+    },
+    {
+      "document_id": "pilot-javascript-09",
+      "source_id": "agron2_original_synthetic_pilot",
+      "source_revision": "837c17eef83e333385be5ac7e8d1c3b81636bd8a",
+      "source_document_id": "pilot-javascript-09",
+      "source_url": "https://github.com/Njap-png/Agron2.git",
+      "content_sha256": "091b9aa2551acb0e57e1504664e59b0c714976084709a5984e24e8dbbe6de857",
+      "content_bytes": 170,
+      "language": "en",
+      "subjects": [
+        "javascript"
+      ],
+      "license": {
+        "license_id": "CC0-1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "rights_basis": "Original examples authored specifically for this Agron2 pilot. The project owner authorized dedication of these newly created examples under CC0-1.0 on 2026-11-19. Document and source review remain pending until independently checked.",
+        "attribution_text": null,
+        "review_status": "approved",
+        "review_notes": "CC0-1.0 dedication authorized by the project owner on 2026-11-19 for these newly authored examples. License identifier and URL verified."
+      },
+      "token_count": 0,
+      "split": "validation",
+      "processing": {
+        "pipeline_version": "agron2-synthetic-pilot-1",
+        "steps": [
+          "original_example_authoring",
+          "utf8_encoding",
+          "sha256_integrity_recording"
+        ],
+        "processed_sha256": "091b9aa2551acb0e57e1504664e59b0c714976084709a5984e24e8dbbe6de857"
+      },
+      "deduplication": {
+        "method": "sha256_exact",
+        "duplicate_of": null
+      },
+      "review": {
+        "content_status": "approved",
+        "license_status": "approved",
+        "safety_status": "approved",
+        "overall_status": "approved",
+        "review_notes": "Reviewed as an original, locally authored educational example. The content is appropriate for the stated subject and the reviewed synthetic pilot scope."
+      }
+    },
+    {
+      "document_id": "pilot-javascript-10",
+      "source_id": "agron2_original_synthetic_pilot",
+      "source_revision": "837c17eef83e333385be5ac7e8d1c3b81636bd8a",
+      "source_document_id": "pilot-javascript-10",
+      "source_url": "https://github.com/Njap-png/Agron2.git",
+      "content_sha256": "3fc90f9459f0b316c567643860a60f65d9f977bb57a1ef2753009039a53718b3",
+      "content_bytes": 165,
+      "language": "en",
+      "subjects": [
+        "javascript"
+      ],
+      "license": {
+        "license_id": "CC0-1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "rights_basis": "Original examples authored specifically for this Agron2 pilot. The project owner authorized dedication of these newly created examples under CC0-1.0 on 2026-11-19. Document and source review remain pending until independently checked.",
+        "attribution_text": null,
+        "review_status": "approved",
+        "review_notes": "CC0-1.0 dedication authorized by the project owner on 2026-11-19 for these newly authored examples. License identifier and URL verified."
+      },
+      "token_count": 0,
+      "split": "test",
+      "processing": {
+        "pipeline_version": "agron2-synthetic-pilot-1",
+        "steps": [
+          "original_example_authoring",
+          "utf8_encoding",
+          "sha256_integrity_recording"
+        ],
+        "processed_sha256": "3fc90f9459f0b316c567643860a60f65d9f977bb57a1ef2753009039a53718b3"
+      },
+      "deduplication": {
+        "method": "sha256_exact",
+        "duplicate_of": null
+      },
+      "review": {
+        "content_status": "approved",
+        "license_status": "approved",
+        "safety_status": "approved",
+        "overall_status": "approved",
+        "review_notes": "Reviewed as an original, locally authored educational example. The content is appropriate for the stated subject and the reviewed synthetic pilot scope."
+      }
+    },
+    {
+      "document_id": "pilot-cybersecurity-01",
+      "source_id": "agron2_original_synthetic_pilot",
+      "source_revision": "837c17eef83e333385be5ac7e8d1c3b81636bd8a",
+      "source_document_id": "pilot-cybersecurity-01",
+      "source_url": "https://github.com/Njap-png/Agron2.git",
+      "content_sha256": "b1edb06e2cf7d81dbb69403631740003522a72f84257ef8c8fe75e4dfb570114",
+      "content_bytes": 219,
+      "language": "en",
+      "subjects": [
+        "cybersecurity"
+      ],
+      "license": {
+        "license_id": "CC0-1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "rights_basis": "Original examples authored specifically for this Agron2 pilot. The project owner authorized dedication of these newly created examples under CC0-1.0 on 2026-11-19. Document and source review remain pending until independently checked.",
+        "attribution_text": null,
+        "review_status": "approved",
+        "review_notes": "CC0-1.0 dedication authorized by the project owner on 2026-11-19 for these newly authored examples. License identifier and URL verified."
+      },
+      "token_count": 0,
+      "split": "train",
+      "processing": {
+        "pipeline_version": "agron2-synthetic-pilot-1",
+        "steps": [
+          "original_example_authoring",
+          "utf8_encoding",
+          "sha256_integrity_recording"
+        ],
+        "processed_sha256": "b1edb06e2cf7d81dbb69403631740003522a72f84257ef8c8fe75e4dfb570114"
+      },
+      "deduplication": {
+        "method": "sha256_exact",
+        "duplicate_of": null
+      },
+      "review": {
+        "content_status": "approved",
+        "license_status": "approved",
+        "safety_status": "approved",
+        "overall_status": "approved",
+        "review_notes": "Reviewed as an original, locally authored educational example. The content is appropriate for the stated subject and the reviewed synthetic pilot scope."
+      }
+    },
+    {
+      "document_id": "pilot-cybersecurity-02",
+      "source_id": "agron2_original_synthetic_pilot",
+      "source_revision": "837c17eef83e333385be5ac7e8d1c3b81636bd8a",
+      "source_document_id": "pilot-cybersecurity-02",
+      "source_url": "https://github.com/Njap-png/Agron2.git",
+      "content_sha256": "def9f80d16f49bc21be4b45699ca72112ddccb1df5c7e45d36d75fadc0efd27e",
+      "content_bytes": 243,
+      "language": "en",
+      "subjects": [
+        "cybersecurity"
+      ],
+      "license": {
+        "license_id": "CC0-1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "rights_basis": "Original examples authored specifically for this Agron2 pilot. The project owner authorized dedication of these newly created examples under CC0-1.0 on 2026-11-19. Document and source review remain pending until independently checked.",
+        "attribution_text": null,
+        "review_status": "approved",
+        "review_notes": "CC0-1.0 dedication authorized by the project owner on 2026-11-19 for these newly authored examples. License identifier and URL verified."
+      },
+      "token_count": 0,
+      "split": "train",
+      "processing": {
+        "pipeline_version": "agron2-synthetic-pilot-1",
+        "steps": [
+          "original_example_authoring",
+          "utf8_encoding",
+          "sha256_integrity_recording"
+        ],
+        "processed_sha256": "def9f80d16f49bc21be4b45699ca72112ddccb1df5c7e45d36d75fadc0efd27e"
+      },
+      "deduplication": {
+        "method": "sha256_exact",
+        "duplicate_of": null
+      },
+      "review": {
+        "content_status": "approved",
+        "license_status": "approved",
+        "safety_status": "approved",
+        "overall_status": "approved",
+        "review_notes": "Reviewed as an original, locally authored educational example. The content is appropriate for the stated subject and the reviewed synthetic pilot scope."
+      }
+    },
+    {
+      "document_id": "pilot-cybersecurity-03",
+      "source_id": "agron2_original_synthetic_pilot",
+      "source_revision": "837c17eef83e333385be5ac7e8d1c3b81636bd8a",
+      "source_document_id": "pilot-cybersecurity-03",
+      "source_url": "https://github.com/Njap-png/Agron2.git",
+      "content_sha256": "03b8c50941bf05ec23c37871e19203343ae135955d48e3f9ac939164917a0fb8",
+      "content_bytes": 211,
+      "language": "en",
+      "subjects": [
+        "cybersecurity"
+      ],
+      "license": {
+        "license_id": "CC0-1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "rights_basis": "Original examples authored specifically for this Agron2 pilot. The project owner authorized dedication of these newly created examples under CC0-1.0 on 2026-11-19. Document and source review remain pending until independently checked.",
+        "attribution_text": null,
+        "review_status": "approved",
+        "review_notes": "CC0-1.0 dedication authorized by the project owner on 2026-11-19 for these newly authored examples. License identifier and URL verified."
+      },
+      "token_count": 0,
+      "split": "train",
+      "processing": {
+        "pipeline_version": "agron2-synthetic-pilot-1",
+        "steps": [
+          "original_example_authoring",
+          "utf8_encoding",
+          "sha256_integrity_recording"
+        ],
+        "processed_sha256": "03b8c50941bf05ec23c37871e19203343ae135955d48e3f9ac939164917a0fb8"
+      },
+      "deduplication": {
+        "method": "sha256_exact",
+        "duplicate_of": null
+      },
+      "review": {
+        "content_status": "approved",
+        "license_status": "approved",
+        "safety_status": "approved",
+        "overall_status": "approved",
+        "review_notes": "Reviewed as an original, locally authored educational example. The content is appropriate for the stated subject and the reviewed synthetic pilot scope."
+      }
+    },
+    {
+      "document_id": "pilot-cybersecurity-04",
+      "source_id": "agron2_original_synthetic_pilot",
+      "source_revision": "837c17eef83e333385be5ac7e8d1c3b81636bd8a",
+      "source_document_id": "pilot-cybersecurity-04",
+      "source_url": "https://github.com/Njap-png/Agron2.git",
+      "content_sha256": "e4de328857b8a93b40ab80a456ea6c6643b8277f11f785d36f35ed09e5d50b5f",
+      "content_bytes": 225,
+      "language": "en",
+      "subjects": [
+        "cybersecurity"
+      ],
+      "license": {
+        "license_id": "CC0-1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "rights_basis": "Original examples authored specifically for this Agron2 pilot. The project owner authorized dedication of these newly created examples under CC0-1.0 on 2026-11-19. Document and source review remain pending until independently checked.",
+        "attribution_text": null,
+        "review_status": "approved",
+        "review_notes": "CC0-1.0 dedication authorized by the project owner on 2026-11-19 for these newly authored examples. License identifier and URL verified."
+      },
+      "token_count": 0,
+      "split": "train",
+      "processing": {
+        "pipeline_version": "agron2-synthetic-pilot-1",
+        "steps": [
+          "original_example_authoring",
+          "utf8_encoding",
+          "sha256_integrity_recording"
+        ],
+        "processed_sha256": "e4de328857b8a93b40ab80a456ea6c6643b8277f11f785d36f35ed09e5d50b5f"
+      },
+      "deduplication": {
+        "method": "sha256_exact",
+        "duplicate_of": null
+      },
+      "review": {
+        "content_status": "approved",
+        "license_status": "approved",
+        "safety_status": "approved",
+        "overall_status": "approved",
+        "review_notes": "Reviewed as an original, locally authored educational example. The content is appropriate for the stated subject and the reviewed synthetic pilot scope."
+      }
+    },
+    {
+      "document_id": "pilot-cybersecurity-05",
+      "source_id": "agron2_original_synthetic_pilot",
+      "source_revision": "837c17eef83e333385be5ac7e8d1c3b81636bd8a",
+      "source_document_id": "pilot-cybersecurity-05",
+      "source_url": "https://github.com/Njap-png/Agron2.git",
+      "content_sha256": "c1f6834777e60472f20d3d9ce97fc9446a0f46486d9ce3b4a51a0ba48106fcee",
+      "content_bytes": 228,
+      "language": "en",
+      "subjects": [
+        "cybersecurity"
+      ],
+      "license": {
+        "license_id": "CC0-1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "rights_basis": "Original examples authored specifically for this Agron2 pilot. The project owner authorized dedication of these newly created examples under CC0-1.0 on 2026-11-19. Document and source review remain pending until independently checked.",
+        "attribution_text": null,
+        "review_status": "approved",
+        "review_notes": "CC0-1.0 dedication authorized by the project owner on 2026-11-19 for these newly authored examples. License identifier and URL verified."
+      },
+      "token_count": 0,
+      "split": "train",
+      "processing": {
+        "pipeline_version": "agron2-synthetic-pilot-1",
+        "steps": [
+          "original_example_authoring",
+          "utf8_encoding",
+          "sha256_integrity_recording"
+        ],
+        "processed_sha256": "c1f6834777e60472f20d3d9ce97fc9446a0f46486d9ce3b4a51a0ba48106fcee"
+      },
+      "deduplication": {
+        "method": "sha256_exact",
+        "duplicate_of": null
+      },
+      "review": {
+        "content_status": "approved",
+        "license_status": "approved",
+        "safety_status": "approved",
+        "overall_status": "approved",
+        "review_notes": "Reviewed as an original, locally authored educational example. The content is appropriate for the stated subject and the reviewed synthetic pilot scope."
+      }
+    },
+    {
+      "document_id": "pilot-cybersecurity-06",
+      "source_id": "agron2_original_synthetic_pilot",
+      "source_revision": "837c17eef83e333385be5ac7e8d1c3b81636bd8a",
+      "source_document_id": "pilot-cybersecurity-06",
+      "source_url": "https://github.com/Njap-png/Agron2.git",
+      "content_sha256": "20cee17e02f574755e26a3d9a41568cd7866c259e065f58576b4ce46c810b8db",
+      "content_bytes": 220,
+      "language": "en",
+      "subjects": [
+        "cybersecurity"
+      ],
+      "license": {
+        "license_id": "CC0-1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "rights_basis": "Original examples authored specifically for this Agron2 pilot. The project owner authorized dedication of these newly created examples under CC0-1.0 on 2026-11-19. Document and source review remain pending until independently checked.",
+        "attribution_text": null,
+        "review_status": "approved",
+        "review_notes": "CC0-1.0 dedication authorized by the project owner on 2026-11-19 for these newly authored examples. License identifier and URL verified."
+      },
+      "token_count": 0,
+      "split": "train",
+      "processing": {
+        "pipeline_version": "agron2-synthetic-pilot-1",
+        "steps": [
+          "original_example_authoring",
+          "utf8_encoding",
+          "sha256_integrity_recording"
+        ],
+        "processed_sha256": "20cee17e02f574755e26a3d9a41568cd7866c259e065f58576b4ce46c810b8db"
+      },
+      "deduplication": {
+        "method": "sha256_exact",
+        "duplicate_of": null
+      },
+      "review": {
+        "content_status": "approved",
+        "license_status": "approved",
+        "safety_status": "approved",
+        "overall_status": "approved",
+        "review_notes": "Reviewed as an original, locally authored educational example. The content is appropriate for the stated subject and the reviewed synthetic pilot scope."
+      }
+    },
+    {
+      "document_id": "pilot-cybersecurity-07",
+      "source_id": "agron2_original_synthetic_pilot",
+      "source_revision": "837c17eef83e333385be5ac7e8d1c3b81636bd8a",
+      "source_document_id": "pilot-cybersecurity-07",
+      "source_url": "https://github.com/Njap-png/Agron2.git",
+      "content_sha256": "f0512411baa8b13e8bf4099b8306131f17852f1fb6faf16d225a8a072048d0fb",
+      "content_bytes": 206,
+      "language": "en",
+      "subjects": [
+        "cybersecurity"
+      ],
+      "license": {
+        "license_id": "CC0-1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "rights_basis": "Original examples authored specifically for this Agron2 pilot. The project owner authorized dedication of these newly created examples under CC0-1.0 on 2026-11-19. Document and source review remain pending until independently checked.",
+        "attribution_text": null,
+        "review_status": "approved",
+        "review_notes": "CC0-1.0 dedication authorized by the project owner on 2026-11-19 for these newly authored examples. License identifier and URL verified."
+      },
+      "token_count": 0,
+      "split": "train",
+      "processing": {
+        "pipeline_version": "agron2-synthetic-pilot-1",
+        "steps": [
+          "original_example_authoring",
+          "utf8_encoding",
+          "sha256_integrity_recording"
+        ],
+        "processed_sha256": "f0512411baa8b13e8bf4099b8306131f17852f1fb6faf16d225a8a072048d0fb"
+      },
+      "deduplication": {
+        "method": "sha256_exact",
+        "duplicate_of": null
+      },
+      "review": {
+        "content_status": "approved",
+        "license_status": "approved",
+        "safety_status": "approved",
+        "overall_status": "approved",
+        "review_notes": "Reviewed as an original, locally authored educational example. The content is appropriate for the stated subject and the reviewed synthetic pilot scope."
+      }
+    },
+    {
+      "document_id": "pilot-cybersecurity-08",
+      "source_id": "agron2_original_synthetic_pilot",
+      "source_revision": "837c17eef83e333385be5ac7e8d1c3b81636bd8a",
+      "source_document_id": "pilot-cybersecurity-08",
+      "source_url": "https://github.com/Njap-png/Agron2.git",
+      "content_sha256": "54a31d3fe1aa88842cad279704167c34443fb9339acc98cbd72a8c3e5e3ec471",
+      "content_bytes": 297,
+      "language": "en",
+      "subjects": [
+        "cybersecurity"
+      ],
+      "license": {
+        "license_id": "CC0-1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "rights_basis": "Original examples authored specifically for this Agron2 pilot. The project owner authorized dedication of these newly created examples under CC0-1.0 on 2026-11-19. Document and source review remain pending until independently checked.",
+        "attribution_text": null,
+        "review_status": "approved",
+        "review_notes": "CC0-1.0 dedication authorized by the project owner on 2026-11-19 for these newly authored examples. License identifier and URL verified."
+      },
+      "token_count": 0,
+      "split": "train",
+      "processing": {
+        "pipeline_version": "agron2-synthetic-pilot-1",
+        "steps": [
+          "original_example_authoring",
+          "utf8_encoding",
+          "sha256_integrity_recording"
+        ],
+        "processed_sha256": "54a31d3fe1aa88842cad279704167c34443fb9339acc98cbd72a8c3e5e3ec471"
+      },
+      "deduplication": {
+        "method": "sha256_exact",
+        "duplicate_of": null
+      },
+      "review": {
+        "content_status": "approved",
+        "license_status": "approved",
+        "safety_status": "approved",
+        "overall_status": "approved",
+        "review_notes": "Reviewed as an original, locally authored educational example. The content is appropriate for the stated subject and the reviewed synthetic pilot scope."
+      }
+    },
+    {
+      "document_id": "pilot-cybersecurity-09",
+      "source_id": "agron2_original_synthetic_pilot",
+      "source_revision": "837c17eef83e333385be5ac7e8d1c3b81636bd8a",
+      "source_document_id": "pilot-cybersecurity-09",
+      "source_url": "https://github.com/Njap-png/Agron2.git",
+      "content_sha256": "e7ea050a8d7d0188831eba127c7f8bfe7af6c0dd86fa92620c06f7a4be188249",
+      "content_bytes": 250,
+      "language": "en",
+      "subjects": [
+        "cybersecurity"
+      ],
+      "license": {
+        "license_id": "CC0-1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "rights_basis": "Original examples authored specifically for this Agron2 pilot. The project owner authorized dedication of these newly created examples under CC0-1.0 on 2026-11-19. Document and source review remain pending until independently checked.",
+        "attribution_text": null,
+        "review_status": "approved",
+        "review_notes": "CC0-1.0 dedication authorized by the project owner on 2026-11-19 for these newly authored examples. License identifier and URL verified."
+      },
+      "token_count": 0,
+      "split": "validation",
+      "processing": {
+        "pipeline_version": "agron2-synthetic-pilot-1",
+        "steps": [
+          "original_example_authoring",
+          "utf8_encoding",
+          "sha256_integrity_recording"
+        ],
+        "processed_sha256": "e7ea050a8d7d0188831eba127c7f8bfe7af6c0dd86fa92620c06f7a4be188249"
+      },
+      "deduplication": {
+        "method": "sha256_exact",
+        "duplicate_of": null
+      },
+      "review": {
+        "content_status": "approved",
+        "license_status": "approved",
+        "safety_status": "approved",
+        "overall_status": "approved",
+        "review_notes": "Reviewed as an original, locally authored educational example. The content is appropriate for the stated subject and the reviewed synthetic pilot scope."
+      }
+    },
+    {
+      "document_id": "pilot-cybersecurity-10",
+      "source_id": "agron2_original_synthetic_pilot",
+      "source_revision": "837c17eef83e333385be5ac7e8d1c3b81636bd8a",
+      "source_document_id": "pilot-cybersecurity-10",
+      "source_url": "https://github.com/Njap-png/Agron2.git",
+      "content_sha256": "aa615bf8f572c8c45c58a35c120c94bf9a2149e3caab9920415aab9dbb36277d",
+      "content_bytes": 263,
+      "language": "en",
+      "subjects": [
+        "cybersecurity"
+      ],
+      "license": {
+        "license_id": "CC0-1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "rights_basis": "Original examples authored specifically for this Agron2 pilot. The project owner authorized dedication of these newly created examples under CC0-1.0 on 2026-11-19. Document and source review remain pending until independently checked.",
+        "attribution_text": null,
+        "review_status": "approved",
+        "review_notes": "CC0-1.0 dedication authorized by the project owner on 2026-11-19 for these newly authored examples. License identifier and URL verified."
+      },
+      "token_count": 0,
+      "split": "test",
+      "processing": {
+        "pipeline_version": "agron2-synthetic-pilot-1",
+        "steps": [
+          "original_example_authoring",
+          "utf8_encoding",
+          "sha256_integrity_recording"
+        ],
+        "processed_sha256": "aa615bf8f572c8c45c58a35c120c94bf9a2149e3caab9920415aab9dbb36277d"
+      },
+      "deduplication": {
+        "method": "sha256_exact",
+        "duplicate_of": null
+      },
+      "review": {
+        "content_status": "approved",
+        "license_status": "approved",
+        "safety_status": "approved",
+        "overall_status": "approved",
+        "review_notes": "Reviewed as an original, locally authored educational example. The content is appropriate for the stated subject and the reviewed synthetic pilot scope."
+      }
+    },
+    {
+      "document_id": "pilot-physics-01",
+      "source_id": "agron2_original_synthetic_pilot",
+      "source_revision": "837c17eef83e333385be5ac7e8d1c3b81636bd8a",
+      "source_document_id": "pilot-physics-01",
+      "source_url": "https://github.com/Njap-png/Agron2.git",
+      "content_sha256": "1153b404266fa2deb29246e93c4eb9dea5e9da2c64f55fdd0e4518d6a261083d",
+      "content_bytes": 162,
+      "language": "en",
+      "subjects": [
+        "physics"
+      ],
+      "license": {
+        "license_id": "CC0-1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "rights_basis": "Original examples authored specifically for this Agron2 pilot. The project owner authorized dedication of these newly created examples under CC0-1.0 on 2026-11-19. Document and source review remain pending until independently checked.",
+        "attribution_text": null,
+        "review_status": "approved",
+        "review_notes": "CC0-1.0 dedication authorized by the project owner on 2026-11-19 for these newly authored examples. License identifier and URL verified."
+      },
+      "token_count": 0,
+      "split": "train",
+      "processing": {
+        "pipeline_version": "agron2-synthetic-pilot-1",
+        "steps": [
+          "original_example_authoring",
+          "utf8_encoding",
+          "sha256_integrity_recording"
+        ],
+        "processed_sha256": "1153b404266fa2deb29246e93c4eb9dea5e9da2c64f55fdd0e4518d6a261083d"
+      },
+      "deduplication": {
+        "method": "sha256_exact",
+        "duplicate_of": null
+      },
+      "review": {
+        "content_status": "approved",
+        "license_status": "approved",
+        "safety_status": "approved",
+        "overall_status": "approved",
+        "review_notes": "Reviewed as an original, locally authored educational example. The content is appropriate for the stated subject and the reviewed synthetic pilot scope."
+      }
+    },
+    {
+      "document_id": "pilot-physics-02",
+      "source_id": "agron2_original_synthetic_pilot",
+      "source_revision": "837c17eef83e333385be5ac7e8d1c3b81636bd8a",
+      "source_document_id": "pilot-physics-02",
+      "source_url": "https://github.com/Njap-png/Agron2.git",
+      "content_sha256": "60d532358d33c7bf41651d0433968f1c1b9bbecf774e6f5bdcdb2ae3c3525b95",
+      "content_bytes": 162,
+      "language": "en",
+      "subjects": [
+        "physics"
+      ],
+      "license": {
+        "license_id": "CC0-1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "rights_basis": "Original examples authored specifically for this Agron2 pilot. The project owner authorized dedication of these newly created examples under CC0-1.0 on 2026-11-19. Document and source review remain pending until independently checked.",
+        "attribution_text": null,
+        "review_status": "approved",
+        "review_notes": "CC0-1.0 dedication authorized by the project owner on 2026-11-19 for these newly authored examples. License identifier and URL verified."
+      },
+      "token_count": 0,
+      "split": "train",
+      "processing": {
+        "pipeline_version": "agron2-synthetic-pilot-1",
+        "steps": [
+          "original_example_authoring",
+          "utf8_encoding",
+          "sha256_integrity_recording"
+        ],
+        "processed_sha256": "60d532358d33c7bf41651d0433968f1c1b9bbecf774e6f5bdcdb2ae3c3525b95"
+      },
+      "deduplication": {
+        "method": "sha256_exact",
+        "duplicate_of": null
+      },
+      "review": {
+        "content_status": "approved",
+        "license_status": "approved",
+        "safety_status": "approved",
+        "overall_status": "approved",
+        "review_notes": "Reviewed as an original, locally authored educational example. The content is appropriate for the stated subject and the reviewed synthetic pilot scope."
+      }
+    },
+    {
+      "document_id": "pilot-physics-03",
+      "source_id": "agron2_original_synthetic_pilot",
+      "source_revision": "837c17eef83e333385be5ac7e8d1c3b81636bd8a",
+      "source_document_id": "pilot-physics-03",
+      "source_url": "https://github.com/Njap-png/Agron2.git",
+      "content_sha256": "d13f7818bed3f1a20d76840a84c1af3597c6e177accce6debffe60514872b6a4",
+      "content_bytes": 164,
+      "language": "en",
+      "subjects": [
+        "physics"
+      ],
+      "license": {
+        "license_id": "CC0-1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "rights_basis": "Original examples authored specifically for this Agron2 pilot. The project owner authorized dedication of these newly created examples under CC0-1.0 on 2026-11-19. Document and source review remain pending until independently checked.",
+        "attribution_text": null,
+        "review_status": "approved",
+        "review_notes": "CC0-1.0 dedication authorized by the project owner on 2026-11-19 for these newly authored examples. License identifier and URL verified."
+      },
+      "token_count": 0,
+      "split": "train",
+      "processing": {
+        "pipeline_version": "agron2-synthetic-pilot-1",
+        "steps": [
+          "original_example_authoring",
+          "utf8_encoding",
+          "sha256_integrity_recording"
+        ],
+        "processed_sha256": "d13f7818bed3f1a20d76840a84c1af3597c6e177accce6debffe60514872b6a4"
+      },
+      "deduplication": {
+        "method": "sha256_exact",
+        "duplicate_of": null
+      },
+      "review": {
+        "content_status": "approved",
+        "license_status": "approved",
+        "safety_status": "approved",
+        "overall_status": "approved",
+        "review_notes": "Reviewed as an original, locally authored educational example. The content is appropriate for the stated subject and the reviewed synthetic pilot scope."
+      }
+    },
+    {
+      "document_id": "pilot-physics-04",
+      "source_id": "agron2_original_synthetic_pilot",
+      "source_revision": "837c17eef83e333385be5ac7e8d1c3b81636bd8a",
+      "source_document_id": "pilot-physics-04",
+      "source_url": "https://github.com/Njap-png/Agron2.git",
+      "content_sha256": "5df1260f27c5da17fdc8bfa7b0b5736ee0932a3ac5f03213f7dac6b905097de1",
+      "content_bytes": 144,
+      "language": "en",
+      "subjects": [
+        "physics"
+      ],
+      "license": {
+        "license_id": "CC0-1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "rights_basis": "Original examples authored specifically for this Agron2 pilot. The project owner authorized dedication of these newly created examples under CC0-1.0 on 2026-11-19. Document and source review remain pending until independently checked.",
+        "attribution_text": null,
+        "review_status": "approved",
+        "review_notes": "CC0-1.0 dedication authorized by the project owner on 2026-11-19 for these newly authored examples. License identifier and URL verified."
+      },
+      "token_count": 0,
+      "split": "train",
+      "processing": {
+        "pipeline_version": "agron2-synthetic-pilot-1",
+        "steps": [
+          "original_example_authoring",
+          "utf8_encoding",
+          "sha256_integrity_recording"
+        ],
+        "processed_sha256": "a542af8243b926529cf29c1f6240a11239bd32cf1d045848b4b0d1f2ca474325"
+      },
+      "deduplication": {
+        "method": "sha256_exact",
+        "duplicate_of": null
+      },
+      "review": {
+        "content_status": "approved",
+        "license_status": "approved",
+        "safety_status": "approved",
+        "overall_status": "approved",
+        "review_notes": "Reviewed as an original, locally authored educational example. The content is appropriate for the stated subject and the reviewed synthetic pilot scope."
+      }
+    },
+    {
+      "document_id": "pilot-physics-05",
+      "source_id": "agron2_original_synthetic_pilot",
+      "source_revision": "837c17eef83e333385be5ac7e8d1c3b81636bd8a",
+      "source_document_id": "pilot-physics-05",
+      "source_url": "https://github.com/Njap-png/Agron2.git",
+      "content_sha256": "0e2be24fe3dd4de642cc7ed9236b2a7df7f639cbc097d2d603b298dd33fbca8e",
+      "content_bytes": 223,
+      "language": "en",
+      "subjects": [
+        "physics"
+      ],
+      "license": {
+        "license_id": "CC0-1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "rights_basis": "Original examples authored specifically for this Agron2 pilot. The project owner authorized dedication of these newly created examples under CC0-1.0 on 2026-11-19. Document and source review remain pending until independently checked.",
+        "attribution_text": null,
+        "review_status": "approved",
+        "review_notes": "CC0-1.0 dedication authorized by the project owner on 2026-11-19 for these newly authored examples. License identifier and URL verified."
+      },
+      "token_count": 0,
+      "split": "train",
+      "processing": {
+        "pipeline_version": "agron2-synthetic-pilot-1",
+        "steps": [
+          "original_example_authoring",
+          "utf8_encoding",
+          "sha256_integrity_recording"
+        ],
+        "processed_sha256": "0e2be24fe3dd4de642cc7ed9236b2a7df7f639cbc097d2d603b298dd33fbca8e"
+      },
+      "deduplication": {
+        "method": "sha256_exact",
+        "duplicate_of": null
+      },
+      "review": {
+        "content_status": "approved",
+        "license_status": "approved",
+        "safety_status": "approved",
+        "overall_status": "approved",
+        "review_notes": "Reviewed as an original, locally authored educational example. The content is appropriate for the stated subject and the reviewed synthetic pilot scope."
+      }
+    },
+    {
+      "document_id": "pilot-physics-06",
+      "source_id": "agron2_original_synthetic_pilot",
+      "source_revision": "837c17eef83e333385be5ac7e8d1c3b81636bd8a",
+      "source_document_id": "pilot-physics-06",
+      "source_url": "https://github.com/Njap-png/Agron2.git",
+      "content_sha256": "673ef0c6627ec0a59146e55a2ce01a49519ddbde935c4353b1cfae667cf7baa3",
+      "content_bytes": 213,
+      "language": "en",
+      "subjects": [
+        "physics"
+      ],
+      "license": {
+        "license_id": "CC0-1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "rights_basis": "Original examples authored specifically for this Agron2 pilot. The project owner authorized dedication of these newly created examples under CC0-1.0 on 2026-11-19. Document and source review remain pending until independently checked.",
+        "attribution_text": null,
+        "review_status": "approved",
+        "review_notes": "CC0-1.0 dedication authorized by the project owner on 2026-11-19 for these newly authored examples. License identifier and URL verified."
+      },
+      "token_count": 0,
+      "split": "train",
+      "processing": {
+        "pipeline_version": "agron2-synthetic-pilot-1",
+        "steps": [
+          "original_example_authoring",
+          "utf8_encoding",
+          "sha256_integrity_recording"
+        ],
+        "processed_sha256": "673ef0c6627ec0a59146e55a2ce01a49519ddbde935c4353b1cfae667cf7baa3"
+      },
+      "deduplication": {
+        "method": "sha256_exact",
+        "duplicate_of": null
+      },
+      "review": {
+        "content_status": "approved",
+        "license_status": "approved",
+        "safety_status": "approved",
+        "overall_status": "approved",
+        "review_notes": "Reviewed as an original, locally authored educational example. The content is appropriate for the stated subject and the reviewed synthetic pilot scope."
+      }
+    },
+    {
+      "document_id": "pilot-physics-07",
+      "source_id": "agron2_original_synthetic_pilot",
+      "source_revision": "837c17eef83e333385be5ac7e8d1c3b81636bd8a",
+      "source_document_id": "pilot-physics-07",
+      "source_url": "https://github.com/Njap-png/Agron2.git",
+      "content_sha256": "2e80591d3e1dbb409316236c91940cb39b2c718a232d740ad8b2fa02128bfea0",
+      "content_bytes": 175,
+      "language": "en",
+      "subjects": [
+        "physics"
+      ],
+      "license": {
+        "license_id": "CC0-1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "rights_basis": "Original examples authored specifically for this Agron2 pilot. The project owner authorized dedication of these newly created examples under CC0-1.0 on 2026-11-19. Document and source review remain pending until independently checked.",
+        "attribution_text": null,
+        "review_status": "approved",
+        "review_notes": "CC0-1.0 dedication authorized by the project owner on 2026-11-19 for these newly authored examples. License identifier and URL verified."
+      },
+      "token_count": 0,
+      "split": "train",
+      "processing": {
+        "pipeline_version": "agron2-synthetic-pilot-1",
+        "steps": [
+          "original_example_authoring",
+          "utf8_encoding",
+          "sha256_integrity_recording"
+        ],
+        "processed_sha256": "0eb31d340af3291ebb222973e290843fe228fbce128f0e67f50aaae91dfa3057"
+      },
+      "deduplication": {
+        "method": "sha256_exact",
+        "duplicate_of": null
+      },
+      "review": {
+        "content_status": "approved",
+        "license_status": "approved",
+        "safety_status": "approved",
+        "overall_status": "approved",
+        "review_notes": "Reviewed as an original, locally authored educational example. The content is appropriate for the stated subject and the reviewed synthetic pilot scope."
+      }
+    },
+    {
+      "document_id": "pilot-physics-08",
+      "source_id": "agron2_original_synthetic_pilot",
+      "source_revision": "837c17eef83e333385be5ac7e8d1c3b81636bd8a",
+      "source_document_id": "pilot-physics-08",
+      "source_url": "https://github.com/Njap-png/Agron2.git",
+      "content_sha256": "b9add93a67036a3e3030ad81c84176174a35deba2c433f347992d0d4315e7fd7",
+      "content_bytes": 240,
+      "language": "en",
+      "subjects": [
+        "physics"
+      ],
+      "license": {
+        "license_id": "CC0-1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "rights_basis": "Original examples authored specifically for this Agron2 pilot. The project owner authorized dedication of these newly created examples under CC0-1.0 on 2026-11-19. Document and source review remain pending until independently checked.",
+        "attribution_text": null,
+        "review_status": "approved",
+        "review_notes": "CC0-1.0 dedication authorized by the project owner on 2026-11-19 for these newly authored examples. License identifier and URL verified."
+      },
+      "token_count": 0,
+      "split": "train",
+      "processing": {
+        "pipeline_version": "agron2-synthetic-pilot-1",
+        "steps": [
+          "original_example_authoring",
+          "utf8_encoding",
+          "sha256_integrity_recording"
+        ],
+        "processed_sha256": "b9add93a67036a3e3030ad81c84176174a35deba2c433f347992d0d4315e7fd7"
+      },
+      "deduplication": {
+        "method": "sha256_exact",
+        "duplicate_of": null
+      },
+      "review": {
+        "content_status": "approved",
+        "license_status": "approved",
+        "safety_status": "approved",
+        "overall_status": "approved",
+        "review_notes": "Reviewed as an original, locally authored educational example. The content is appropriate for the stated subject and the reviewed synthetic pilot scope."
+      }
+    },
+    {
+      "document_id": "pilot-physics-09",
+      "source_id": "agron2_original_synthetic_pilot",
+      "source_revision": "837c17eef83e333385be5ac7e8d1c3b81636bd8a",
+      "source_document_id": "pilot-physics-09",
+      "source_url": "https://github.com/Njap-png/Agron2.git",
+      "content_sha256": "939bfcc7d642b537ef23056f56b67ab88e29a808c3228f7242e2583aa14965ac",
+      "content_bytes": 171,
+      "language": "en",
+      "subjects": [
+        "physics"
+      ],
+      "license": {
+        "license_id": "CC0-1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "rights_basis": "Original examples authored specifically for this Agron2 pilot. The project owner authorized dedication of these newly created examples under CC0-1.0 on 2026-11-19. Document and source review remain pending until independently checked.",
+        "attribution_text": null,
+        "review_status": "approved",
+        "review_notes": "CC0-1.0 dedication authorized by the project owner on 2026-11-19 for these newly authored examples. License identifier and URL verified."
+      },
+      "token_count": 0,
+      "split": "validation",
+      "processing": {
+        "pipeline_version": "agron2-synthetic-pilot-1",
+        "steps": [
+          "original_example_authoring",
+          "utf8_encoding",
+          "sha256_integrity_recording"
+        ],
+        "processed_sha256": "939bfcc7d642b537ef23056f56b67ab88e29a808c3228f7242e2583aa14965ac"
+      },
+      "deduplication": {
+        "method": "sha256_exact",
+        "duplicate_of": null
+      },
+      "review": {
+        "content_status": "approved",
+        "license_status": "approved",
+        "safety_status": "approved",
+        "overall_status": "approved",
+        "review_notes": "Reviewed as an original, locally authored educational example. The content is appropriate for the stated subject and the reviewed synthetic pilot scope."
+      }
+    },
+    {
+      "document_id": "pilot-physics-10",
+      "source_id": "agron2_original_synthetic_pilot",
+      "source_revision": "837c17eef83e333385be5ac7e8d1c3b81636bd8a",
+      "source_document_id": "pilot-physics-10",
+      "source_url": "https://github.com/Njap-png/Agron2.git",
+      "content_sha256": "44a91507eb9b544e8b261f53870081e85bc8809da0b18f46d341da9520073adc",
+      "content_bytes": 207,
+      "language": "en",
+      "subjects": [
+        "physics"
+      ],
+      "license": {
+        "license_id": "CC0-1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "rights_basis": "Original examples authored specifically for this Agron2 pilot. The project owner authorized dedication of these newly created examples under CC0-1.0 on 2026-11-19. Document and source review remain pending until independently checked.",
+        "attribution_text": null,
+        "review_status": "approved",
+        "review_notes": "CC0-1.0 dedication authorized by the project owner on 2026-11-19 for these newly authored examples. License identifier and URL verified."
+      },
+      "token_count": 0,
+      "split": "test",
+      "processing": {
+        "pipeline_version": "agron2-synthetic-pilot-1",
+        "steps": [
+          "original_example_authoring",
+          "utf8_encoding",
+          "sha256_integrity_recording"
+        ],
+        "processed_sha256": "44a91507eb9b544e8b261f53870081e85bc8809da0b18f46d341da9520073adc"
+      },
+      "deduplication": {
+        "method": "sha256_exact",
+        "duplicate_of": null
+      },
+      "review": {
+        "content_status": "approved",
+        "license_status": "approved",
+        "safety_status": "approved",
+        "overall_status": "approved",
+        "review_notes": "Reviewed as an original, locally authored educational example. The content is appropriate for the stated subject and the reviewed synthetic pilot scope."
+      }
+    }
+  ]
+}

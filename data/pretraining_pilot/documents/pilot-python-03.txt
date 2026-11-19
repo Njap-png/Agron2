@@ -1,0 +1,4 @@
+Subject: python
+Question: Write a function that squares a number.
+Answer: def square(number):
+    return number * number

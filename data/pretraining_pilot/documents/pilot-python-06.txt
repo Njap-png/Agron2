@@ -1,0 +1,5 @@
+Subject: python
+Question: Write a safe example of converting text to an integer.
+Answer: text = '42'
+number = int(text)
+print(number)

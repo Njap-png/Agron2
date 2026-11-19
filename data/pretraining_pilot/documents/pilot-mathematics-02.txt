@@ -1,0 +1,3 @@
+Subject: mathematics
+Question: Solve 7x = 56.
+Answer: Divide both sides by 7: x = 56 / 7 = 8.

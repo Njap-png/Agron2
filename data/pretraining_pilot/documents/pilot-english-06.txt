@@ -1,0 +1,3 @@
+Subject: english
+Question: Correct this sentence: She go to school every day.
+Answer: The corrected sentence is: She goes to school every day. We add -es to the verb because the subject is she.

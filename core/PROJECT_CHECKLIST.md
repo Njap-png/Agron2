@@ -113,6 +113,7 @@ Evaluation coverage includes English conversation, instruction-following, mathem
 - [x] Calculate and record parameter count.
 - [x] Implement text tokenization and decoding.
 - [x] Implement text generation.
+- [x] Implement interactive chat interface.
 - [x] Test CPU inference.
 - [x] Test GPU inference.
 - [x] Evaluate basic instruction-following.
@@ -133,7 +134,7 @@ Evaluation coverage includes English conversation, instruction-following, mathem
 - [x] Download and verify 10 defensive cybersecurity examples (Heimdall v1.1).
 - [x] Download and verify 10 science and physics examples (PhysGym).
 - [x] Implement initial dataset structural validation and quality reporting.
-- [ ] Implement pretraining.
+- [x] Implement pretraining.
 - [ ] Implement fine-tuning.
 - [ ] Implement training evaluation.
 - [x] Implement checkpoint saving.

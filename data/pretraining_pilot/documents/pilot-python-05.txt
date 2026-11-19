@@ -1,0 +1,3 @@
+Subject: python
+Question: Explain what a dictionary stores.
+Answer: A dictionary stores key-value pairs. For example, person = {'name': 'Ada'} stores the value 'Ada' under the key 'name'.

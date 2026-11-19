@@ -1,0 +1,3 @@
+Subject: cybersecurity
+Question: What is a security log?
+Answer: A security log records events such as authentication attempts, access changes, and system alerts. Analysts use logs to investigate activity.

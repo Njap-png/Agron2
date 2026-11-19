@@ -1,0 +1,3 @@
+Subject: cybersecurity
+Question: Explain the purpose of a firewall.
+Answer: A firewall enforces network traffic rules. It can allow or block connections according to configured addresses, ports, protocols, and policies.

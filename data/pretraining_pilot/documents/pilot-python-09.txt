@@ -1,0 +1,3 @@
+Subject: python
+Question: Write a list comprehension for the squares from zero to four.
+Answer: squares = [number ** 2 for number in range(5)]

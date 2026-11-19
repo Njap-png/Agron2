@@ -1,0 +1,4 @@
+Subject: python
+Question: How do you read a UTF-8 text file safely?
+Answer: Use a context manager: with open('notes.txt', 'r', encoding='utf-8') as file:
+    text = file.read()

@@ -1,0 +1,3 @@
+Subject: cybersecurity
+Question: Why should software receive security updates?
+Answer: Updates can fix known vulnerabilities. Applying trusted updates reduces exposure to attacks that exploit outdated software.

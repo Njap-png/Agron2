@@ -1,0 +1,3 @@
+Subject: javascript
+Question: How do you get the length of an array?
+Answer: Use the length property: const count = items.length;

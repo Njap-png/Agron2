@@ -1,0 +1,3 @@
+Subject: python
+Question: Explain the purpose of a Python class.
+Answer: A class defines a type of object. It groups related data and methods so that objects can represent entities with shared behaviour.

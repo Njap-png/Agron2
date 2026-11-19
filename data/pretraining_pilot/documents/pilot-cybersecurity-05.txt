@@ -1,0 +1,3 @@
+Subject: cybersecurity
+Question: What should an analyst do with a suspicious attachment?
+Answer: Do not open it on a normal workstation. Follow the organisation's reporting and analysis procedure and preserve relevant evidence.

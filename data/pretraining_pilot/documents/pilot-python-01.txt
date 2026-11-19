@@ -1,0 +1,3 @@
+Subject: python
+Question: Write Python code that prints Hello, Agron.
+Answer: print('Hello, Agron')

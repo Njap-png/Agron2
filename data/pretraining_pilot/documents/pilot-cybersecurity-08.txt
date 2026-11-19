@@ -1,0 +1,3 @@
+Subject: cybersecurity
+Question: Why are password hashes used instead of storing plain-text passwords?
+Answer: A properly designed password-hashing system stores a one-way derived value rather than the original password. Unique salts and suitable password-hashing algorithms help resist cracking.

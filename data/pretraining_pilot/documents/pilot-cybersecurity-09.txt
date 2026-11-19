@@ -1,0 +1,3 @@
+Subject: cybersecurity
+Question: What is responsible vulnerability disclosure?
+Answer: It is the process of reporting a vulnerability to the responsible organisation privately, allowing time for investigation and remediation before wider disclosure.

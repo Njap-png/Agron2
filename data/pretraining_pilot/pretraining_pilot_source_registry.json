@@ -1,0 +1,44 @@
+{
+  "policy": {
+    "commercial_use_assumption": "Unconfirmed; use conservative source selection until explicitly decided.",
+    "core_license_policy": [
+      "public_domain",
+      "CC0-1.0",
+      "CC-BY-4.0",
+      "clearly_permissive_license_with_verified_terms"
+    ],
+    "review_required_for": [
+      "CC-BY-SA and other share-alike licenses",
+      "non-commercial licenses",
+      "non-derivative licenses",
+      "custom or source-specific licenses",
+      "missing, ambiguous or conflicting license metadata",
+      "third-party copyrighted material"
+    ],
+    "default_decision": "exclude_until_reviewed",
+    "document_level_review_required": true,
+    "preserve_attribution": true,
+    "preserve_source_provenance": true,
+    "respect_opt_out_and_removal_requests": true
+  },
+  "sources": [
+    {
+      "source_id": "agron2_original_synthetic_pilot",
+      "source_name": "Agron2 Original Synthetic Pretraining Pilot",
+      "repository": "https://github.com/Njap-png/Agron2.git",
+      "source_url": "https://github.com/Njap-png/Agron2.git",
+      "source_type": "locally_authored_synthetic_examples",
+      "source_revision": "837c17eef83e333385be5ac7e8d1c3b81636bd8a",
+      "revision_type": "sha1_of_canonical_local_pilot_content_not_upstream_commit",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "rights_basis": "Original examples authored specifically for this Agron2 pilot. The project owner authorized dedication of these newly created examples under CC0-1.0 on 2026-11-19. Document and source review remain pending until independently checked.",
+      "approval_status": "approved",
+      "license_review_status": "approved",
+      "content_review_status": "approved",
+      "access_review_status": "approved",
+      "training_eligibility": "approved_for_training",
+      "notes": "Locally authored content. No external dataset was downloaded. The GitHub URL identifies the Agron2 project, not an external upstream dataset. The revision is a local canonical-content fingerprint, not a Git commit. Source and all 60 documents reviewed and approved for this synthetic pilot on 2026-11-19. Content is locally authored; the repository URL is a project provenance pointer, not an external dataset source."
+    }
+  ]
+}

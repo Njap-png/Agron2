@@ -1,0 +1,3 @@
+Subject: english
+Question: Explain the difference between a question and a statement.
+Answer: A question asks for information and usually ends with a question mark. A statement gives information and usually ends with a full stop.

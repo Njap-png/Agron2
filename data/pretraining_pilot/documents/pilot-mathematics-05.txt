@@ -1,0 +1,3 @@
+Subject: mathematics
+Question: Find the area of a rectangle with length 8 and width 5.
+Answer: Area = length ? width = 8 ? 5 = 40 square units.

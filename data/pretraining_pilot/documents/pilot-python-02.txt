@@ -1,0 +1,3 @@
+Subject: python
+Question: How do you find the length of a Python list?
+Answer: Use len(): values = [2, 4, 6]; count = len(values). The result is 3.

@@ -1,0 +1,3 @@
+Subject: cybersecurity
+Question: What is multi-factor authentication?
+Answer: Multi-factor authentication requires evidence from at least two different factor categories, such as something you know and something you possess.

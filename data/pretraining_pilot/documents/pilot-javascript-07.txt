@@ -1,0 +1,3 @@
+Subject: javascript
+Question: How can you safely parse JSON text?
+Answer: Use JSON.parse inside a try block because invalid JSON throws an error: try { const data = JSON.parse(text); } catch (error) { console.error(error); }

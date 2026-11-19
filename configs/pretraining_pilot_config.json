@@ -1,0 +1,29 @@
+{
+  "training": {
+    "seed": 42,
+    "epochs": 2,
+    "batch_size": 2,
+    "gradient_accumulation_steps": 2,
+    "learning_rate": 0.0003,
+    "weight_decay": 0.01,
+    "gradient_clip": 1.0,
+    "max_length": 512,
+    "scheduler": "cosine",
+    "warmup_fraction": 0.1,
+    "mixed_precision": "none",
+    "checkpoint_interval_optimizer_steps": 100
+  },
+  "paths": {
+    "model_config": "configs/model_config.json",
+    "initial_checkpoint_dir": "checkpoints/agron2/pretraining_pilot_initialization",
+    "manifest": "data\\pretraining_pilot\\pretraining_pilot_manifest.json",
+    "registry": "data\\pretraining_pilot\\pretraining_pilot_source_registry.json",
+    "documents_dir": "data\\pretraining_pilot\\documents",
+    "tokenizer_path": "data/processed_expanded/agron_tokenizer.json",
+    "tokenizer_metadata_path": "data/processed_expanded/tokenizer_metadata.json",
+    "checkpoint_dir": "checkpoints\\agron2\\pretraining_pilot"
+  },
+  "validation": {
+    "batch_size": 2
+  }
+}

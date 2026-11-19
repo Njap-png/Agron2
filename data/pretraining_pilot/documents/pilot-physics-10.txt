@@ -1,0 +1,3 @@
+Subject: physics
+Question: Explain conservation of energy.
+Answer: Energy cannot be created or destroyed in an isolated system. It can be transferred between objects or transformed from one form to another.

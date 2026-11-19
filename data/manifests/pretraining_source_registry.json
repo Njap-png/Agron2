@@ -179,6 +179,262 @@
       ],
       "acquisition_status": "not_started",
       "approval_status": "candidate"
+    },
+    {
+      "source_id": "alpaca_cleaned",
+      "name": "Alpaca Cleaned",
+      "version": "historical acquisition revision unknown",
+      "official_url": "https://huggingface.co/datasets/yahma/alpaca-cleaned",
+      "dataset_card_url": "https://huggingface.co/datasets/yahma/alpaca-cleaned",
+      "source_repository": "yahma/alpaca-cleaned",
+      "subjects": [
+        "english",
+        "instruction_following"
+      ],
+      "access_method": "Previously acquired dataset; see acquisition manifest",
+      "license_model": "CC-BY-NC-4.0 declared by dataset card; conflicting CC-BY-4.0 metadata",
+      "declared_license_ids": [
+        "CC-BY-4.0",
+        "CC-BY-NC-4.0"
+      ],
+      "license_review_status": "rejected",
+      "content_review_status": "pending_review",
+      "access_review_status": "pending_review",
+      "attribution_required": "Dataset card identifies CC-BY-NC-4.0; separate rights-holder permission would be needed for commercial use",
+      "special_conditions": [
+        "Provenance review decision is excluded",
+        "Do not include in a training corpus unless a later documented review changes the decision",
+        "Apache-2.0 applies to repository code, not the dataset contents",
+        "Historical acquisition revision is unknown"
+      ],
+      "acquisition_status": "completed",
+      "approval_status": "rejected",
+      "training_eligibility": "excluded",
+      "review_decision": "overall_approval_status=excluded; training_eligibility=excluded",
+      "acquisition_manifest": "data/manifests/alpaca_cleaned.json",
+      "provenance_review": "data/manifests/alpaca_cleaned_provenance_review.json",
+      "historical_source_revision": null,
+      "local_raw_file_bytes": 755135,
+      "local_raw_file_sha256": "ed8b1cf7cf8fee1ae3b1d257a299d86cc4a6ad9236c705e626fcac33cc88c637"
+    },
+    {
+      "source_id": "gsm8k",
+      "name": "GSM8K",
+      "version": "main/train; historical acquisition revision not proven",
+      "official_url": "https://huggingface.co/datasets/openai/gsm8k",
+      "dataset_card_url": "https://huggingface.co/datasets/openai/gsm8k",
+      "source_repository": "openai/gsm8k",
+      "subjects": [
+        "mathematics"
+      ],
+      "access_method": "Hugging Face dataset repository; train split",
+      "license_model": "MIT; license terms verified, document-level review still required",
+      "declared_license_ids": [
+        "MIT"
+      ],
+      "license_review_status": "approved",
+      "content_review_status": "pending_review",
+      "access_review_status": "pending_review",
+      "attribution_required": "Preserve MIT license notice and applicable attribution",
+      "special_conditions": [
+        "Pinned reference revision is 740312add88f781978c0658806c59bc2815b9866",
+        "Upstream file main/train-00000-of-00001.parquet has SHA256 ea82612ea9582142387730c793eb67d3b12849002bc0b7fa6f8efafa7351419d",
+        "Local raw file exactly regenerates from the pinned snapshot",
+        "Historical downloader did not pin the revision; do not claim the original acquisition revision is independently proven",
+        "Document-level content and license review remains required"
+      ],
+      "acquisition_status": "completed",
+      "approval_status": "candidate",
+      "training_eligibility": "held_pending_content_and_document_review",
+      "review_decision": "overall status candidate; training eligibility hold",
+      "acquisition_manifest": "data/manifests/gsm8k.json",
+      "provenance_review": "data/manifests/gsm8k_provenance_review.json",
+      "historical_source_revision": null,
+      "verified_reference_revision": "740312add88f781978c0658806c59bc2815b9866",
+      "upstream_file": "main/train-00000-of-00001.parquet",
+      "upstream_file_sha256": "ea82612ea9582142387730c793eb67d3b12849002bc0b7fa6f8efafa7351419d",
+      "local_raw_file_bytes": 539155,
+      "local_raw_file_sha256": "631549a6d197300937ec5d47804b7321f3b02dfd52bf9fa54ff0289e4f836535"
+    },
+    {
+      "source_id": "nan_do_python",
+      "name": "Nan-Do Python Code Search Net",
+      "version": "historical acquisition revision unknown",
+      "official_url": "https://huggingface.co/datasets/Nan-Do/code-search-net-python",
+      "dataset_card_url": "https://huggingface.co/datasets/Nan-Do/code-search-net-python",
+      "source_repository": "Nan-Do/instructional_code-search-net-python",
+      "source_dataset": "Nan-Do/code-search-net-python",
+      "subjects": [
+        "python",
+        "programming"
+      ],
+      "access_method": "Hugging Face dataset repository; acquired parquet-derived records",
+      "license_model": "Apache-2.0 declared; underlying CodeSearchNet repository licenses and attribution mapping unresolved",
+      "declared_license_ids": [
+        "Apache-2.0"
+      ],
+      "license_review_status": "pending_review",
+      "content_review_status": "pending_review",
+      "access_review_status": "pending_review",
+      "attribution_required": "Resolve underlying repository licenses and attribution before training",
+      "special_conditions": [
+        "Observed revision 98ba5e1cd9f9603eb9860e9409deaffd34829530 is not proven to be the historical acquisition revision",
+        "Historical acquisition revision is unknown",
+        "Upstream parquet: data/train-00000-of-00001-a9aba9cddbadc4a1.parquet",
+        "Local raw file SHA256 e43b8b86d546c7bda437a5912db9d4142a60901b3330791da3882619530f6899",
+        "Upstream parquet hash and record-level identifiers were not preserved",
+        "Underlying CodeSearchNet source repository license mapping and _licenses.pkl attribution were not verified"
+      ],
+      "acquisition_status": "completed",
+      "approval_status": "candidate",
+      "training_eligibility": "held_pending_provenance_and_license_review",
+      "review_decision": "partial; training approval false",
+      "acquisition_manifest": "data/manifests/nan_do_python.json",
+      "provenance_review": "data/manifests/nan_do_python_provenance_review.json",
+      "historical_source_revision": null,
+      "observed_revision_not_historical_proof": "98ba5e1cd9f9603eb9860e9409deaffd34829530",
+      "upstream_file": "data/train-00000-of-00001-a9aba9cddbadc4a1.parquet",
+      "local_raw_file_bytes": 1077573,
+      "local_raw_file_sha256": "e43b8b86d546c7bda437a5912db9d4142a60901b3330791da3882619530f6899"
+    },
+    {
+      "source_id": "nan_do_javascript",
+      "name": "Nan-Do JavaScript Code Search Net",
+      "version": "historical acquisition revision unknown",
+      "official_url": "https://huggingface.co/datasets/Nan-Do/code-search-net-javascript",
+      "dataset_card_url": "https://huggingface.co/datasets/Nan-Do/code-search-net-javascript",
+      "source_repository": "Nan-Do/instructional_code-search-net-javacript",
+      "source_dataset": "Nan-Do/code-search-net-javascript",
+      "subjects": [
+        "javascript",
+        "programming"
+      ],
+      "access_method": "Hugging Face dataset repository; acquired parquet-derived records",
+      "license_model": "Apache-2.0 declared; underlying CodeSearchNet repository licenses and attribution mapping unresolved",
+      "declared_license_ids": [
+        "Apache-2.0"
+      ],
+      "license_review_status": "pending_review",
+      "content_review_status": "pending_review",
+      "access_review_status": "pending_review",
+      "attribution_required": "Resolve underlying repository licenses and attribution before training",
+      "special_conditions": [
+        "Observed revision fd5c7162245201239cb44863334ef01ca9457a6d is not proven to be the historical acquisition revision",
+        "Historical acquisition revision is unknown",
+        "Upstream parquet: data/train-00000-of-00001-5a48b8ed1d8c234e.parquet",
+        "Local raw file SHA256 1c75b00a48479bad169c7303a6d23d43c96bb267a1713fabd6d3cc958e563c03",
+        "Upstream parquet hash and record-level identifiers were not preserved",
+        "Underlying CodeSearchNet source repository license mapping and attribution were not verified"
+      ],
+      "acquisition_status": "completed",
+      "approval_status": "candidate",
+      "training_eligibility": "held_pending_provenance_and_license_review",
+      "review_decision": "partial; training approval false",
+      "acquisition_manifest": "data/manifests/nan_do_javascript.json",
+      "provenance_review": "data/manifests/nan_do_javascript_provenance_review.json",
+      "historical_source_revision": null,
+      "observed_revision_not_historical_proof": "fd5c7162245201239cb44863334ef01ca9457a6d",
+      "upstream_file": "data/train-00000-of-00001-5a48b8ed1d8c234e.parquet",
+      "local_raw_file_bytes": 974098,
+      "local_raw_file_sha256": "1c75b00a48479bad169c7303a6d23d43c96bb267a1713fabd6d3cc958e563c03"
+    },
+    {
+      "source_id": "heimdall_cybersecurity",
+      "name": "Cybersecurity Dataset Heimdall v1.1",
+      "version": "v1.1; historical acquisition revision not recorded",
+      "official_url": "https://huggingface.co/datasets/AlicanKiraz0/Cybersecurity-Dataset-Heimdall-v1.1",
+      "dataset_card_url": "https://huggingface.co/datasets/AlicanKiraz0/Cybersecurity-Dataset-Heimdall-v1.1",
+      "source_repository": "AlicanKiraz0/Cybersecurity-Dataset-Heimdall-v1.1",
+      "subjects": [
+        "cybersecurity"
+      ],
+      "access_method": "Hugging Face dataset repository; see acquisition manifest",
+      "license_model": "Apache-2.0 declared; independent provenance and license review not completed",
+      "declared_license_ids": [
+        "Apache-2.0"
+      ],
+      "license_review_status": "pending_review",
+      "content_review_status": "pending_review",
+      "access_review_status": "pending_review",
+      "attribution_required": "Verify dataset license terms and preserve required notices",
+      "special_conditions": [
+        "Acquisition manifest reports completed acquisition",
+        "No separate provenance review file was present in the reviewed project records",
+        "Do not treat the declared Apache-2.0 license as training approval",
+        "Historical pinned revision and file-level provenance still need review"
+      ],
+      "acquisition_status": "completed",
+      "approval_status": "candidate",
+      "training_eligibility": "held_pending_provenance_and_license_review",
+      "acquisition_manifest": "data/manifests/heimdall_cybersecurity.json",
+      "historical_source_revision": null
+    },
+    {
+      "source_id": "physgym",
+      "name": "PhysGym",
+      "version": "historical acquisition revision not recorded",
+      "official_url": "https://huggingface.co/datasets/YimengChen/PhysGym",
+      "dataset_card_url": "https://huggingface.co/datasets/YimengChen/PhysGym",
+      "source_repository": "YimengChen/PhysGym",
+      "subjects": [
+        "science",
+        "physics"
+      ],
+      "access_method": "Hugging Face dataset repository; partial acquisition",
+      "license_model": "CC0-1.0 declared; independent provenance and license review not completed",
+      "declared_license_ids": [
+        "CC0-1.0"
+      ],
+      "license_review_status": "pending_review",
+      "content_review_status": "pending_review",
+      "access_review_status": "pending_review",
+      "attribution_required": "Verify source provenance and preserve any applicable notices",
+      "special_conditions": [
+        "Acquisition manifest reports incomplete acquisition",
+        "97 examples recorded",
+        "Historical pinned revision not recorded",
+        "Declared CC0-1.0 does not itself establish document-level training approval"
+      ],
+      "acquisition_status": "incomplete",
+      "approval_status": "candidate",
+      "training_eligibility": "held_pending_acquisition_and_review",
+      "acquisition_manifest": "data/manifests/physgym.json",
+      "historical_source_revision": null
+    },
+    {
+      "source_id": "physics_reasoning_dataset",
+      "name": "Physics Reasoning Dataset",
+      "version": "main; historical acquisition revision not pinned",
+      "official_url": "https://huggingface.co/datasets/convaiinnovations/physics-reasoning-dataset",
+      "dataset_card_url": "https://huggingface.co/datasets/convaiinnovations/physics-reasoning-dataset",
+      "source_repository": "convaiinnovations/physics-reasoning-dataset",
+      "subjects": [
+        "science",
+        "physics"
+      ],
+      "access_method": "Hugging Face JSONL source; selected question-and-solution records",
+      "license_model": "MIT declared; independent provenance and license review not completed",
+      "declared_license_ids": [
+        "MIT"
+      ],
+      "license_review_status": "pending_review",
+      "content_review_status": "pending_review",
+      "access_review_status": "pending_review",
+      "attribution_required": "Preserve MIT license notice and applicable attribution after verification",
+      "special_conditions": [
+        "Acquisition manifest reports 903 selected unique eligible question-and-answer records",
+        "Source URL uses main and no pinned revision was recorded",
+        "Source SHA256 recorded as 0848387cd66427b08ea501462ee08c43532fd9beb3b80919b29baf3ed2ecf140; exact byte scope must be confirmed",
+        "x_prime and x_cf alternate/counterfactual fields are retained in the archive",
+        "Do not treat declared MIT license as document-level training approval"
+      ],
+      "acquisition_status": "completed",
+      "approval_status": "candidate",
+      "training_eligibility": "held_pending_provenance_and_license_review",
+      "acquisition_manifest": "data/manifests/physics_reasoning_dataset.json",
+      "historical_source_revision": null,
+      "source_url": "https://huggingface.co/datasets/convaiinnovations/physics-reasoning-dataset/resolve/main/physics_dataset_streaming.jsonl",
+      "recorded_source_sha256_scope_unconfirmed": "0848387cd66427b08ea501462ee08c43532fd9beb3b80919b29baf3ed2ecf140"
     }
   ],
   "corpus_targets": {

@@ -1,0 +1,4 @@
+Subject: python
+Question: How can you loop through a list?
+Answer: Use a for loop: for item in items:
+    print(item)

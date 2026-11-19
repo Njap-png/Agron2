@@ -1,0 +1,3 @@
+Subject: physics
+Question: What is the SI unit of force?
+Answer: The SI unit of force is the newton, symbol N. One newton is one kilogram metre per second squared.

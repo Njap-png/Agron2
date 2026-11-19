@@ -1,0 +1,3 @@
+Subject: javascript
+Question: Explain what an object stores.
+Answer: A JavaScript object stores properties as key-value pairs. For example: const user = { name: 'Ada' };

@@ -1,0 +1,3 @@
+Subject: physics
+Question: Why does a metal spoon feel colder than a wooden spoon at the same room temperature?
+Answer: Metal usually conducts heat away from your hand faster than wood. The faster heat transfer makes the metal feel colder.

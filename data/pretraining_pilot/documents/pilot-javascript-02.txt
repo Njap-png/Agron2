@@ -1,0 +1,3 @@
+Subject: javascript
+Question: Declare a constant named score with value 10.
+Answer: const score = 10;

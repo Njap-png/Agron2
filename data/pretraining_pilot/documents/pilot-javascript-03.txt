@@ -1,0 +1,5 @@
+Subject: javascript
+Question: Write a function that doubles a number.
+Answer: function double(value) {
+  return value * 2;
+}

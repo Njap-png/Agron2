@@ -1,0 +1,3 @@
+Subject: mathematics
+Question: Factorise x squared minus 9.
+Answer: This is a difference of squares: x^2 - 3^2 = (x - 3)(x + 3).

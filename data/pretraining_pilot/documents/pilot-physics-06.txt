@@ -1,0 +1,3 @@
+Subject: physics
+Question: What happens to current if voltage increases while resistance stays constant?
+Answer: Ohm's law is V = IR. With constant resistance, increasing voltage increases current proportionally.

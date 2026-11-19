@@ -1,0 +1,3 @@
+Subject: physics
+Question: What is the frequency of a wave?
+Answer: Frequency is the number of complete wave cycles passing a point each second. Its SI unit is the hertz.
