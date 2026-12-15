@@ -366,17 +366,21 @@ def download_dataset(dataset_name, max_examples, revision):
 
     print("\nConnecting to Hugging Face...")
 
-    arguments = {
-        "path": config["repo"],
-        "revision": revision,
-        "split": config["split"],
-        "streaming": True,
-    }
-
     if config["config"]:
-        arguments["name"] = config["config"]
-
-    dataset = load_dataset(**arguments)
+        dataset = load_dataset(
+            path=config["repo"],
+            name=config["config"],
+            revision=revision,
+            split=config["split"],
+            streaming=True,
+        )
+    else:
+        dataset = load_dataset(
+            path=config["repo"],
+            revision=revision,
+            split=config["split"],
+            streaming=True,
+        )
 
     current_count = saved_count
     matched_existing_count = 0
