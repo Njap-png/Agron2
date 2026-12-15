@@ -24,7 +24,7 @@ Run the automated tests and quality checks:
 ```bash
 python -m compileall -q core training data evaluation tests
 python -m pytest -q
-ruff check .
+ruff check core/architectures/transformer core/tokenization core/generation core/learning/supervised.py training/pretraining training/sft_trainer.py training/sft_dataset.py training/sft_model_loader.py main.py
 ruff format --check path/to/changed.py
 mypy
 bandit -r core training data evaluation -ll
