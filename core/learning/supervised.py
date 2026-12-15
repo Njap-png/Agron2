@@ -472,9 +472,6 @@ class SupervisedLearning(LearningAlgorithmInterface):
         self._accumulation_micro_batches += 1
         self._accumulation_tokens += valid_tokens
 
-        accumulated_micro_batches = self._accumulation_micro_batches
-        accumulated_tokens = self._accumulation_tokens
-
         optimizer_step = 0.0
         optimizer_step_skipped = 0.0
         gradient_norm = 0.0
