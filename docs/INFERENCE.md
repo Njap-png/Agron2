@@ -13,7 +13,26 @@ A compatible inference bundle requires:
 - generation configuration/defaults;
 - matching vocabulary, special-token IDs and model dimensions.
 
-Use the loader in `core/generation/text_generator.py` rather than manually loading a state dictionary. The loader verifies checkpoint metadata and compatibility.
+Use `core.checkpointing.InferenceCheckpoint` for versioned inference artifacts. It stores tensor-only model state with model configuration and tokenizer metadata fingerprints, uses PyTorch's `weights_only=True` loading path, writes atomically, and rejects unsupported versions or mismatched model/tokenizer identities before loading weights. Example:
+
+```python
+from core.checkpointing import InferenceCheckpoint
+
+InferenceCheckpoint.save(
+    "artifacts/agron-inference.pt",
+    model,
+    model_config,
+    tokenizer_metadata,
+)
+InferenceCheckpoint.load(
+    "artifacts/agron-inference.pt",
+    model,
+    expected_model_config=model_config,
+    expected_tokenizer_metadata=tokenizer_metadata,
+)
+```
+
+The SFT resume manager in `training/checkpoint_manager.py` is a separate format: it also captures optimizer, scheduler, sampler, progress, and RNG state.
 
 ## Reproduce the CPU smoke test
 
