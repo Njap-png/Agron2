@@ -14,12 +14,18 @@ DEFAULT_LOG_FORMAT = (
 DEFAULT_DATE_FORMAT = "%Y-%m-%d %H:%M:%S"
 
 _SECRET_PATTERNS = (
-    re.compile(
-        r"(?i)\\b(api[_-]?key|access[_-]?token|refresh[_-]?token|password|passwd|secret)\\b"
-        r"(\\s*[:=]\\s*)(?:\"[^\"]*\"|'[^']*'|[^\\s,;]+)"
+    (
+        re.compile(
+            r"(?i)\b(api[_-]?key|access[_-]?token|refresh[_-]?token|password|passwd|secret)\b"
+            r"(\s*[:=]\s*)(?:"[^"]*"|'[^']*'|[^\s,;]+)"
+        ),
+        r"\1\2[REDACTED]",
     ),
-    re.compile(
-        r"(?i)(\\bauthorization\\s*[:=]\\s*bearer\\s+)[A-Za-z0-9._~+/-]+=*"
+    (
+        re.compile(
+            r"(?i)(\bauthorization\s*[:=]\s*bearer\s+)[A-Za-z0-9._~+/-]+=*"
+        ),
+        r"\1[REDACTED]",
     ),
 )
 
@@ -33,25 +39,16 @@ class SecretRedactionFilter(logging.Filter):
         except Exception:
             message = "[unformattable log message]"
 
-        for pattern in _SECRET_PATTERNS:
-            if pattern.pattern.startswith("(?i)\\b"):
-                message = pattern.sub(r"\\1\\2[REDACTED]", message)
-            else:
-                message = pattern.sub(r"\\1[REDACTED]", message)
+        for pattern, replacement in _SECRET_PATTERNS:
+            message = pattern.sub(replacement, message)
 
         record.msg = message
         record.args = ()
         if record.exc_text:
-            for pattern in _SECRET_PATTERNS:
-                if pattern.pattern.startswith("(?i)\\b"):
-                    record.exc_text = pattern.sub(
-                        r"\\1\\2[REDACTED]", record.exc_text
-                    )
-                else:
-                    record.exc_text = pattern.sub(
-                        r"\\1[REDACTED]", record.exc_text
-                    )
+            for pattern, replacement in _SECRET_PATTERNS:
+                record.exc_text = pattern.sub(replacement, record.exc_text)
         return True
+
 
 _MANAGED_HANDLER_ATTRIBUTE = "_agron_managed_handler"
 
