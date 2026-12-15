@@ -91,7 +91,29 @@ class ModelConfig:
             )
         allowed = set(cls.__dataclass_fields__)
         envelope_fields = {"model_name", "architecture", "use_flash_attention", "training"}
-        unknown = set(values).difference(allowed | envelope_fields)
+        # The coordinator passes one shared configuration mapping to every
+        # registered architecture. Accept known non-Transformer settings in
+        # that shared envelope, but never forward them into AgronTransformer.
+        # Truly unknown keys remain errors so misspellings are still caught.
+        shared_architecture_fields = {
+            "convolution_kernel",
+            "dilation_base",
+            "dt_rank",
+            "expansion_factor",
+            "expert_hidden_dim",
+            "hidden_dim",
+            "kernel_size",
+            "layer_type",
+            "num_experts",
+            "num_heads",
+            "padding_idx",
+            "recurrent_layers",
+            "state_dimension",
+            "top_k",
+        }
+        unknown = set(values).difference(
+            allowed | envelope_fields | shared_architecture_fields
+        )
         if unknown:
             raise ValueError(
                 "Unknown model configuration fields: " + ", ".join(sorted(unknown))
