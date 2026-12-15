@@ -5,6 +5,7 @@ import torch
 from torch import nn
 from torch.utils.checkpoint import checkpoint
 
+from core.architectures.transformer.config import ModelConfig
 from core.architectures.transformer.attention import CausalSelfAttention
 from core.architectures.transformer.embeddings import TokenPositionalEmbedding
 from core.architectures.transformer.feedforward import FeedForwardNetwork
@@ -147,6 +148,23 @@ class AgronTransformer(nn.Module, SequenceEncoderInterface):
             )
 
         self.activation_checkpointing = activation_checkpointing
+
+        self.model_config = ModelConfig(
+            vocab_size=vocab_size,
+            context_length=context_length,
+            d_model=d_model,
+            n_layers=n_layers,
+            n_heads=n_heads,
+            d_ff=d_ff,
+            dropout=float(dropout),
+            layer_norm_eps=float(layer_norm_eps),
+            tie_embeddings=tie_embeddings,
+            activation=activation.lower(),
+            normalization=normalization.lower(),
+            use_bias=use_bias,
+            activation_checkpointing=activation_checkpointing,
+            initializer_range=float(initializer_range),
+        ).to_dict()
 
         self.embeddings = TokenPositionalEmbedding(
             vocab_size=vocab_size,
