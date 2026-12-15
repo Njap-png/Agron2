@@ -1,0 +1,79 @@
+import pytest
+import torch
+from torch import nn
+
+from core.checkpointing import InferenceCheckpoint
+
+
+MODEL_CONFIG = {"architecture": "tiny", "vocab_size": 11, "d_model": 4}
+TOKENIZER = {"name": "test-tokenizer", "revision": "abc123"}
+
+
+def test_inference_checkpoint_round_trip(tmp_path):
+    source = nn.Linear(4, 11)
+    restored = nn.Linear(4, 11)
+    path = tmp_path / "model.pt"
+
+    InferenceCheckpoint.save(path, source, MODEL_CONFIG, TOKENIZER)
+    InferenceCheckpoint.load(path, restored, MODEL_CONFIG, TOKENIZER)
+
+    for left, right in zip(source.parameters(), restored.parameters()):
+        torch.testing.assert_close(left, right)
+
+
+def test_inference_checkpoint_rejects_config_mismatch(tmp_path):
+    model = nn.Linear(4, 11)
+    path = tmp_path / "model.pt"
+    InferenceCheckpoint.save(path, model, MODEL_CONFIG, TOKENIZER)
+
+    with pytest.raises(ValueError, match="configuration does not match"):
+        InferenceCheckpoint.load(
+            path, nn.Linear(4, 11), {**MODEL_CONFIG, "d_model": 8}, TOKENIZER
+        )
+
+
+def test_inference_checkpoint_rejects_tokenizer_mismatch(tmp_path):
+    model = nn.Linear(4, 11)
+    path = tmp_path / "model.pt"
+    InferenceCheckpoint.save(path, model, MODEL_CONFIG, TOKENIZER)
+
+    with pytest.raises(ValueError, match="tokenizer does not match"):
+        InferenceCheckpoint.load(
+            path, nn.Linear(4, 11), MODEL_CONFIG, {**TOKENIZER, "revision": "other"}
+        )
+
+
+def test_inference_checkpoint_rejects_shape_mismatch(tmp_path):
+    model = nn.Linear(4, 11)
+    path = tmp_path / "model.pt"
+    InferenceCheckpoint.save(path, model, MODEL_CONFIG, TOKENIZER)
+
+    with pytest.raises(ValueError, match="tensor shape differs"):
+        InferenceCheckpoint.load(
+            path, nn.Linear(5, 11), MODEL_CONFIG, TOKENIZER
+        )
+
+
+def test_inference_checkpoint_rejects_non_json_metadata(tmp_path):
+    with pytest.raises(ValueError, match="JSON-safe"):
+        InferenceCheckpoint.save(
+            tmp_path / "model.pt", nn.Linear(4, 11),
+            {"architecture": object()}, TOKENIZER
+        )
+
+
+def test_inference_checkpoint_rejects_unsupported_version(tmp_path):
+    path = tmp_path / "bad.pt"
+    torch.save(
+        {
+            "format_version": 999,
+            "model_state": {"weight": torch.ones(1)},
+            "model_config": MODEL_CONFIG,
+            "tokenizer_metadata": TOKENIZER,
+            "model_config_fingerprint": "x",
+            "tokenizer_fingerprint": "y",
+        },
+        path,
+    )
+    with pytest.raises(ValueError, match="Unsupported"):
+        InferenceCheckpoint.load(path, nn.Linear(4, 11), MODEL_CONFIG, TOKENIZER)
