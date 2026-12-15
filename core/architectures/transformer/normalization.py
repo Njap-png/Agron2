@@ -1,4 +1,6 @@
 
+import math
+
 import torch
 from torch import nn
 
@@ -13,10 +15,17 @@ class RMSNorm(nn.Module):
     ):
         super().__init__()
 
-        if d_model <= 0:
-            raise ValueError("d_model must be positive.")
+        if isinstance(d_model, bool) or not isinstance(d_model, int) or d_model <= 0:
+            raise ValueError("d_model must be a positive integer.")
+        if (
+            isinstance(eps, bool)
+            or not isinstance(eps, (int, float))
+            or not math.isfinite(eps)
+            or eps <= 0
+        ):
+            raise ValueError("eps must be a finite positive number.")
 
-        self.eps = eps
+        self.eps = float(eps)
         self.weight = nn.Parameter(torch.ones(d_model))
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
@@ -47,6 +56,18 @@ class NormalizationFactory:
         d_model: int,
         eps: float = 1e-5,
     ) -> nn.Module:
+
+        if not isinstance(normalization, str) or not normalization.strip():
+            raise ValueError("normalization must be a non-empty string.")
+        if isinstance(d_model, bool) or not isinstance(d_model, int) or d_model <= 0:
+            raise ValueError("d_model must be a positive integer.")
+        if (
+            isinstance(eps, bool)
+            or not isinstance(eps, (int, float))
+            or not math.isfinite(eps)
+            or eps <= 0
+        ):
+            raise ValueError("eps must be a finite positive number.")
 
         normalization = normalization.lower()
 
