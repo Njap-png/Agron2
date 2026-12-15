@@ -125,7 +125,7 @@ def configure_logging(
         datefmt=DEFAULT_DATE_FORMAT,
     )
 
-    new_handlers = []
+    new_handlers: list[logging.Handler] = []
 
     try:
         if console:
