@@ -164,7 +164,7 @@ class AgronTransformer(nn.Module, SequenceEncoderInterface):
             use_bias=use_bias,
             activation_checkpointing=activation_checkpointing,
             initializer_range=float(initializer_range),
-)
+        )
 
         self.embeddings = TokenPositionalEmbedding(
             vocab_size=vocab_size,
@@ -208,6 +208,10 @@ class AgronTransformer(nn.Module, SequenceEncoderInterface):
 
     def _initialize_weights(self, module: nn.Module) -> None:
         if isinstance(module, nn.Linear):
+            # The tied output projection shares the token embedding parameter;
+            # initialize that shared tensor only once through nn.Embedding.
+            if self.tie_embeddings and module is self.output_projection:
+                return
             nn.init.normal_(
                 module.weight,
                 mean=0.0,
