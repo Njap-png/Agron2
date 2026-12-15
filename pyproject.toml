@@ -27,6 +27,7 @@ ignore_missing_imports = true
 warn_unused_ignores = true
 no_implicit_optional = true
 check_untyped_defs = true
+explicit_package_bases = true
 files = ["core/config.py", "core/monitoring/logging_config.py"]
 
 [tool.bandit]
