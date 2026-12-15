@@ -43,6 +43,52 @@ jobs:
         run: |
           python -m compileall -q core training data evaluation tests
 
+      - name: Run tiny next-token overfit smoke test
+        run: |
+          python - <<'PY'
+          import torch
+          import torch.nn.functional as F
+
+          from core.architectures.transformer.model import AgronTransformer
+          from core.learning.supervised import SupervisedLearning
+
+          torch.manual_seed(42)
+          model = AgronTransformer(
+              vocab_size=32,
+              context_length=8,
+              d_model=16,
+              n_layers=1,
+              n_heads=4,
+              d_ff=32,
+              dropout=0.0,
+          )
+          optimizer = torch.optim.AdamW(model.parameters(), lr=0.03)
+          learning = SupervisedLearning(
+              ignore_index=-100,
+              gradient_clip=1.0,
+              gradient_accumulation_steps=1,
+          )
+          tokens = torch.tensor([[1, 2, 3, 4, 5, 6, 7]], dtype=torch.long)
+          batch = {"input_ids": tokens, "labels": tokens.clone()}
+
+          def measure_loss():
+              model.eval()
+              with torch.inference_mode():
+                  logits = model(tokens)
+                  return F.cross_entropy(
+                      logits[:, :-1, :].reshape(-1, 32),
+                      tokens[:, 1:].reshape(-1),
+                  ).item()
+
+          initial_loss = measure_loss()
+          for _ in range(80):
+              learning.train_step(model, batch, optimizer)
+          final_loss = measure_loss()
+          print("Tiny overfit loss:", initial_loss, "->", final_loss)
+          if not final_loss < initial_loss * 0.7:
+              raise RuntimeError("Tiny next-token overfit did not reduce loss enough.")
+          PY
+
       - name: Verify packaged checkpoint, tokenizer, and generation
         run: |
           python - <<'PY'
