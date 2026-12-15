@@ -241,3 +241,40 @@ def test_direct_constructor_rejects_boolean_dimensions(dimension):
 
     with pytest.raises(ValueError, match="positive integer"):
         AgronTransformer(**config)
+
+
+@pytest.mark.parametrize(
+    "kwargs",
+    [
+        {"dropout": -0.1},
+        {"dropout": 1.0},
+        {"dropout": float("nan")},
+        {"dropout": float("inf")},
+        {"dropout": True},
+        {"layer_norm_eps": 0.0},
+        {"layer_norm_eps": -1.0},
+        {"layer_norm_eps": float("nan")},
+        {"layer_norm_eps": True},
+        {"tie_embeddings": 1},
+        {"use_bias": "yes"},
+        {"activation": ""},
+        {"normalization": None},
+    ],
+)
+def test_direct_constructor_rejects_invalid_optional_configuration(kwargs):
+    with pytest.raises((TypeError, ValueError)):
+        create_model(**kwargs)
+
+
+@pytest.mark.parametrize(
+    "token_ids, error_type",
+    [
+        (torch.ones((2, 4), dtype=torch.float32), TypeError),
+        (torch.ones((2, 4), dtype=torch.bool), TypeError),
+        (torch.empty((0, 4), dtype=torch.long), ValueError),
+    ],
+)
+def test_forward_rejects_invalid_token_tensor_boundaries(token_ids, error_type):
+    model = create_model()
+    with pytest.raises(error_type):
+        model(token_ids)
