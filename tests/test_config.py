@@ -101,3 +101,40 @@ def test_display_prints_configuration(tmp_path, capsys):
     assert "AGRON 2.0 CONFIGURATION" in output
     assert "Agron-Test" in output
     assert "d_model: 384" in output
+
+
+def test_non_object_configuration_is_rejected(tmp_path):
+    path = tmp_path / "list_config.json"
+    path.write_text('["not", "an", "object"]', encoding="utf-8")
+
+    with pytest.raises(ValueError, match="JSON object"):
+        AgronConfig(str(path))
+
+
+@pytest.mark.parametrize("value", [True, 384.0, "384"])
+def test_dimensions_must_be_integers(tmp_path, value):
+    settings = valid_settings()
+    settings["d_model"] = value
+    path = write_config(tmp_path, settings)
+
+    with pytest.raises(ValueError, match="integer"):
+        AgronConfig(str(path))
+
+
+@pytest.mark.parametrize("value", [-0.1, 1.0, 2.0])
+def test_dropout_must_be_in_valid_range(tmp_path, value):
+    settings = valid_settings()
+    settings["dropout"] = value
+    path = write_config(tmp_path, settings)
+
+    with pytest.raises(ValueError, match="dropout"):
+        AgronConfig(str(path))
+
+
+def test_training_section_must_be_an_object(tmp_path):
+    settings = valid_settings()
+    settings["training"] = ["invalid"]
+    path = write_config(tmp_path, settings)
+
+    with pytest.raises(ValueError, match="training"):
+        AgronConfig(str(path))
