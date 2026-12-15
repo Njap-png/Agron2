@@ -149,7 +149,7 @@ class AgronTransformer(nn.Module, SequenceEncoderInterface):
 
         self.activation_checkpointing = activation_checkpointing
 
-        self.model_config = ModelConfig(
+        self._model_config = ModelConfig(
             vocab_size=vocab_size,
             context_length=context_length,
             d_model=d_model,
@@ -164,7 +164,7 @@ class AgronTransformer(nn.Module, SequenceEncoderInterface):
             use_bias=use_bias,
             activation_checkpointing=activation_checkpointing,
             initializer_range=float(initializer_range),
-        ).to_dict()
+)
 
         self.embeddings = TokenPositionalEmbedding(
             vocab_size=vocab_size,
@@ -223,6 +223,11 @@ class AgronTransformer(nn.Module, SequenceEncoderInterface):
                 mean=0.0,
                 std=self.initializer_range,
             )
+
+    @property
+    def model_config(self) -> dict:
+        """Return a fresh copy of the immutable model configuration."""
+        return self._model_config.to_dict()
 
     @property
     def output_dimension(self) -> int:
