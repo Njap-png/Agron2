@@ -77,3 +77,38 @@ def test_inference_checkpoint_rejects_unsupported_version(tmp_path):
     )
     with pytest.raises(ValueError, match="Unsupported"):
         InferenceCheckpoint.load(path, nn.Linear(4, 11), MODEL_CONFIG, TOKENIZER)
+
+
+def _small_transformer(dropout=0.0):
+    from core.architectures.transformer.model import AgronTransformer
+
+    return AgronTransformer(
+        vocab_size=11,
+        context_length=8,
+        d_model=4,
+        n_layers=1,
+        n_heads=1,
+        d_ff=8,
+        dropout=dropout,
+    )
+
+
+def test_inference_checkpoint_rejects_live_model_config_mismatch(tmp_path):
+    source = _small_transformer(dropout=0.0)
+    target = _small_transformer(dropout=0.2)
+    path = tmp_path / "model.pt"
+    metadata = {"name": "tokenizer", "revision": "v1"}
+    InferenceCheckpoint.save(path, source, source.model_config, metadata)
+
+    with pytest.raises(ValueError, match="Target model configuration"):
+        InferenceCheckpoint.load(path, target, source.model_config, metadata)
+
+
+def test_inference_checkpoint_rejects_config_not_matching_saved_model(tmp_path):
+    model = _small_transformer(dropout=0.0)
+    incompatible = {**model.model_config, "dropout": 0.2}
+    with pytest.raises(ValueError, match="does not match the model"):
+        InferenceCheckpoint.save(
+            tmp_path / "model.pt", model, incompatible,
+            {"name": "tokenizer", "revision": "v1"},
+        )
