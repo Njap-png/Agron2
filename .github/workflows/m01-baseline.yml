@@ -173,6 +173,18 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
+      - name: Lint Python sources
+        run: ruff check .
+
+      - name: Type-check configuration and logging boundaries
+        run: mypy
+
+      - name: Scan application code for high-severity security issues
+        run: bandit -r core training data evaluation -ll
+
+      - name: Audit runtime dependencies
+        run: pip-audit -r requirements.txt
+
       - name: Run complete test suite
         run: |
           python -m pytest -q
