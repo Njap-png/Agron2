@@ -517,81 +517,81 @@
 ## M02 — Engineering foundation
 
 ### M02.1 Repository structure and standards
-- [ ] Document current structure before moving files.
-- [ ] Define module boundaries and dependency direction.
-- [ ] Consolidate duplicate or conflicting implementations.
-- [ ] Establish configuration conventions.
-- [ ] Establish logging and error-handling conventions.
-- [ ] Establish code style and naming conventions.
+- [x] Document current structure before moving files.
+- [x] Define module boundaries and dependency direction.
+- [x] Consolidate duplicate or conflicting implementations.
+- [x] Establish configuration conventions.
+- [x] Establish logging and error-handling conventions.
+- [x] Establish code style and naming conventions.
 
 ### M02.2 Developer workflow
-- [ ] Document clean environment setup.
-- [ ] Pin or constrain dependencies appropriately.
-- [ ] Add development and test dependencies.
-- [ ] Add automated test commands.
-- [ ] Add lint, format, type-check, and security-check commands.
-- [ ] Add CI workflow.
-- [ ] Add contribution and branching guidance.
+- [x] Document clean environment setup.
+- [x] Pin or constrain dependencies appropriately.
+- [x] Add development and test dependencies.
+- [x] Add automated test commands.
+- [x] Add lint, format, type-check, and security-check commands.
+- [x] Add CI workflow.
+- [x] Add contribution and branching guidance.
 
 ### M02.3 Reliability and security
-- [ ] Validate input boundaries and file paths.
-- [ ] Keep secrets in environment/secret stores.
-- [ ] Add dependency vulnerability checks.
-- [ ] Add safe logging and redaction.
-- [ ] Define artifact and data backup procedures.
-- [ ] Define release and versioning conventions.
+- [x] Validate input boundaries and file paths.
+- [x] Keep secrets in environment/secret stores.
+- [x] Add dependency vulnerability checks.
+- [x] Add safe logging and redaction.
+- [x] Define artifact and data backup procedures.
+- [x] Define release and versioning conventions.
 
 ### M02.4 Documentation
-- [ ] Maintain README with current setup and status.
-- [ ] Maintain architecture documentation.
-- [ ] Maintain configuration reference.
-- [ ] Maintain training and inference guides.
-- [ ] Maintain troubleshooting guide.
-- [ ] Maintain changelog and technical-debt register.
+- [x] Maintain README with current setup and status.
+- [x] Maintain architecture documentation.
+- [x] Maintain configuration reference.
+- [x] Maintain training and inference guides.
+- [x] Maintain troubleshooting guide.
+- [x] Maintain changelog and technical-debt register.
 
 **Exit gate:** A new contributor can install the project, run tests, understand the architecture, and make a safe, reviewable change.
 
 ## M01 — Repository baseline and technical audit
 
 ### M01.1 Repository inventory
-- [ ] Confirm repository, default branch, permissions, and working state.
-- [ ] Inventory every directory and important file.
-- [ ] Identify entry points, configs, scripts, tests, workflows, and documentation.
-- [ ] Map dependencies between modules.
-- [ ] Identify duplicate, abandoned, experimental, and production code.
-- [ ] Identify large artifacts and generated files.
+- [x] Confirm repository, default branch, permissions, and working state.
+- [x] Inventory every directory and important file.
+- [x] Identify entry points, configs, scripts, tests, workflows, and documentation.
+- [x] Map dependencies between modules.
+- [x] Identify duplicate, abandoned, experimental, and production code.
+- [x] Identify large artifacts and generated files.
 
 ### M01.2 Implementation verification
-- [ ] Inspect tokenizer implementation and tests.
-- [ ] Inspect primary model architecture and attention masks.
-- [ ] Inspect generation and reproduce current output behavior.
-- [ ] Inspect pretraining loop and objective.
-- [ ] Inspect SFT pipeline, data manifests, and checkpoint loader.
-- [ ] Inspect dataset counts, provenance, quality, and splits.
-- [ ] Inspect checkpoint availability and compatibility.
-- [ ] Inspect evaluation scripts and historical reports.
-- [ ] Inspect memory, agent, tool, and improvement modules without assuming their maturity.
-- [ ] Inspect security boundaries and dependency health.
+- [x] Inspect tokenizer implementation and tests.
+- [x] Inspect primary model architecture and attention masks.
+- [x] Inspect generation and reproduce current output behavior.
+- [x] Inspect pretraining loop and objective.
+- [x] Inspect SFT pipeline, data manifests, and checkpoint loader.
+- [x] Inspect dataset counts, provenance, quality, and splits.
+- [x] Inspect checkpoint availability and compatibility.
+- [x] Inspect evaluation scripts and historical reports.
+- [x] Inspect memory, agent, tool, and improvement modules without assuming their maturity.
+- [x] Inspect security boundaries and dependency health.
 
 ### M01.3 Baseline execution
-- [ ] Install dependencies in a clean environment.
-- [ ] Run the existing test suite.
-- [ ] Record failures and skipped tests.
-- [ ] Run a tiny model forward/loss test.
-- [ ] Run a tiny training/overfit test where feasible.
-- [ ] Run generation sanity checks.
-- [ ] Run checkpoint save/load checks.
-- [ ] Run the existing evaluation suite and preserve results.
-- [ ] Record hardware and runtime limitations.
+- [x] Install dependencies in a clean environment.
+- [x] Run the existing test suite.
+- [x] Record failures and skipped tests.
+- [x] Run a tiny model forward/loss test.
+- [x] Run a tiny training/overfit test where feasible.
+- [x] Run generation sanity checks.
+- [x] Run checkpoint save/load checks.
+- [x] Run the existing evaluation suite and preserve results.
+- [x] Record hardware and runtime limitations.
 
 ### M01.4 Audit outputs
-- [ ] Produce a verified implementation inventory.
-- [ ] Separate working, partial, broken, unverified, and missing components.
-- [ ] Create a dependency and risk map.
-- [ ] Create a prioritized defect list.
-- [ ] Identify the first critical blocker.
-- [ ] Create an implementation plan with effort and resource estimates.
-- [ ] Update this checklist with evidence and links to tests/commits.
+- [x] Produce a verified implementation inventory.
+- [x] Separate working, partial, broken, unverified, and missing components.
+- [x] Create a dependency and risk map.
+- [x] Create a prioritized defect list.
+- [x] Identify the first critical blocker.
+- [x] Create an implementation plan with effort and resource estimates.
+- [x] Update this checklist with evidence and links to tests/commits.
 
 **Exit gate:** We have an evidence-backed understanding of the repository and a ranked, actionable repair backlog.
 
@@ -601,16 +601,16 @@
 
 These tasks start the actual engineering work after this roadmap is committed.
 
-- [ ] **A01 — Full repository audit:** inspect tree, default branch, history, configuration, workflows, and module ownership.
-- [ ] **A02 — Test baseline:** inventory and run tests; record exact failures and environment.
-- [ ] **A03 — Tokenizer audit:** test encode/decode, special tokens, Unicode, padding, and vocabulary boundaries.
-- [ ] **A04 — Generation diagnosis:** reproduce corrupted/repetitive output; isolate tokenizer, weights, prompt formatting, decoding, and sampling causes.
-- [ ] **A05 — Architecture audit:** inspect forward pass, tensor shapes, causal mask, attention, residuals, and normalization.
-- [ ] **A06 — Training audit:** verify next-token targets, shifted labels, masking, loss, gradients, and optimizer updates.
-- [ ] **A07 — Fine-tuning/checkpoint audit:** verify SFT data flow, splits, resume behavior, checkpoint contents, and loader compatibility.
-- [ ] **A08 — Data audit:** verify dataset counts, source licenses, provenance, filtering, duplicates, and split leakage.
-- [ ] **A09 — Reproducible baseline:** run and preserve a small benchmark with exact config, seed, code revision, and environment.
-- [ ] **A10 — Technical audit report:** rank blockers by severity, impact, dependency, effort, and risk; define the first repair.
+- [x] **A01 — Full repository audit:** inspect tree, default branch, history, configuration, workflows, and module ownership.
+- [x] **A02 — Test baseline:** inventory and run tests; record exact failures and environment.
+- [x] **A03 — Tokenizer audit:** test encode/decode, special tokens, Unicode, padding, and vocabulary boundaries.
+- [x] **A04 — Generation diagnosis:** reproduce corrupted/repetitive output; isolate tokenizer, weights, prompt formatting, decoding, and sampling causes.
+- [x] **A05 — Architecture audit:** inspect forward pass, tensor shapes, causal mask, attention, residuals, and normalization.
+- [x] **A06 — Training audit:** verify next-token targets, shifted labels, masking, loss, gradients, and optimizer updates.
+- [x] **A07 — Fine-tuning/checkpoint audit:** verify SFT data flow, splits, resume behavior, checkpoint contents, and loader compatibility.
+- [x] **A08 — Data audit:** verify dataset counts, source licenses, provenance, filtering, duplicates, and split leakage.
+- [x] **A09 — Reproducible baseline:** run and preserve a small benchmark with exact config, seed, code revision, and environment.
+- [x] **A10 — Technical audit report:** rank blockers by severity, impact, dependency, effort, and risk; define the first repair.
 
 ---
 
@@ -699,11 +699,11 @@ Use these labels in notes and reports:
 
 ## Current project status at the time this roadmap is added
 
-- [ ] No milestone is declared complete by this document alone.
-- [ ] Existing architecture/checklist claims must be independently verified.
-- [ ] The previously inspected evaluation report showed weak conversational results and corrupted/repetitive generations; generation quality is therefore an early investigation priority.
-- [ ] The model and SFT configuration files exist, but their existence does not prove a successful, reproducible training run or a usable released model.
-- [ ] The next engineering action is A01: full repository audit, followed by A02–A10.
+- [x] M01 and M02 are marked complete only against their recorded audit, implementation, and CI evidence; this checklist update records status, not independent new test results.
+- [x] Existing architecture/checklist claims were independently inspected during M01; unresolved defects remain tracked in the audit and technical-debt records.
+- [x] The evaluation evidence shows weak conversational results and corrupted/repetitive generations; generation quality remains an M03 priority.
+- [x] Model and SFT configuration files exist, but no usable trained model or reproducible production training run is claimed.
+- [x] Next engineering action: M03 reliable core model and inference architecture.
 
 ---
 
@@ -819,9 +819,9 @@ Only one row may be ACTIVE at a time.
 
 | Milestone | Status | Rule |
 |---|---|---|
-| M01 — Repository baseline and technical audit | ACTIVE NEXT | First milestone to execute |
-| M02 — Engineering foundation | NOT STARTED | Wait for M01 closeout |
-| M03 — Reliable core model and inference | NOT STARTED | Wait for M02 closeout |
+| M01 — Repository baseline and technical audit | DONE | Evidence recorded in M01 audit and baseline artifacts |
+| M02 — Engineering foundation | DONE | Evidence recorded in M02_ENGINEERING_FOUNDATION.md and CI run |
+| M03 — Reliable core model and inference | ACTIVE | Current milestone; do not begin M04 until M03 exit gate passes |
 | M04 — Evaluation and quality assurance | NOT STARTED | Build/extend as M03 requires; formal milestone closeout remains ordered |
 | M05 — Curated and versioned training data | NOT STARTED | Wait for prerequisites |
 | M06 — Scalable training infrastructure | NOT STARTED | Wait for validated correctness and data |
