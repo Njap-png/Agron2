@@ -53,6 +53,7 @@ jobs:
 
           from core.generation.config import GenerationConfig
           from core.generation.text_generator import AgronTextGenerator
+          from evaluation.evaluator import EvaluationSuite
 
           archive = Path("colab_gpu_inference/agron2_gpu_inference.zip")
           with zipfile.ZipFile(archive) as package:
@@ -114,7 +115,20 @@ jobs:
                   print("Initialization metadata:", metadata["initialization"])
                   print("Generated tokens:", result.generated_tokens)
                   print("Generated text:", repr(result.text))
+                  reports = EvaluationSuite(
+                      output_dir="m01-evaluation-results"
+                  ).evaluate(generator)
+                  for name, report in reports.items():
+                      print("Evaluation:", name, report["summary"])
           PY
+
+      - name: Preserve baseline evaluation reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: m01-evaluation-reports
+          path: m01-evaluation-results/
+          if-no-files-found: error
+          retention-days: 30
 
       - name: Run complete test suite
         run: |
