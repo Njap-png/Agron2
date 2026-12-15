@@ -59,3 +59,10 @@ def test_architecture_builds_from_typed_config_and_full_json_mapping():
     from_typed = architecture.build_model(ModelConfig.from_mapping(_mapping()))
     assert isinstance(from_mapping, AgronTransformer)
     assert from_mapping.model_config == from_typed.model_config
+
+
+def test_model_exposes_a_defensive_copy_of_its_config():
+    model = TransformerArchitecture().build_model(_mapping())
+    config = model.model_config
+    config["dropout"] = 0.9
+    assert model.model_config["dropout"] == 0.0
