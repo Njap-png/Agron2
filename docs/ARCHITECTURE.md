@@ -6,7 +6,7 @@ The supported language-model path is deliberately narrower than the repository's
 
 1. **Configuration** — `configs/model_config.json` and the training-specific JSON files define model dimensions and run parameters.
 2. **Tokenizer** — `core/tokenization/` loads the configured tokenizer and checks vocabulary/special-token compatibility.
-3. **Model** — `core/architectures/transformer/` contains the primary decoder-only Transformer.
+3. **Model** — `core/architectures/transformer/` contains the primary decoder-only Transformer. `ModelConfig` is the immutable typed configuration contract; the architecture adapter accepts either that type or the canonical JSON config mapping and validates it before constructing layers.
 4. **Generation** — `core/generation/` owns generation parameters and autoregressive decoding.
 5. **Learning primitives** — `core/learning/` contains shared loss/optimization helpers.
 6. **Data** — `data/` owns ingestion, source registries, processed corpora and manifests.
@@ -35,6 +35,7 @@ configs + data
 - Evaluation may call the public inference/generation interface; it must not silently alter model weights or training data.
 - Scripts and entry points orchestrate modules; business logic belongs in importable modules.
 - Experimental architectures remain isolated from the primary Transformer until comparative measurements justify promotion.
+- The primary model exposes a defensive-copy `model_config` mapping; inference checkpoints compare this live configuration with the saved and expected configuration before loading weights.
 - Agent, memory, ARIE and sandbox modules are experimental/planned and are not currently guaranteed product capabilities.
 
 ## Configuration and paths
