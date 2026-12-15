@@ -56,12 +56,20 @@ class InferenceCheckpoint:
         tokenizer_fingerprint = cls._fingerprint(
             tokenizer_metadata, "tokenizer_metadata"
         )
+        live_config = getattr(model, "model_config", None)
+        if live_config is not None and cls._fingerprint(
+            live_config, "model.model_config"
+        ) != config_fingerprint:
+            raise ValueError("Provided model configuration does not match the model.")
+        raw_state = model.state_dict()
+        if not raw_state or not all(
+            isinstance(value, torch.Tensor) for value in raw_state.values()
+        ):
+            raise ValueError("Model state must contain only tensors.")
         state = {
             key: value.detach().cpu().clone()
-            for key, value in model.state_dict().items()
+            for key, value in raw_state.items()
         }
-        if not state or not all(isinstance(value, torch.Tensor) for value in state.values()):
-            raise ValueError("Model state must contain only tensors.")
 
         payload = {
             "format_version": cls.FORMAT_VERSION,
@@ -100,7 +108,11 @@ class InferenceCheckpoint:
             raise ValueError(f"Inference checkpoint is unreadable: {path}") from error
         if not isinstance(payload, dict) or set(payload) != cls.REQUIRED_KEYS:
             raise ValueError("Inference checkpoint has missing or unexpected fields.")
-        if payload["format_version"] != cls.FORMAT_VERSION:
+        if (
+            isinstance(payload["format_version"], bool)
+            or not isinstance(payload["format_version"], int)
+            or payload["format_version"] != cls.FORMAT_VERSION
+        ):
             raise ValueError("Unsupported inference checkpoint format version.")
         if not isinstance(payload["model_state"], dict) or not payload["model_state"]:
             raise ValueError("Inference checkpoint model state is invalid.")
@@ -131,10 +143,16 @@ class InferenceCheckpoint:
         if not isinstance(model, nn.Module):
             raise TypeError("model must be a torch.nn.Module.")
         payload = cls._read(path)
-        if payload["model_config_fingerprint"] != cls._fingerprint(
+        expected_config_fingerprint = cls._fingerprint(
             expected_model_config, "expected_model_config"
-        ):
+        )
+        if payload["model_config_fingerprint"] != expected_config_fingerprint:
             raise ValueError("Inference checkpoint model configuration does not match.")
+        live_config = getattr(model, "model_config", None)
+        if live_config is not None and cls._fingerprint(
+            live_config, "model.model_config"
+        ) != expected_config_fingerprint:
+            raise ValueError("Target model configuration does not match the checkpoint.")
         if payload["tokenizer_fingerprint"] != cls._fingerprint(
             expected_tokenizer_metadata, "expected_tokenizer_metadata"
         ):
