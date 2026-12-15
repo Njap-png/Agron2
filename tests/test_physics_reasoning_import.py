@@ -255,3 +255,28 @@ def test_failed_second_replacement_rolls_back_first_file(tmp_path, monkeypatch):
 def test_invalid_source_bytes_type_is_rejected():
     with pytest.raises(TypeError, match="source_bytes must be bytes"):
         parse_source_records("not bytes")
+
+
+def test_source_url_requires_full_immutable_revision():
+    from data.import_physics_reasoning import _source_url
+
+    with pytest.raises(ValueError, match="40-character"):
+        _source_url("main")
+
+
+def test_remote_import_requires_explicit_revision(tmp_path):
+    existing = prepare_existing_file(tmp_path)
+    text_path, archive_path, manifest_path = output_paths(tmp_path)
+
+    with pytest.raises(ValueError, match="source_revision is required"):
+        import_physics_reasoning(
+            max_examples=1,
+            existing_physics_path=existing,
+            output_text=text_path,
+            output_archive=archive_path,
+            output_manifest=manifest_path,
+        )
+
+    assert not text_path.exists()
+    assert not archive_path.exists()
+    assert not manifest_path.exists()
