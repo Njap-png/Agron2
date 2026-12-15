@@ -1,5 +1,6 @@
 
 from core.architectures.transformer.architecture import TransformerArchitecture
+from core.architectures.transformer.config import ModelConfig
 from core.architectures.transformer.model import AgronTransformer
 from core.registry import architecture_registry
 
@@ -18,6 +19,7 @@ def register_transformer() -> None:
 
 __all__ = [
     "AgronTransformer",
+    "ModelConfig",
     "TransformerArchitecture",
     "register_transformer",
 ]
