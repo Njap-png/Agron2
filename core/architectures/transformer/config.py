@@ -101,6 +101,7 @@ class ModelConfig:
             "dt_rank",
             "expansion_factor",
             "expert_hidden_dim",
+            "fusion_method",
             "hidden_dim",
             "kernel_size",
             "layer_type",
