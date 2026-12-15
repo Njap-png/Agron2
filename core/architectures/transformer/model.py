@@ -213,8 +213,14 @@ class AgronTransformer(nn.Module, SequenceEncoderInterface):
 
     def encode(self, token_ids: torch.Tensor) -> torch.Tensor:
         """Return hidden representations: [batch, sequence, d_model]."""
+        if not isinstance(token_ids, torch.Tensor):
+            raise TypeError("token_ids must be a PyTorch tensor.")
         if token_ids.ndim != 2:
             raise ValueError("token_ids must have shape [batch, sequence_length].")
+        if token_ids.shape[0] == 0:
+            raise ValueError("Input batch cannot be empty.")
+        if token_ids.dtype not in (torch.int32, torch.int64):
+            raise TypeError("token_ids must contain integer token IDs.")
         if token_ids.shape[1] == 0:
             raise ValueError("Input sequence cannot be empty.")
         if token_ids.shape[1] > self.context_length:
