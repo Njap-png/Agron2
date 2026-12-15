@@ -112,3 +112,37 @@ def test_inference_checkpoint_rejects_config_not_matching_saved_model(tmp_path):
             tmp_path / "model.pt", model, incompatible,
             {"name": "tokenizer", "revision": "v1"},
         )
+
+
+def test_transformer_checkpoint_round_trip_preserves_logits(tmp_path):
+    import torch
+
+    source = _small_transformer()
+    target = _small_transformer()
+    source.eval()
+    target.eval()
+    metadata = {"name": "tokenizer", "revision": "v1"}
+    tokens = torch.tensor([[1, 2, 3]], dtype=torch.long)
+    path = tmp_path / "transformer.pt"
+
+    with torch.no_grad():
+        expected = source(tokens)
+    InferenceCheckpoint.save(path, source, source.model_config, metadata)
+    InferenceCheckpoint.load(path, target, source.model_config, metadata)
+    with torch.no_grad():
+        actual = target(tokens)
+
+    torch.testing.assert_close(actual, expected)
+
+
+def test_inference_checkpoint_detects_metadata_tampering(tmp_path):
+    model = _small_transformer()
+    path = tmp_path / "model.pt"
+    metadata = {"name": "tokenizer", "revision": "v1"}
+    InferenceCheckpoint.save(path, model, model.model_config, metadata)
+    payload = torch.load(path, map_location="cpu", weights_only=True)
+    payload["tokenizer_metadata"]["revision"] = "tampered"
+    torch.save(payload, path)
+
+    with pytest.raises(ValueError, match="tokenizer fingerprint is invalid"):
+        InferenceCheckpoint.load(path, _small_transformer(), model.model_config, metadata)
