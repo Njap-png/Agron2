@@ -67,7 +67,7 @@ See [data governance status](M01_TECHNICAL_AUDIT.md) and the [technical-debt reg
 ## Project status and roadmap
 
 - M01 repository audit and executable baseline: completed; see [M01 technical audit](M01_TECHNICAL_AUDIT.md).
-- M02 engineering foundation: in progress.
+- M02 engineering foundation: completed; see [M02 engineering foundation report](M02_ENGINEERING_FOUNDATION.md).
 - Later milestones remain pending. See [full checklist](full_checklist.md).
 
 ## Configuration

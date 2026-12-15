@@ -12,6 +12,7 @@ This register tracks verified limitations; it is not a substitute for the milest
 | P1 | Duplicated Colab inference source | Packaged source differs in some file sizes from root tree | Make root implementation canonical and pin bundle to source revision |
 | P2 | Empty subsystem modules | Agent, memory, ARIE, sandbox and algorithm entry points include empty placeholders | Implement only in the relevant later milestones with contracts/tests |
 | P2 | No repository-wide license declaration | No root LICENSE found in inventory | Project owner must choose and approve a source license; do not infer one |
+| P2 | Legacy lint findings outside the primary language-model path | Initial whole-repository Ruff scan reported 74 findings in experimental, benchmark, notebook and test code | Address incrementally when those areas are actively maintained; primary model-path lint is a required CI gate |
 | P2 | No stable release/version policy | No release tags/version metadata were verified during M01 | Define versioning and artifact provenance before publishing releases |
 | P2 | Experimental architecture sprawl | Many alternate architecture packages coexist | Keep experimental code isolated; promote only with comparative evidence |
 

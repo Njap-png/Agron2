@@ -10,6 +10,10 @@ Do not publish credentials, private data, or a working exploit in a public issue
 
 ## Security expectations
 
+- Dataset downloads must use immutable, full commit hashes; the download helpers reject unpinned branch names.
+- Configurations validate model dimensions, numeric ranges and boolean flags before use.
+- Configured logging handlers redact common password, API-key, access-token and bearer-token assignments. This is defense in depth, not permission to log sensitive data.
+
 - Never commit API keys, passwords, tokens, private keys, or real user data.
 - Keep secrets in environment variables or the deployment platform's secret store.
 - Treat datasets, downloaded archives, model artifacts and generated code as untrusted.

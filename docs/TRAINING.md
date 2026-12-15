@@ -17,6 +17,10 @@ Before any training run:
 7. Run the tiny overfit and checkpoint save/resume tests.
 8. Estimate runtime, storage and compute cost before scaling.
 
+## Dataset acquisition
+
+The Hugging Face downloader requires a full 40-character commit hash and records it in the dataset manifest. The Physics Reasoning importer also requires an explicit immutable revision for remote downloads; its fixed HTTPS host is validated before the request. A local/offline byte fixture can still be supplied to the import function for tests. This revision pin does not replace the source-license review required before training.
+
 ## Pretraining
 
 The full pretraining configuration is `configs/pretraining_config.json`. It expects an initialization checkpoint, tokenizer files, a source registry, a manifest and a document directory. The default corpus paths were absent at the M01 audit. Do not create placeholder manifests or point the configuration at the pilot corpus to make the command appear runnable.
