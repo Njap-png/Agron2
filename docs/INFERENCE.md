@@ -18,6 +18,9 @@ Use `core.checkpointing.InferenceCheckpoint` for versioned inference artifacts. 
 ```python
 from core.checkpointing import InferenceCheckpoint
 
+# The model exposes its validated, canonical configuration.
+model_config = model.model_config
+
 InferenceCheckpoint.save(
     "artifacts/agron-inference.pt",
     model,
