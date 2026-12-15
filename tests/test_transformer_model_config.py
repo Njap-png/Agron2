@@ -88,3 +88,10 @@ def test_model_config_accepts_known_sibling_architecture_settings():
     assert config.d_model == 16
     assert model.model_config == config.to_dict()
     assert "state_dimension" not in model.model_config
+
+
+@pytest.mark.parametrize("fusion_method", ["learned", "attention", "both"])
+def test_model_config_accepts_hybrid_fusion_setting(fusion_method):
+    mapping = {**_mapping(), "fusion_method": fusion_method}
+    config = ModelConfig.from_mapping(mapping)
+    assert config.d_model == 16
