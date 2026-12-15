@@ -1,6 +1,7 @@
 ﻿"""Centralized logging configuration for Agron 2.0."""
 
 import logging
+import re
 from logging.handlers import RotatingFileHandler
 from pathlib import Path
 from typing import Optional, Union
@@ -11,6 +12,46 @@ DEFAULT_LOG_FORMAT = (
 )
 
 DEFAULT_DATE_FORMAT = "%Y-%m-%d %H:%M:%S"
+
+_SECRET_PATTERNS = (
+    re.compile(
+        r"(?i)\\b(api[_-]?key|access[_-]?token|refresh[_-]?token|password|passwd|secret)\\b"
+        r"(\\s*[:=]\\s*)(?:\"[^\"]*\"|'[^']*'|[^\\s,;]+)"
+    ),
+    re.compile(
+        r"(?i)(\\bauthorization\\s*[:=]\\s*bearer\\s+)[A-Za-z0-9._~+/-]+=*"
+    ),
+)
+
+
+class SecretRedactionFilter(logging.Filter):
+    """Redact common credential assignments from formatted log messages."""
+
+    def filter(self, record: logging.LogRecord) -> bool:
+        try:
+            message = record.getMessage()
+        except Exception:
+            message = "[unformattable log message]"
+
+        for pattern in _SECRET_PATTERNS:
+            if pattern.pattern.startswith("(?i)\\b"):
+                message = pattern.sub(r"\\1\\2[REDACTED]", message)
+            else:
+                message = pattern.sub(r"\\1[REDACTED]", message)
+
+        record.msg = message
+        record.args = ()
+        if record.exc_text:
+            for pattern in _SECRET_PATTERNS:
+                if pattern.pattern.startswith("(?i)\\b"):
+                    record.exc_text = pattern.sub(
+                        r"\\1\\2[REDACTED]", record.exc_text
+                    )
+                else:
+                    record.exc_text = pattern.sub(
+                        r"\\1[REDACTED]", record.exc_text
+                    )
+        return True
 
 _MANAGED_HANDLER_ATTRIBUTE = "_agron_managed_handler"
 
@@ -95,6 +136,7 @@ def configure_logging(
             console_handler = logging.StreamHandler()
             console_handler.setLevel(level)
             console_handler.setFormatter(formatter)
+            console_handler.addFilter(SecretRedactionFilter())
             new_handlers.append(console_handler)
 
         if file_logging:
@@ -111,6 +153,7 @@ def configure_logging(
             )
             file_handler.setLevel(level)
             file_handler.setFormatter(formatter)
+            file_handler.addFilter(SecretRedactionFilter())
             new_handlers.append(file_handler)
 
         for handler in new_handlers:
