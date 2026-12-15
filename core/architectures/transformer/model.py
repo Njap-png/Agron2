@@ -1,4 +1,6 @@
 
+import math
+
 import torch
 from torch import nn
 from torch.utils.checkpoint import checkpoint
@@ -98,6 +100,29 @@ class AgronTransformer(nn.Module, SequenceEncoderInterface):
 
         if d_model % n_heads != 0:
             raise ValueError("d_model must be divisible by n_heads.")
+
+        if (
+            isinstance(dropout, bool)
+            or not isinstance(dropout, (int, float))
+            or not math.isfinite(dropout)
+            or not 0.0 <= dropout < 1.0
+        ):
+            raise ValueError("dropout must be a finite number in [0, 1).")
+        if (
+            isinstance(layer_norm_eps, bool)
+            or not isinstance(layer_norm_eps, (int, float))
+            or not math.isfinite(layer_norm_eps)
+            or layer_norm_eps <= 0
+        ):
+            raise ValueError("layer_norm_eps must be a finite positive number.")
+        if not isinstance(tie_embeddings, bool):
+            raise TypeError("tie_embeddings must be a boolean.")
+        if not isinstance(use_bias, bool):
+            raise TypeError("use_bias must be a boolean.")
+        if not isinstance(activation, str) or not activation.strip():
+            raise ValueError("activation must be a non-empty string.")
+        if not isinstance(normalization, str) or not normalization.strip():
+            raise ValueError("normalization must be a non-empty string.")
 
         self.vocab_size = vocab_size
         self.context_length = context_length
