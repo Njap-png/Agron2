@@ -25,13 +25,13 @@ Run the automated tests and quality checks:
 python -m compileall -q core training data evaluation tests
 python -m pytest -q
 ruff check .
-ruff format --check .
+ruff format --check path/to/changed.py
 mypy
 bandit -r core training data evaluation -ll
 pip-audit -r requirements.txt
 ```
 
-The initial Ruff formatting check is informational until the repository has been normalized; lint, typing, and security findings should be handled rather than suppressed without review. GitHub Actions runs the CPU test and quality gates on pushes to `main`.
+Run the formatter check on changed files before submitting. Lint, typing, and security findings should be handled rather than suppressed without review. GitHub Actions runs the CPU test and quality gates on pushes to `main`.
 
 ## Repository map
 
