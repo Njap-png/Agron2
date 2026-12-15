@@ -5,6 +5,8 @@ import os
 import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
+import re
+from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
 from data.validate_datasets import (
@@ -22,10 +24,10 @@ RAW_DIR = PROJECT_ROOT / "data" / "raw"
 MANIFEST_DIR = PROJECT_ROOT / "data" / "manifests"
 
 SOURCE_REPOSITORY = "convaiinnovations/physics-reasoning-dataset"
-SOURCE_URL = (
+SOURCE_URL_TEMPLATE = (
     "https://huggingface.co/datasets/"
     + SOURCE_REPOSITORY
-    + "/resolve/main/physics_dataset_streaming.jsonl"
+    + "/resolve/{revision}/physics_dataset_streaming.jsonl"
 )
 
 EXISTING_PHYSICS_FILE = RAW_DIR / "science_physics" / "physgym.txt"
@@ -36,15 +38,41 @@ OUTPUT_ARCHIVE = (
 OUTPUT_MANIFEST = MANIFEST_DIR / "physics_reasoning_dataset.json"
 
 
-def download_source(url=SOURCE_URL, timeout=120):
-    """Download the published JSONL source and return its original bytes."""
+def _source_url(revision):
+    """Build the fixed Hugging Face URL for an immutable source revision."""
 
+    if not isinstance(revision, str) or not re.fullmatch(
+        r"[0-9a-f]{40}", revision
+    ):
+        raise ValueError(
+            "revision must be a full 40-character lowercase commit hash."
+        )
+
+    url = SOURCE_URL_TEMPLATE.format(revision=revision)
+    parsed = urlsplit(url)
+    if (
+        parsed.scheme != "https"
+        or parsed.hostname != "huggingface.co"
+        or parsed.port not in (None, 443)
+        or parsed.username is not None
+        or parsed.password is not None
+    ):
+        raise ValueError("Dataset source URL is not an approved HTTPS endpoint.")
+
+    return url
+
+
+def download_source(revision, timeout=120):
+    """Download the JSONL source from a pinned Hugging Face commit."""
+
+    url = _source_url(revision)
     request = Request(
         url,
         headers={"User-Agent": "Agron2-dataset-import/1.0"},
     )
 
-    with urlopen(request, timeout=timeout) as response:
+    # The URL is constructed above from a fixed host and validated commit hash.
+    with urlopen(request, timeout=timeout) as response:  # nosec B310
         return response.read()
 
 
@@ -240,6 +268,7 @@ def import_physics_reasoning(
     output_text=OUTPUT_TEXT,
     output_archive=OUTPUT_ARCHIVE,
     output_manifest=OUTPUT_MANIFEST,
+    source_revision=None,
 ):
     """Import a verified selection without overwriting existing files."""
 
@@ -251,8 +280,15 @@ def import_physics_reasoning(
                 f"Refusing to overwrite existing file: {destination}"
             )
 
+    source_url = None
+    if source_revision is not None:
+        source_url = _source_url(source_revision)
     if source_bytes is None:
-        source_bytes = download_source()
+        if source_revision is None:
+            raise ValueError(
+                "source_revision is required when downloading the remote dataset."
+            )
+        source_bytes = download_source(source_revision)
 
     source_records = parse_source_records(source_bytes)
     existing_pairs = existing_question_answer_pairs(
@@ -282,7 +318,7 @@ def import_physics_reasoning(
         "dataset_card": (
             "https://huggingface.co/datasets/" + SOURCE_REPOSITORY
         ),
-        "source_url": SOURCE_URL,
+        "source_url": source_url,
         "source_schema": {
             "x_t": "Original physics question",
             "x_next": "Worked solution or answer",
@@ -375,6 +411,11 @@ def main():
         description="Import Physics Reasoning examples into Agron2."
     )
     parser.add_argument(
+        "--revision",
+        required=True,
+        help="Full 40-character commit hash of the reviewed source revision.",
+    )
+    parser.add_argument(
         "--max-examples",
         type=int,
         default=903,
@@ -382,7 +423,10 @@ def main():
     )
     args = parser.parse_args()
 
-    import_physics_reasoning(max_examples=args.max_examples)
+    import_physics_reasoning(
+        max_examples=args.max_examples,
+        source_revision=args.revision,
+    )
 
 
 if __name__ == "__main__":
