@@ -1,0 +1,45 @@
+# Training guide
+
+## Current status
+
+**Do not start full pretraining or SFT yet.** The M01 audit found unresolved source permissions/provenance, SFT manifest drift, and a missing full pretraining corpus. The packaged initialization checkpoint is randomly initialized. These are gating issues, not optional warnings.
+
+## Required preflight
+
+Before any training run:
+
+1. Resolve and record the license, provenance, permitted use and revision of every source.
+2. Exclude sources with unclear or incompatible rights.
+3. Rebuild the tokenizer only from approved sources if its training corpus changes.
+4. Rebuild processed data and split manifests from pinned source revisions.
+5. Check document-level deduplication and train/validation/test leakage.
+6. Confirm tokenizer/model/checkpoint compatibility.
+7. Run the tiny overfit and checkpoint save/resume tests.
+8. Estimate runtime, storage and compute cost before scaling.
+
+## Pretraining
+
+The full pretraining configuration is `configs/pretraining_config.json`. It expects an initialization checkpoint, tokenizer files, a source registry, a manifest and a document directory. The default corpus paths were absent at the M01 audit. Do not create placeholder manifests or point the configuration at the pilot corpus to make the command appear runnable.
+
+## Pilot corpus
+
+`configs/pretraining_pilot_config.json` targets a small CC0 original-text pipeline fixture. M01 corrected its path separators. The current pilot manifest records zero tokens for the documents, so this corpus is suitable only for validating ingestion/control flow after token counting is corrected; it is not meaningful language-model training data.
+
+## Supervised fine-tuning
+
+The SFT configuration is `configs/sft_config.json`. The current `data/manifests/sft_split_manifest.json` fingerprints disagree with the tracked processed files. The trainer correctly rejects mismatched fingerprints. Do not disable verification or regenerate hashes until data rights and source membership are resolved.
+
+## Reproducibility record
+
+Every run should preserve:
+- source commit and clean/dirty working-tree state;
+- Python, PyTorch, CUDA/accelerator and dependency versions;
+- full resolved configuration and random seeds;
+- tokenizer ID/hash and dataset manifest/hash;
+- checkpoint source/hash;
+- training and validation loss by optimizer step;
+- optimizer, scheduler, scaler and RNG state in resumable checkpoints;
+- throughput, peak memory, duration and hardware;
+- evaluation report and known limitations.
+
+Do not commit large checkpoints or raw datasets unless the rights, storage and distribution policy explicitly allow it.
