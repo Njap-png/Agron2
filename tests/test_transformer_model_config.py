@@ -66,3 +66,25 @@ def test_model_exposes_a_defensive_copy_of_its_config():
     config = model.model_config
     config["dropout"] = 0.9
     assert model.model_config["dropout"] == 0.0
+
+
+def test_model_config_accepts_known_sibling_architecture_settings():
+    mapping = {
+        **_mapping(),
+        "state_dimension": 4,
+        "expansion_factor": 2,
+        "convolution_kernel": 3,
+        "dt_rank": 2,
+        "num_experts": 4,
+        "top_k": 2,
+        "num_heads": 4,
+        "kernel_size": 3,
+        "dilation_base": 2,
+        "layer_type": "s4",
+    }
+    config = ModelConfig.from_mapping(mapping)
+    model = TransformerArchitecture().build_model(mapping)
+
+    assert config.d_model == 16
+    assert model.model_config == config.to_dict()
+    assert "state_dimension" not in model.model_config
