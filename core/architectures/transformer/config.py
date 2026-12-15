@@ -58,10 +58,18 @@ class ModelConfig:
             if not isinstance(getattr(self, name), bool):
                 raise TypeError(f"{name} must be a boolean.")
 
-        if self.activation not in {"relu", "gelu", "silu"}:
+        if not isinstance(self.activation, str):
+            raise TypeError("activation must be a string.")
+        if not isinstance(self.normalization, str):
+            raise TypeError("normalization must be a string.")
+        activation = self.activation.lower()
+        normalization = self.normalization.lower()
+        if activation not in {"relu", "gelu", "silu"}:
             raise ValueError("activation must be one of: relu, gelu, silu.")
-        if self.normalization not in {"layernorm", "rmsnorm"}:
+        if normalization not in {"layernorm", "rmsnorm"}:
             raise ValueError("normalization must be layernorm or rmsnorm.")
+        object.__setattr__(self, "activation", activation)
+        object.__setattr__(self, "normalization", normalization)
 
     @classmethod
     def from_mapping(cls, values: Mapping[str, Any]) -> "ModelConfig":
@@ -82,12 +90,13 @@ class ModelConfig:
                 "Missing model configuration fields: " + ", ".join(sorted(missing))
             )
         allowed = set(cls.__dataclass_fields__)
-        unknown = set(values).difference(allowed)
+        envelope_fields = {"model_name", "architecture", "use_flash_attention", "training"}
+        unknown = set(values).difference(allowed | envelope_fields)
         if unknown:
             raise ValueError(
                 "Unknown model configuration fields: " + ", ".join(sorted(unknown))
             )
-        return cls(**dict(values))
+        return cls(**{key: value for key, value in values.items() if key in allowed})
 
     def to_dict(self) -> dict[str, Any]:
         """Return a JSON-serializable mapping of all model settings."""
