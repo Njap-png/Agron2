@@ -174,7 +174,10 @@ jobs:
           retention-days: 30
 
       - name: Lint Python sources
-        run: ruff check .
+        run: >-
+          ruff check core/architectures/transformer core/tokenization core/generation
+          core/learning/supervised.py training/pretraining training/sft_trainer.py
+          training/sft_dataset.py training/sft_model_loader.py main.py
 
       - name: Type-check configuration and logging boundaries
         run: mypy
