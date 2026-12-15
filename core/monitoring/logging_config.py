@@ -16,8 +16,7 @@ DEFAULT_DATE_FORMAT = "%Y-%m-%d %H:%M:%S"
 _SECRET_PATTERNS = (
     (
         re.compile(
-            r"(?i)\b(api[_-]?key|access[_-]?token|refresh[_-]?token|password|passwd|secret)\b"
-            r"(\s*[:=]\s*)(?:"[^"]*"|'[^']*'|[^\s,;]+)"
+            r"""(?i)\b(api[_-]?key|access[_-]?token|refresh[_-]?token|password|passwd|secret)\b(\s*[:=]\s*)(?:"[^"]*"|'[^']*'|[^\s,;]+)"""
         ),
         r"\1\2[REDACTED]",
     ),
