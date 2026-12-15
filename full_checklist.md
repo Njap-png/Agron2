@@ -708,3 +708,148 @@ Use these labels in notes and reports:
 ---
 
 **Guiding principle:** We are not trying to make the checklist look complete. We are building a system that demonstrably works, one verified milestone at a time.
+
+
+---
+
+# Part VI — Mandatory one-milestone-at-a-time execution protocol
+
+This protocol governs every milestone. It overrides any temptation to begin later milestones early.
+
+## A. Milestone control
+
+- [ ] Declare exactly one milestone as **ACTIVE**.
+- [ ] Keep every other milestone **NOT STARTED**, **BLOCKED**, or **NEEDS VERIFICATION** as appropriate.
+- [ ] Before starting, read the milestone's full scope, dependencies, and exit gate.
+- [ ] Create a milestone work plan listing sub-milestones, tasks, files likely affected, risks, tests, and evidence required.
+- [ ] Identify existing implementation that may be reused, repaired, or retired.
+- [ ] Do not expand scope mid-milestone without recording why and updating the plan.
+- [ ] If a newly discovered issue belongs to a later milestone, record it in the backlog; do not start that work unless it blocks the active milestone.
+- [ ] If a dependency from an earlier milestone is found broken, stop and resolve or formally reopen that earlier milestone before proceeding.
+
+## B. Standard work cycle for every sub-milestone
+
+1. **Inspect:** Read relevant code, configs, tests, history, and artifacts. Reproduce current behavior.
+2. **Specify:** Write the expected behavior, interfaces, edge cases, and acceptance tests.
+3. **Plan:** Identify the smallest safe implementation steps and affected files.
+4. **Implement:** Make focused changes; avoid unrelated refactors.
+5. **Test:** Run targeted tests first, then relevant integration and regression tests.
+6. **Debug:** Fix failures and repeat the tests; do not hide or skip unexplained failures.
+7. **Measure:** Capture quality, reliability, performance, and resource metrics where relevant.
+8. **Review:** Inspect the diff for correctness, security, maintainability, and unintended changes.
+9. **Document:** Update docs, configuration references, and evidence records.
+10. **Commit:** Commit a coherent, tested unit of work with a descriptive message.
+
+## C. Evidence required to mark a task DONE
+
+- [ ] The implementation or configuration is present at the expected location.
+- [ ] The intended behavior is demonstrated by a test or reproducible manual procedure.
+- [ ] Relevant edge cases and failure behavior are tested.
+- [ ] No unexplained test failures remain in the affected scope.
+- [ ] Regression tests pass.
+- [ ] Documentation reflects actual behavior.
+- [ ] The commit or artifact reference is recorded.
+- [ ] Any limitation or deferred item is explicitly documented.
+
+A task may be marked **DONE** only when its evidence is recorded. If code exists but has not been tested, use **NEEDS VERIFICATION**. If tests fail, use **IN PROGRESS** or **BLOCKED**, not DONE.
+
+## D. Formal milestone closeout review
+
+A milestone is not complete until all of the following are true:
+
+- [ ] Every required sub-milestone is DONE or explicitly resolved through an approved scope change.
+- [ ] Every mandatory acceptance criterion passes.
+- [ ] Relevant unit, integration, regression, and end-to-end tests pass.
+- [ ] Security, privacy, data integrity, and failure handling have been reviewed where applicable.
+- [ ] Performance/resource behavior is measured where relevant.
+- [ ] Documentation and configuration references are updated.
+- [ ] Known limitations and remaining technical debt are recorded.
+- [ ] Changes are committed and the commit references are recorded.
+- [ ] The milestone completion report is written.
+- [ ] The next milestone's dependencies are confirmed ready.
+
+Only then change the milestone status to **DONE** and activate the next milestone.
+
+## E. Required milestone completion report
+
+At the end of each milestone, produce a report containing:
+
+- **Milestone:** identifier and name.
+- **Outcome:** DONE, BLOCKED, or NOT DONE.
+- **Scope delivered:** what changed and what was intentionally excluded.
+- **Sub-milestones:** each status and evidence.
+- **Tests:** exact commands/procedures, pass/fail counts, and environment.
+- **Measurements:** benchmark, quality, latency, memory, or cost results where relevant.
+- **Commits:** commit hashes and changed-file summary.
+- **Defects:** fixed issues and unresolved issues.
+- **Risks/limitations:** what users and developers must know.
+- **Acceptance review:** criterion-by-criterion pass/fail.
+- **Next step:** the next milestone may start only if the exit gate is satisfied.
+
+## F. Change control and milestone reopening
+
+- [ ] Keep changes within the active milestone unless a dependency forces otherwise.
+- [ ] Do not silently rewrite earlier acceptance criteria to make a milestone appear complete.
+- [ ] If a later discovery invalidates an earlier result, reopen the affected milestone and record the reason.
+- [ ] Preserve stable commits/checkpoints before risky changes.
+- [ ] Prefer small commits that can be reviewed and reverted independently.
+- [ ] Never delete data, weights, or user artifacts without an explicit backup and approval.
+- [ ] Do not deploy, publish, or promote a model merely because a training run completed.
+
+## G. Progress reporting cadence
+
+At the beginning of a milestone:
+- [ ] State its objective, scope, dependencies, and exit gate.
+- [ ] List the sub-milestones and the order in which they will be completed.
+- [ ] Identify risks and the first concrete task.
+
+During a milestone:
+- [ ] Report what was inspected, changed, tested, and committed.
+- [ ] Keep a clear list of completed tasks, remaining tasks, blockers, and decisions needed.
+- [ ] Do not report a sub-milestone as complete without evidence.
+
+At milestone close:
+- [ ] Present the completion report.
+- [ ] Confirm whether the exit gate passed.
+- [ ] Ask for approval before moving to the next milestone if a material scope, cost, or product decision is required.
+
+## H. Active milestone register
+
+Only one row may be ACTIVE at a time.
+
+| Milestone | Status | Rule |
+|---|---|---|
+| M01 — Repository baseline and technical audit | ACTIVE NEXT | First milestone to execute |
+| M02 — Engineering foundation | NOT STARTED | Wait for M01 closeout |
+| M03 — Reliable core model and inference | NOT STARTED | Wait for M02 closeout |
+| M04 — Evaluation and quality assurance | NOT STARTED | Build/extend as M03 requires; formal milestone closeout remains ordered |
+| M05 — Curated and versioned training data | NOT STARTED | Wait for prerequisites |
+| M06 — Scalable training infrastructure | NOT STARTED | Wait for validated correctness and data |
+| M07 — Pretrained language model | NOT STARTED | Wait for M03–M06 prerequisites |
+| M08 — Instruction tuning and alignment | NOT STARTED | Wait for a validated base model |
+| M09 — Reasoning and specialized capabilities | NOT STARTED | Wait for reliable model/evaluation foundation |
+| M10 — Persistent memory | NOT STARTED | Wait for stable system interfaces |
+| M11 — Tool-use ecosystem | NOT STARTED | Wait for stable model and tool contracts |
+| M12 — Autonomous intelligence and agents | NOT STARTED | Wait for memory, tools, verification, and permissions |
+| M13 — ARIE recursive improvement | NOT STARTED | Wait for benchmark, isolation, and release gates |
+| M14 — Deployment and distribution | NOT STARTED | Wait for stable model/system artifacts |
+| M15 — Complete Agron 2.0 product | NOT STARTED | Final integration and release |
+
+**Ordering note:** Some test/evaluation work is a dependency that must be introduced earlier than its formal milestone. We may implement only the minimum prerequisite needed to validate the active milestone, while keeping the formal milestone sequence and closeout discipline intact. This does not authorize starting a second milestone.
+
+## I. First active milestone: M01
+
+M01 begins with repository discovery and verification, not feature development.
+
+- [ ] A01 — Inventory the full repository tree, default branch, workflows, configs, entry points, tests, and important artifacts.
+- [ ] A02 — Inventory and run the existing tests; record exact environment and failures.
+- [ ] A03 — Inspect tokenizer behavior and test encode/decode invariants.
+- [ ] A04 — Reproduce and isolate corrupted/repetitive generation.
+- [ ] A05 — Inspect model forward pass, tensor dimensions, causal masking, and numerical stability.
+- [ ] A06 — Inspect pretraining objective, labels, loss masking, gradients, and optimizer updates.
+- [ ] A07 — Inspect SFT data flow, split manifests, checkpoint save/resume, and loading.
+- [ ] A08 — Verify dataset counts, provenance, permissions, filtering, and leakage controls.
+- [ ] A09 — Run a small reproducible baseline evaluation and preserve its artifacts.
+- [ ] A10 — Publish the technical audit report and prioritized repair plan.
+
+**M01 completion condition:** A01–A10 are evidenced, critical defects and dependencies are ranked, the current system status is accurate, and the next milestone can be planned from verified facts. No large-scale training or broad feature expansion begins during M01.
