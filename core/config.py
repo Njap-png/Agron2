@@ -1,4 +1,5 @@
 ﻿import json
+import math
 from pathlib import Path
 from typing import Any
 
@@ -64,25 +65,65 @@ class AgronConfig:
             "d_ff",
         ]
 
+        if not isinstance(self.settings, dict):
+            raise ValueError("Configuration root must be a JSON object.")
+
         for key in required:
             if key not in self.settings:
                 raise ValueError(f"Missing configuration setting: {key}")
 
-        if self.settings["d_model"] % self.settings["n_heads"] != 0:
-            raise ValueError(
-                "d_model must be divisible by n_heads."
-            )
+        for key in ("model_name", "architecture"):
+            value = self.settings[key]
+            if not isinstance(value, str) or not value.strip():
+                raise ValueError(f"{key} must be a non-empty string.")
 
-        for key in [
+        integer_dimensions = (
             "vocab_size",
             "context_length",
             "d_model",
             "n_layers",
             "n_heads",
             "d_ff",
-        ]:
-            if self.settings[key] <= 0:
+        )
+        for key in integer_dimensions:
+            value = self.settings[key]
+            if isinstance(value, bool) or not isinstance(value, int):
+                raise ValueError(f"{key} must be an integer.")
+            if value <= 0:
                 raise ValueError(f"{key} must be greater than zero.")
+
+        if self.settings["d_model"] % self.settings["n_heads"] != 0:
+            raise ValueError("d_model must be divisible by n_heads.")
+
+        for key in ("dropout", "layer_norm_eps", "initializer_range"):
+            if key not in self.settings:
+                continue
+            value = self.settings[key]
+            if (
+                isinstance(value, bool)
+                or not isinstance(value, (int, float))
+                or not math.isfinite(value)
+            ):
+                raise ValueError(f"{key} must be a finite number.")
+            if key == "dropout":
+                if not 0.0 <= value < 1.0:
+                    raise ValueError("dropout must be in the range [0, 1).")
+            elif value <= 0:
+                raise ValueError(f"{key} must be greater than zero.")
+
+        for key in (
+            "tie_embeddings",
+            "use_bias",
+            "use_flash_attention",
+            "activation_checkpointing",
+        ):
+            if key in self.settings and not isinstance(self.settings[key], bool):
+                raise ValueError(f"{key} must be a boolean.")
+
+        if "training" in self.settings and not isinstance(
+            self.settings["training"], dict
+        ):
+            raise ValueError("training must be a JSON object.")
 
     def get(self, key: str, default=None):
         """Get a configuration value."""
