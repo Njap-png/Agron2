@@ -95,3 +95,8 @@ The initial evidence matrix is recorded in M05_SOURCE_GOVERNANCE_AUDIT.md. Next:
 ## GSM8K license-notice reconciliation (2026-12-16)
 
 Inspected `data/licenses/gsm8k/LICENSE` and confirmed that the MIT copyright and permission notice is present. Corrected the GSM8K provenance review and source registry to remove the stale notice-pending hold reason. GSM8K remains on HOLD because its historical acquisition revision was not pinned and document-level content review is incomplete. This is a documentation/evidence correction only; no source is approved and no data or training artifacts were changed.
+
+
+## Record-level provenance cardinality guard (2026-12-16)
+
+The processed-data builder and read-only dataset validator now reject acquisition manifests whose `source_document_ids` list length differs from the number of parsed source records. Previously, a short list could silently leave trailing records without source IDs. A regression test verifies that the builder fails before creating processed outputs. This enforces mapping completeness when IDs are supplied; it does not invent missing IDs or establish source rights. Existing historical processed outputs remain untouched.
