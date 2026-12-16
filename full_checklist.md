@@ -403,6 +403,8 @@
 
 ## M05 — Curated and versioned training data
 
+**Status: ACTIVE — sole active milestone.** See [M05_WORK_PLAN.md](M05_WORK_PLAN.md) and [M05_SOURCE_GOVERNANCE_AUDIT.md](M05_SOURCE_GOVERNANCE_AUDIT.md). No source has been newly approved and no training is authorized.
+
 ### M05.1 Source governance
 - [ ] Create a dataset source registry.
 - [ ] Record source, license, permitted use, collection date, and provenance.
