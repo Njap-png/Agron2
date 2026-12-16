@@ -1,3 +1,4 @@
+# Agron2 quality assurance: full CPU validation on every main-branch push.
 name: Agron2 quality assurance
 
 on:
