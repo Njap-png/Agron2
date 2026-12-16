@@ -596,3 +596,37 @@ class TestAdvancedSamplingIntegration:
         assert captured["min_p"] == 0.12
         assert captured["epsilon_cutoff"] == 0.01
         assert captured["eta_cutoff"] == 0.02
+
+
+class TestInvalidModelLogits:
+    @pytest.mark.parametrize(
+        "invalid_value, message",
+        [
+            (float("nan"), "invalid values"),
+            (float("inf"), "invalid values"),
+            (float("-inf"), "no valid next-token logits"),
+        ],
+    )
+    def test_rejects_invalid_next_token_logits(self, invalid_value, message):
+        from core.generation.engine import TextGenerator
+
+        class InvalidLogitsModel(nn.Module):
+            vocab_size = 8
+
+            def forward(self, token_ids):
+                logits = torch.zeros(
+                    token_ids.shape[0],
+                    token_ids.shape[1],
+                    self.vocab_size,
+                    device=token_ids.device,
+                )
+                logits[:, -1, 3] = invalid_value
+                if invalid_value == float("-inf"):
+                    logits[:, -1, :] = float("-inf")
+                return logits
+
+        with pytest.raises(ValueError, match=message):
+            TextGenerator(InvalidLogitsModel()).generate(
+                make_input(),
+                GenerationConfig(max_new_tokens=1),
+            )

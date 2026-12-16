@@ -278,3 +278,48 @@ def test_forward_rejects_invalid_token_tensor_boundaries(token_ids, error_type):
     model = create_model()
     with pytest.raises(error_type):
         model(token_ids)
+
+
+
+@pytest.mark.parametrize("activation", ["relu", "gelu", "silu"])
+@pytest.mark.parametrize("normalization", ["layernorm", "rmsnorm"])
+def test_supported_activation_and_normalization_have_finite_outputs_and_gradients(
+    activation, normalization
+):
+    model = create_model(activation=activation, normalization=normalization)
+    token_ids = torch.randint(0, 32, (2, 8))
+
+    logits = model(token_ids)
+    assert torch.isfinite(logits).all()
+
+    logits.square().mean().backward()
+    gradients = [
+        parameter.grad
+        for parameter in model.parameters()
+        if parameter.requires_grad
+    ]
+    assert gradients
+    assert all(gradient is not None for gradient in gradients)
+    assert all(torch.isfinite(gradient).all() for gradient in gradients)
+
+
+def test_tiny_optimizer_update_changes_parameters_with_finite_loss():
+    model = create_model()
+    token_ids = torch.randint(0, 32, (2, 8))
+    targets = torch.randint(0, 32, (2, 8))
+    optimizer = torch.optim.AdamW(model.parameters(), lr=1e-3)
+    before = model.output_projection.weight.detach().clone()
+
+    optimizer.zero_grad(set_to_none=True)
+    logits = model(token_ids)
+    loss = torch.nn.functional.cross_entropy(
+        logits.reshape(-1, model.vocab_size),
+        targets.reshape(-1),
+    )
+    assert torch.isfinite(loss)
+    loss.backward()
+    optimizer.step()
+
+    after = model.output_projection.weight.detach()
+    assert torch.isfinite(after).all()
+    assert not torch.equal(before, after)
