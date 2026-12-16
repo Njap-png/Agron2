@@ -78,3 +78,10 @@ The Hugging Face repository cards and official project terms were checked for re
 - Only after eligibility is proven, rebuild approved processed data and leakage-resistant splits into new versioned outputs. Preserve historical inputs/manifests.
 
 **M05.1 initial inventory result:** DONE as an inventory task; source eligibility is NOT DONE. No dataset is authorized for training by this report.
+
+
+## Source-ID reconciliation update — 2026-12-16
+
+Canonical registry IDs have now been added to the seven existing acquisition manifests referenced by the tokenizer provenance audit: `alpaca_cleaned`, `gsm8k`, `nan_do_python`, `nan_do_javascript`, `heimdall_cybersecurity`, `physgym`, and `physics_reasoning_dataset`. This resolves the missing canonical source-ID field at the acquisition-manifest layer and enables the existing processed-data builder/validator to propagate IDs on a future build.
+
+This is an identity-mapping repair only. It does not establish historical source revisions, document-level provenance, license permission, content/access approval, or training eligibility. The historical processed manifest and processed corpus remain unchanged; the JavaScript mapping in that historical manifest remains absent until a new versioned build is performed. Alpaca remains excluded; GSM8K, Nan-Do Python/JavaScript, Heimdall, PhysGym, and Physics Reasoning Dataset remain held/pending review as previously documented. No new data was acquired and no training was run.
