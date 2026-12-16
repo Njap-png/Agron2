@@ -221,6 +221,7 @@ jobs:
           tests/test_evaluation_suite.py
           tests/test_evaluation_manifest.py
           tests/test_evaluation_performance.py tests/test_evaluation_human_review.py
+          tests/test_evaluation_comparison.py
 
       - name: Lint Python sources
         run: >-
@@ -228,7 +229,7 @@ jobs:
           core/learning/supervised.py training/pretraining training/sft_trainer.py
           training/sft_dataset.py training/sft_model_loader.py main.py
           evaluation/evaluator.py evaluation/run_metadata.py evaluation/performance.py
-          evaluation/human_review.py
+          evaluation/human_review.py evaluation/comparison.py
           tests/test_evaluation_suite.py tests/test_evaluation_manifest.py
           tests/test_evaluation_performance.py tests/test_evaluation_human_review.py
           tests/test_evaluation_comparison.py
