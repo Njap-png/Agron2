@@ -314,3 +314,35 @@ def test_validator_rejects_acquisition_manifest_for_different_source(
         )
 
     assert source_path.is_file()
+
+
+def test_builder_rejects_incomplete_source_document_id_mapping(tmp_path, monkeypatch):
+    raw_dir = tmp_path / "raw"
+    acquisition_dir = tmp_path / "acquisition_manifests"
+    acquisition_dir.mkdir()
+    source_path = write_source(raw_dir, "english.txt", [
+        "User: Explain a useful programming concept.\\nAssistant: A variable stores a value.",
+        "User: Explain another useful programming concept.\\nAssistant: A function groups reusable instructions.",
+    ])
+    acquisition = {
+        "source_id": "synthetic_english",
+        "source_document_ids": ["upstream-doc-001"],
+        "output_file": str(source_path.resolve()),
+    }
+    (acquisition_dir / "english.json").write_text(
+        json.dumps(acquisition),
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(processed_builder, "MANIFEST_DIR", acquisition_dir)
+
+    with pytest.raises(ValueError, match="count must match parsed record count"):
+        build_processed_dataset(
+            raw_dir=raw_dir,
+            output_dir=tmp_path / "processed",
+            manifest_path=tmp_path / "manifest.json",
+            subjects={"english": ["english.txt"]},
+            improvements={},
+        )
+
+    assert not (tmp_path / "processed").exists()
+    assert not (tmp_path / "manifest.json").exists()
