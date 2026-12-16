@@ -1,0 +1,75 @@
+# M05 — Curated and versioned training data
+
+**Status:** ACTIVE  
+**Milestone:** M05 only. M06 and later milestones remain inactive.  
+**Execution constraints:** free/local/CPU-first; no paid compute; no pretraining or SFT; no new dataset acquisition until its rights and content review is complete; preserve existing raw and processed data unchanged unless a reviewed, reproducible rebuild is explicitly justified.
+
+## M04 dependency and closeout
+
+M04 is DONE. Its report is M04_EVALUATION_QUALITY_REPORT.md; full CPU CI passed in [run #116](https://github.com/Njap-png/Agron2/actions/runs/49752554739). M03 is also DONE.
+
+## Initial M05 inspection findings
+
+- The repository has an existing source registry at data/manifests/pretraining_source_registry.json and source/processed manifests. This is a foundation, not evidence that every source is eligible.
+- The read-only tokenizer provenance audit at data/manifests/tokenizer_provenance_audit.json reports six tokenizer corpus files with matching local size/SHA-256, seven mapped source entries, and **training_eligibility_established=false**.
+- Source status counts in that audit: four pending provenance review, one reviewed/excluded, one candidate held pending review, and one acquisition incomplete.
+- Alpaca Cleaned is explicitly excluded because the dataset card/upstream documentation identifies CC BY-NC 4.0 while repository metadata conflicts; its current imported files must remain excluded unless valid written rights or a valid alternative license is documented.
+- GSM8K is a candidate on hold: a pinned snapshot was used to reproduce the local file exactly and MIT terms were reviewed, but historical acquisition revision was not recorded and the required license notice location must be confirmed.
+- Nan-Do Python and JavaScript records declare Apache-2.0 at the dataset layer, but underlying CodeSearchNet repository licenses, record-level attribution, upstream hashes/IDs, and historical revisions are unresolved.
+- Heimdall cybersecurity has a declared Apache-2.0 label but lacks a completed independent provenance/license review and historical pinned revision.
+- PhysGym acquisition is incomplete; the related physics reasoning dataset is pending source-level review.
+- The dataset builder records file hashes and source metadata, validates records, and avoids overwriting existing outputs. It does not itself grant source rights or guarantee that every input is training-eligible.
+- docs/TRAINING.md explicitly prohibits full pretraining/SFT until provenance, source rights, splits, tokenizer/checkpoint compatibility, and cost preflight are resolved. The SFT manifest fingerprint drift remains a P0 issue.
+
+## Work plan and acceptance evidence
+
+1. **M05.1 — Source governance and registry audit**
+   - Inventory every source referenced by tokenizer, processed, SFT, and pretraining manifests.
+   - Reconcile source IDs, repository/dataset URLs, exact revisions, subset/configuration/split, acquisition files, hashes, license notices, and transformation lineage.
+   - Review source-level and document-level license evidence; distinguish declared labels from verified terms.
+   - Record attribution, share-alike, non-commercial, privacy, opt-out/removal, and third-party content obligations.
+   - Keep unclear, conflicting, incomplete, or unreviewed sources on HOLD/EXCLUDED; do not infer permission from public availability, code license, successful download, or local checksum.
+   - Add regression tests for fail-closed eligibility and source-registry validation where gaps are found.
+
+2. **M05.2 — Reproducible ingestion and normalization**
+   - Audit current raw-to-processed ingestion paths and manifest schemas.
+   - Ensure every accepted record maps to a source and source-document identifier where available.
+   - Validate UTF-8, empty/malformed/corrupt records, field extraction, record counts, and deterministic transformations.
+   - Preserve original raw files and historical manifests; use new versioned outputs for rebuilds.
+   - Ensure processing refuses sources that are not explicitly eligible for the intended use.
+   - Do not ingest or download new external corpora until their source review is complete.
+
+3. **M05.3 — Quality, privacy, and safety filtering**
+   - Measure exact and near duplicates at document/record level.
+   - Detect malformed, boilerplate, spam, low-quality, and machine-corrupted records.
+   - Add privacy/sensitive-data detection and a documented handling policy.
+   - Apply domain-specific quality and safety checks; preserve exclusion reasons and source lineage.
+   - Create a reproducible representative manual-review sample. Do not mark manual review complete without recorded decisions.
+
+4. **M05.4 — Dataset composition, splits, and versioning**
+   - Measure language, domain, length, token, and source distributions.
+   - Define intended dataset composition without balancing around unapproved sources.
+   - Create deterministic train/validation/test splits after eligibility is established.
+   - Prevent document and benchmark leakage across splits.
+   - Generate immutable manifests with source revisions, counts, hashes, preprocessing code/configuration, and split fingerprints.
+   - Resolve SFT processed-file/manifest fingerprint drift only from approved sources.
+   - Produce a dataset quality and provenance report before any training is considered.
+
+5. **Closeout**
+   - Run targeted data tests, full pytest, lint/type/security/dependency checks, and deterministic pipeline/split verification.
+   - Produce M05_DATA_QUALITY_REPORT.md with source-by-source decisions, exact commands/results, hashes, counts, split/leakage evidence, and limitations.
+   - Update full_checklist.md only for evidenced acceptance items.
+   - Do not start M06 or training until M05 exit gate passes and a separate training/cost decision is approved.
+
+## Risks and guardrails
+
+- The current audit explicitly says training eligibility is not established. The milestone must not silently turn candidate sources into approved sources.
+- A repository-level Apache-2.0 license does not automatically license third-party dataset contents or underlying source repositories.
+- Publicly accessible content is not automatically licensed for model training.
+- Existing tokenizer weights and processed corpora have provenance concerns; integrity hashes alone do not resolve rights.
+- Dataset quality, privacy, safety, and benchmark contamination require record-level checks, not only file-level manifests.
+- M05 is data engineering and governance only. It authorizes no pretraining, SFT, tokenizer retraining, paid compute, or unreviewed dataset acquisition.
+
+## First concrete task
+
+Build a source-by-source evidence matrix from the existing registry, acquisition manifests, provenance reviews, and tokenizer audit. Reconcile discrepancies and classify each source as VERIFIED_ELIGIBLE, HOLD, or EXCLUDED for the intended use. Do not change data files during this first audit.
