@@ -47,4 +47,5 @@ Generation controls such as maximum new tokens, sampling mode, temperature, top-
 
 ## Limitations
 
+- The current generator does not implement a key/value (KV) cache. It recomputes the model over the retained context for each generated token; context truncation bounds sequence length but does not remove this repeated compute.
 Do not expose the current random-initialization checkpoint as a usable assistant. Do not interpret fluent-looking fragments as evidence of training. Re-run the fixed evaluation suite after any future trained checkpoint and compare with the M01 baseline.
