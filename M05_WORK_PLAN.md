@@ -113,3 +113,10 @@ Auditing all seven acquired dataset manifests showed that none currently contain
 - All seven historical acquisition manifests lack an immutable upstream `source_revision`. The GSM8K manifest at commit `2986b75fb1feb86090f7392b5b0bd8ea9d8ca09c` (2026-11-12) also lacks that field. However, its separate provenance review records an exact byte-for-byte regeneration of the local 1,000-example file from pinned snapshot `740312add88f781978c0658806c59bc2815b9866`. This establishes snapshot equivalence, not the historical downloader revision, which the review explicitly says was not pinned.
 - The other six acquisitions have no equivalent snapshot-match evidence in the reviewed manifests. The downloader's current `--revision` requirement protects future downloads/resumes but cannot reconstruct old revisions. The Physics Reasoning archive SHA-256 identifies local bytes only, not an upstream commit.
 - Disposition: historical downloader revisions remain UNKNOWN. Preserve GSM8K's separately verified pinned-snapshot equivalence without claiming it was the original fetch revision. Do not substitute current upstream revisions or fabricate hashes. M05 remains ACTIVE and no source is approved by this audit.
+
+
+## PhysGym benchmark-contamination safeguard — 2026-12-16
+
+- Registry disposition is now explicit: PhysGym is `excluded_evaluation_only`, consistent with its dataset card's evaluation-only characterization and lack of a predefined split.
+- Added a regression test confirming that the SFT eligibility validator rejects a source carrying this exclusion, even if an attestation is regenerated against the updated registry.
+- This does not complete PhysGym's rights/provenance review or repair the partial acquisition. Its existing records remain unsuitable for training; raw/processed corpora and split manifests were left untouched.

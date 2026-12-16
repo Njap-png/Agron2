@@ -158,3 +158,19 @@ def test_blocks_revision_that_differs_from_registry_approval(tmp_path):
 
     with pytest.raises(ValueError, match="approved_revision"):
         validate(paths)
+
+
+def test_blocks_source_explicitly_reserved_for_evaluation_only(tmp_path):
+    paths = make_files(tmp_path)
+    _, registry_path, eligibility_path = paths
+    registry = json.loads(registry_path.read_text(encoding="utf-8"))
+    source = registry["sources"][0]
+    source["training_eligibility"] = "excluded_evaluation_only"
+    write_json(registry_path, registry)
+
+    eligibility = json.loads(eligibility_path.read_text(encoding="utf-8"))
+    eligibility["source_registry_sha256"] = sha256(registry_path)
+    write_json(eligibility_path, eligibility)
+
+    with pytest.raises(ValueError, match="training_eligibility='eligible'"):
+        validate(paths)

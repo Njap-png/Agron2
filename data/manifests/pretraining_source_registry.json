@@ -394,13 +394,15 @@
         "Acquisition manifest reports incomplete acquisition",
         "97 examples recorded",
         "Historical pinned revision not recorded",
-        "Declared CC0-1.0 does not itself establish document-level training approval"
+        "Declared CC0-1.0 does not itself establish document-level training approval",
+        "Explicitly reserved for evaluation only; must not be included in pretraining or SFT corpora."
       ],
       "acquisition_status": "incomplete",
       "approval_status": "candidate",
-      "training_eligibility": "held_pending_acquisition_and_review",
+      "training_eligibility": "excluded_evaluation_only",
       "acquisition_manifest": "data/manifests/physgym.json",
-      "historical_source_revision": null
+      "historical_source_revision": null,
+      "review_decision": "Exclude from training; reserve for evaluation only to prevent benchmark contamination."
     },
     {
       "source_id": "physics_reasoning_dataset",
