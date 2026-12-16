@@ -49,7 +49,7 @@ File integrity is not proof of source permission. A declared license field, a su
 2. Several completed acquisitions lack historical pinned revisions.
 3. Nan-Do code datasets lack underlying repository license mapping, attribution, upstream parquet hashes, and preserved record-level IDs.
 4. Heimdall lacks completed independent provenance/license review.
-5. GSM8K has a verified MIT notice recorded in its provenance review, but its audit still says the planned notice location must be confirmed; reconcile this discrepancy before eligibility.
+5. GSM8K's MIT notice is present at data/licenses/gsm8k/LICENSE and matches the required copyright and permission notice. The provenance review has been corrected to remove the stale notice-pending reason. Historical acquisition revision and document-level content review remain unresolved.
 6. PhysGym is partial; do not treat its 97 records as an approved dataset.
 7. The tokenizer audit maps Nan-Do JavaScript to a processed source file but reports `processed_manifest_reference_found: false`.
 8. SFT split-manifest fingerprints disagree with current processed files, as recorded in docs/TRAINING.md and the M01 technical audit.
@@ -85,3 +85,8 @@ The Hugging Face repository cards and official project terms were checked for re
 Canonical registry IDs have now been added to the seven existing acquisition manifests referenced by the tokenizer provenance audit: `alpaca_cleaned`, `gsm8k`, `nan_do_python`, `nan_do_javascript`, `heimdall_cybersecurity`, `physgym`, and `physics_reasoning_dataset`. This resolves the missing canonical source-ID field at the acquisition-manifest layer and enables the existing processed-data builder/validator to propagate IDs on a future build.
 
 This is an identity-mapping repair only. It does not establish historical source revisions, document-level provenance, license permission, content/access approval, or training eligibility. The historical processed manifest and processed corpus remain unchanged; the JavaScript mapping in that historical manifest remains absent until a new versioned build is performed. Alpaca remains excluded; GSM8K, Nan-Do Python/JavaScript, Heimdall, PhysGym, and Physics Reasoning Dataset remain held/pending review as previously documented. No new data was acquired and no training was run.
+
+
+## GSM8K notice reconciliation — 2026-12-16
+
+The tracked `data/licenses/gsm8k/LICENSE` file was inspected and contains the MIT copyright notice and permission notice required by the recorded license. The provenance review previously listed notice placement as a hold reason despite also recording the notice file and `notice_preservation_status: preserved`. That stale reason has been removed. GSM8K remains on HOLD because the original downloader did not pin its revision and document-level content review is still pending; this correction does not grant training eligibility.
