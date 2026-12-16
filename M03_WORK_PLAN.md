@@ -1,43 +1,39 @@
 # M03 — Reliable core model and inference architecture
 
-**Status:** ACTIVE  
-**Milestone:** M03 only. M04 and later milestones remain inactive.  
+**Status:** DONE  
+**Milestone:** M03 complete. M04 and later milestones remain inactive.  
 **Scope:** configuration and interfaces; primary decoder Transformer correctness; generation behavior; model/checkpoint compatibility.  
-**Constraints:** free/local/CPU verification first; no model training; no paid compute; do not edit full_checklist.md except evidence-based status updates.
+**Constraints:** free/local/CPU verification first; no model training; no paid compute.
 
-## Inspection findings
+## Completed implementation
 
-- The primary model is `core/architectures/transformer/model.py`, using learned token and positional embeddings, pre-normalized residual blocks, PyTorch scaled-dot-product causal attention, feed-forward layers, final normalization, and a vocabulary projection.
-- The Transformer currently validates dimensions and initializer range, but direct constructor calls do not consistently validate dropout, normalization epsilon, or boolean/configuration option types. The JSON config loader has separate validation, so bypassing it leaves a weaker boundary.
-- The model input path checks rank, empty sequence, and context length, but does not explicitly reject an empty batch or non-integer token tensors before embedding lookup.
-- Generation has typed immutable configuration, logits validation, greedy/sampling/beam paths, EOS handling, and restores the model's original train/eval state after generation.
-- SFT checkpointing already has a versioned schema, identity fingerprint, RNG capture, atomic replacement, compatibility checks, and rollback-on-restore-failure. It is a training-resume format, not automatically a versioned inference-artifact contract.
-- The packaged Colab inference bundle is a snapshot; root implementation remains canonical.
-- Existing tests cover causal non-leakage, output shapes, tied/untied weights, gradients, activation checkpointing, generation configuration, EOS, batching, and deterministic generation. They do not yet prove all direct-constructor validation boundaries or a complete model/tokenizer/config inference artifact compatibility contract.
+- Added immutable, typed ModelConfig validation and a canonical adapter for the shared repository configuration envelope, including known sibling-architecture settings.
+- Hardened direct Transformer constructor validation and token tensor boundaries: dimensions, divisibility, dropout, normalization epsilon, option types, empty batches/sequences, integer token IDs, context length, and vocabulary bounds.
+- Added/expanded tests for causal non-leakage, model dimensions, tied/untied embeddings, positional/context limits, initialization, finite forward values and gradients, supported activations/normalizations, and a tiny optimizer update.
+- Verified generation behavior for greedy and seeded sampling, EOS/min/max length, top-k/top-p, malformed prompts, context truncation, independent batching, invalid logits, and model training-state restoration.
+- Added versioned inference checkpoint save/load with tensor-only state, config/tokenizer fingerprints, atomic writes, weights-only loading, strict key/shape validation, mismatch rejection, and output-equivalence tests.
+- Documented the inference contract and explicit KV-cache and random-initialization limitations.
 
-## Execution plan and acceptance evidence
+## Verification
 
-1. **Configuration and interfaces**
-   - Make direct model construction enforce the same numeric/type invariants as the canonical config loader.
-   - Define and test explicit token tensor shape, dtype, batch, sequence, and vocabulary boundaries.
-   - Verify architecture adapter defaults and optional fields.
-2. **Core Transformer**
-   - Test embedding and output-projection dimensions, positional limits, causal masking, residual/norm paths, initialization, parameter counts, finite forward values, finite gradients, and a tiny optimizer update.
-   - Test supported normalization and activation options and reject invalid values cleanly.
-3. **Generation**
-   - Test greedy and seeded sampling determinism, EOS/minimum/maximum length, top-k/top-p boundaries, malformed prompts, context truncation, batch independence, and preservation of model training state.
-   - Test that invalid logits and invalid token configuration fail clearly.
-4. **Checkpoint compatibility**
-   - Specify a versioned inference checkpoint payload containing model state, model configuration, tokenizer identity/metadata, and format version.
-   - Validate strict loading, key/shape mismatch errors, incompatible tokenizer/config rejection, and save/load output equivalence without unpickling arbitrary objects.
-5. **Closeout**
-   - Run targeted tests, full pytest, lint/type/security checks, and CPU CI.
-   - Record exact commands, counts, environment, limitations, commit hashes, and any remaining blocker in `M03_RELIABLE_CORE_MODEL.md`.
-   - Mark M03 DONE only if every M03 acceptance item and the exit gate is evidenced.
+- Full CI: [run #80 — success](https://github.com/Njap-png/Agron2/actions/runs/49729284644)
+- Verified commit: 84bfa8ae9b960b16120138ce32877a24661d7245
+- Environment: GitHub-hosted Ubuntu, Python 3.11.18, CPU.
+- Full pytest: **6,567 passed, 2 skipped, 112 warnings, 2 subtests passed**.
+- CI steps passed: dependency installation, module compilation, tiny next-token overfit smoke test, packaged checkpoint/tokenizer/generation verification, evaluation artifact preservation, Ruff, mypy, Bandit, pip-audit, and full pytest.
+- pip-audit: no known vulnerabilities.
+- CUDA-only tests were skipped because the runner is CPU-only.
 
-## Known dependencies and guardrails
+See [M03_RELIABLE_CORE_MODEL.md](M03_RELIABLE_CORE_MODEL.md) for the complete evidence and limitations.
 
-- Data governance remains unresolved; no pretraining or SFT run is authorized by this milestone.
-- No verified pretrained checkpoint is available; random initialization is not a usable language model.
-- The current CPU/free CI runner cannot validate CUDA-only execution.
-- Do not claim conversational quality from architecture tests or tiny overfit smoke tests.
+## Limitations and guardrails
+
+- No KV cache is implemented; generation recomputes the retained context for every token. This is documented in docs/INFERENCE.md.
+- The packaged checkpoint is fresh random initialization and produces corrupted output. Passing software tests does not establish conversational quality or a usable trained model.
+- CUDA behavior is not verified by CPU CI.
+- Inference checkpoint format is version 1. Unsupported versions are rejected; no migration is applicable until a later schema version exists.
+- Data governance/provenance remains unresolved. No pretraining or SFT is authorized by M03.
+
+## Exit decision
+
+M03's documented software contracts and acceptance tests are complete, and the full CPU CI pipeline passed. Known limitations are explicit and do not block the defined architecture/inference correctness scope. **M03 is DONE.** M04 and later milestones remain inactive until explicitly started.
