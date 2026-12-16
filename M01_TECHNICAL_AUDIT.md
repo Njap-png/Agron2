@@ -30,7 +30,7 @@ The default branch contains 684 tracked files across configuration, model, train
 
 The main language-model execution path is:
 
-1. `configs/model_config.json` defines an 8,192-token vocabulary, 512-token context, 384-dimensional hidden state, 4 Transformer blocks, 6 attention heads, and 1,536-dimensional feed-forward layers.
+1. `configs/model_config.json` defines the model vocabulary size, context length, hidden-state width, Transformer depth, attention-head count, and feed-forward width.
 2. `core/tokenization/tokenizer.py` loads the Byte-Level BPE tokenizer and validates vocabulary and special-token IDs.
 3. `core/architectures/transformer/model.py` implements the decoder-only Transformer with pre-normalized residual blocks and tied input/output embeddings by default.
 4. `core/architectures/transformer/attention.py` uses PyTorch scaled dot-product attention with `is_causal=True`.
