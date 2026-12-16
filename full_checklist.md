@@ -482,37 +482,39 @@
 
 ## M03 — Reliable core model and inference architecture
 
+**Status: DONE — evidence:** [M03_RELIABLE_CORE_MODEL.md](M03_RELIABLE_CORE_MODEL.md); [full CPU CI run #80](https://github.com/Njap-png/Agron2/actions/runs/49729284644).
+
 ### M03.1 Configuration and interfaces
-- [ ] Define typed, validated model configuration.
-- [ ] Define stable tokenizer, model, generation, and checkpoint interfaces.
-- [ ] Validate configuration compatibility and defaults.
-- [ ] Keep experimental components from silently changing production behavior.
+- [x] Define typed, validated model configuration.
+- [x] Define stable tokenizer, model, generation, and checkpoint interfaces.
+- [x] Validate configuration compatibility and defaults.
+- [x] Keep experimental components from silently changing production behavior.
 
 ### M03.2 Core components
-- [ ] Validate token embeddings and output projection.
-- [ ] Validate positional representation.
-- [ ] Validate attention and causal masking.
-- [ ] Validate feed-forward layers.
-- [ ] Validate normalization and residual connections.
-- [ ] Validate parameter initialization and model dimensions.
-- [ ] Validate forward pass shapes and numerical stability.
-- [ ] Validate loss and gradient flow.
+- [x] Validate token embeddings and output projection.
+- [x] Validate positional representation.
+- [x] Validate attention and causal masking.
+- [x] Validate feed-forward layers.
+- [x] Validate normalization and residual connections.
+- [x] Validate parameter initialization and model dimensions.
+- [x] Validate forward pass shapes and numerical stability.
+- [x] Validate loss and gradient flow.
 
 ### M03.3 Generation
-- [ ] Define generation API and defaults.
-- [ ] Implement greedy and sampling strategies.
-- [ ] Implement stop tokens and length constraints.
-- [ ] Implement safe batching and cache behavior if supported.
-- [ ] Validate deterministic behavior under fixed settings.
-- [ ] Add generation tests for empty, short, long, and malformed prompts.
+- [x] Define generation API and defaults.
+- [x] Implement greedy and sampling strategies.
+- [x] Implement stop tokens and length constraints.
+- [x] Implement safe batching; KV cache is not implemented and this limitation is documented.
+- [x] Validate deterministic behavior under fixed settings.
+- [x] Add generation tests for empty, short, long, and malformed prompts.
 
 ### M03.4 Checkpoint compatibility
-- [ ] Define checkpoint schema and version.
-- [ ] Validate model/tokenizer/config matching.
-- [ ] Provide clear errors for incompatible checkpoints.
-- [ ] Test checkpoint migration when schema changes.
+- [x] Define checkpoint schema and version.
+- [x] Validate model/tokenizer/config matching.
+- [x] Provide clear errors for incompatible checkpoints.
+- [x] No schema migration was required for version 1; unsupported versions are rejected. Add migration tests when a later schema version is introduced.
 
-**Exit gate:** Core model and inference components have documented contracts and passing tests.
+**Exit gate:** Core model and inference components have documented contracts and passing tests. **PASSED.**
 
 ## M02 — Engineering foundation
 
