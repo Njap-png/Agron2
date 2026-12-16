@@ -97,6 +97,7 @@ jobs:
           from core.generation.config import GenerationConfig
           from core.generation.text_generator import AgronTextGenerator
           from evaluation.evaluator import EvaluationSuite
+          from evaluation.performance import benchmark_inference, save_benchmark_report
 
           archive = Path("colab_gpu_inference/agron2_gpu_inference.zip")
           with zipfile.ZipFile(archive) as package:
@@ -163,6 +164,23 @@ jobs:
                   ).evaluate(generator)
                   for name, report in reports.items():
                       print("Evaluation:", name, report["summary"])
+
+                  performance_report = benchmark_inference(
+                      generator,
+                      ["Explain photosynthesis in simple terms."],
+                      generation_config=GenerationConfig(
+                          max_new_tokens=24,
+                          do_sample=False,
+                          seed=42,
+                      ),
+                      warmup_runs=1,
+                      repetitions=3,
+                  )
+                  save_benchmark_report(
+                      performance_report,
+                      "m01-evaluation-results/inference_performance.json",
+                  )
+                  print("Inference performance:", performance_report["summary"])
           PY
 
       - name: Preserve baseline evaluation reports
