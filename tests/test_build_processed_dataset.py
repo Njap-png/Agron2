@@ -321,8 +321,8 @@ def test_builder_rejects_incomplete_source_document_id_mapping(tmp_path, monkeyp
     acquisition_dir = tmp_path / "acquisition_manifests"
     acquisition_dir.mkdir()
     source_path = write_source(raw_dir, "english.txt", [
-        "User: Explain a useful programming concept.\\nAssistant: A variable stores a value.",
-        "User: Explain another useful programming concept.\\nAssistant: A function groups reusable instructions.",
+        "User: Explain a useful programming concept.\nAssistant: A variable stores a value.",
+        "User: Explain another useful programming concept.\nAssistant: A function groups reusable instructions.",
     ])
     acquisition = {
         "source_id": "synthetic_english",
@@ -353,8 +353,8 @@ def test_builder_reports_missing_record_level_provenance_without_inventing_ids(
 ):
     raw_dir = tmp_path / "raw"
     source_path = write_source(raw_dir, "english.txt", [
-        "User: Explain a useful programming concept.\\nAssistant: A variable stores a value.",
-        "User: Explain another useful programming concept.\\nAssistant: A function groups reusable instructions.",
+        "User: Explain a useful programming concept.\nAssistant: A variable stores a value.",
+        "User: Explain another useful programming concept.\nAssistant: A function groups reusable instructions.",
     ])
     acquisition_dir = tmp_path / "acquisition_manifests"
     acquisition_dir.mkdir()
