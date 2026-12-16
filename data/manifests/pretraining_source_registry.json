@@ -241,7 +241,8 @@
         "Upstream file main/train-00000-of-00001.parquet has SHA256 ea82612ea9582142387730c793eb67d3b12849002bc0b7fa6f8efafa7351419d",
         "Local raw file exactly regenerates from the pinned snapshot",
         "Historical downloader did not pin the revision; do not claim the original acquisition revision is independently proven",
-        "Document-level content and license review remains required"
+        "Document-level content and license review remains required",
+        "The MIT copyright and permission notice is present at data/licenses/gsm8k/LICENSE; retain it with any copies or substantial portions."
       ],
       "acquisition_status": "completed",
       "approval_status": "candidate",
