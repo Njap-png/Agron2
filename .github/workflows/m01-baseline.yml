@@ -173,11 +173,21 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
+      - name: Validate evaluation manifest and performance harness
+        run: >-
+          python -m pytest -q
+          tests/test_evaluation_suite.py
+          tests/test_evaluation_manifest.py
+          tests/test_evaluation_performance.py
+
       - name: Lint Python sources
         run: >-
           ruff check core/architectures/transformer core/tokenization core/generation
           core/learning/supervised.py training/pretraining training/sft_trainer.py
           training/sft_dataset.py training/sft_model_loader.py main.py
+          evaluation/evaluator.py evaluation/run_metadata.py evaluation/performance.py
+          tests/test_evaluation_suite.py tests/test_evaluation_manifest.py
+          tests/test_evaluation_performance.py
 
       - name: Type-check configuration and logging boundaries
         run: mypy
