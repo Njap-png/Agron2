@@ -221,7 +221,8 @@ jobs:
           tests/test_evaluation_suite.py
           tests/test_evaluation_manifest.py
           tests/test_evaluation_performance.py tests/test_evaluation_human_review.py
-          tests/test_evaluation_comparison.py
+          tests/test_evaluation_comparison.py tests/test_sft_data_eligibility.py
+          tests/test_build_processed_dataset.py
 
       - name: Lint Python sources
         run: >-
