@@ -66,23 +66,17 @@ M03 is DONE. The documentation/checklist closeout commit `0d4ba366d2e2b55615fd3e
 
 ## Progress recorded
 
-M04 remains ACTIVE; the exit gate has not yet been declared passed.
+**M04 status: DONE — 2026-12-16.** The defined engineering exit gate passed on commit `9b2e503b04c75802e23f14b7c0885ee17b28e0f2`; see M04_EVALUATION_QUALITY_REPORT.md.
 
-- Completed the initial test inventory and historical benchmark assessment: see M04_TEST_INVENTORY.md and M04_BASELINE_ASSESSMENT.md.
-- Added evaluation/benchmark_manifest.json (v1.0.0) with stable suite IDs, case counts, scoring caveats, and explicit not-implemented capability areas. The case prompts and expected checks remain version-controlled in the evaluator default case definitions.
-- Added evaluation/run_metadata.py and attached provenance metadata to each EvaluationSuite report: source revision, model/tokenizer/config fingerprints where available, generation settings, and runtime environment.
-- Added evaluation/performance.py for repeated end-to-end measurements on an already loaded generator. Cold-start and time-to-first-token are explicitly unavailable with the current API.
-- Added evaluation/human_review.py and evaluation/HUMAN_REVIEW_RUBRIC.md for blind, unscored review queues; no human ratings have been collected.
-- Added evaluation/comparison.py for descriptive baseline deltas without unsupported statistical or release-threshold claims.
-- Added focused tests for the manifest, provenance, performance, review queue, and comparison contracts.
-- Expanded CI to run the evaluation contract tests, lint the new evaluation paths, generate fresh evaluation/performance/comparison/review artifacts, and run Gitleaks secret scanning.
-- CI for the latest complete change set is pending; no M04 tests are claimed as passed until the final head run completes.
+- CI workflow [#116](https://github.com/Njap-png/Agron2/actions/runs/49752554739) completed successfully.
+- Full suite: 6,592 passed, 2 skipped (CUDA unavailable), 112 warnings, 2 subtests passed; 22.81 seconds.
+- Compile, tiny overfit smoke, packaged checkpoint/tokenizer/generation, historical report preservation, evaluation manifest/performance validation, Ruff, mypy, Bandit, Gitleaks (no leaks), and pip-audit (no known vulnerabilities) passed.
+- Inspected the uploaded m04-evaluation-reports artifact: four evaluator reports, baseline comparison, 60-item unreviewed human-review queue, and CPU inference report.
+- CPU inference smoke baseline: median 0.194420 s, mean 0.194617 s, p95 0.195263 s, aggregate 123.319 generated tokens/s; already-loaded generator, one prompt, three measured repetitions.
+- Human review remains unperformed; no subjective scores are claimed. Tool-use, persistent-memory, and multi-agent evaluations remain not implemented/not applicable.
+- Runtime support evidence is Python 3.11 CPU only. CUDA, cold-start, TTFT, and reliable CPU peak tensor memory remain unavailable/unverified.
+- Historical baseline preservation CI step passed; new results are stored in the run artifact.
 
-## Remaining M04 acceptance work
+## M04 closeout
 
-1. Verify targeted and full CI on the latest commit; fix all failures.
-2. Inspect the generated M04 artifact bundle for evaluation reports, human-review queue, baseline comparison, and CPU inference measurements.
-3. Confirm the benchmark manifest and report schema are consistent with all evaluator outputs and that historical baseline files remain unchanged.
-4. Document the supported runtime as Python 3.11 CPU-tested; CUDA is optional and unverified on the current runner.
-5. Complete the M04 report with exact test counts, run URL, commit, measured performance values, and explicit human-review status.
-6. Mark checklist items DONE only where the evidence exists; keep unsupported tool/memory/agent benchmarks marked not implemented.
+The report records exact commands/results, benchmark denominators, baseline deltas, performance scope, human-review status, limitations, and criterion-by-criterion acceptance. M04 is DONE; M05 is the next milestone and may be activated as the sole active milestone.
