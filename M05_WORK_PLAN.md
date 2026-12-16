@@ -100,3 +100,8 @@ Inspected `data/licenses/gsm8k/LICENSE` and confirmed that the MIT copyright and
 ## Record-level provenance cardinality guard (2026-12-16)
 
 The processed-data builder and read-only dataset validator now reject acquisition manifests whose `source_document_ids` list length differs from the number of parsed source records. Previously, a short list could silently leave trailing records without source IDs. A regression test verifies that the builder fails before creating processed outputs. This enforces mapping completeness when IDs are supplied; it does not invent missing IDs or establish source rights. Existing historical processed outputs remain untouched.
+
+
+## Explicit record-level provenance coverage (2026-12-16)
+
+Auditing all seven acquired dataset manifests showed that none currently contains a `source_document_ids` array. This is a real lineage gap: canonical `source_id` values identify the dataset family but do not identify individual upstream records. The validator and processed-data builder now report source-record totals, mapped/unmapped record counts and coverage ratio; null or absent upstream IDs remain explicitly unmapped. A regression test verifies that partial mappings are reported honestly without fabricating IDs. This does not retroactively modify the existing processed corpus.
