@@ -16,6 +16,8 @@ DEFAULT_FILE_PATHS = {
     "tokenizer_metadata": PROJECT_ROOT / "data" / "processed_expanded" / "tokenizer_metadata.json",
     "model_config": PROJECT_ROOT / "configs" / "model_config.json",
     "processed_dataset_manifest": PROJECT_ROOT / "data" / "manifests" / "processed_dataset_expanded_manifest.json",
+    "source_registry": PROJECT_ROOT / "data" / "manifests" / "pretraining_source_registry.json",
+    "training_data_eligibility": PROJECT_ROOT / "data" / "manifests" / "sft_training_eligibility.json",
 }
 
 
