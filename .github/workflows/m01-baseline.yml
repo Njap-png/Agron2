@@ -99,6 +99,7 @@ jobs:
           from evaluation.evaluator import EvaluationSuite
           from evaluation.performance import benchmark_inference, save_benchmark_report
           from evaluation.human_review import build_human_review_queue, save_human_review_queue
+          from evaluation.comparison import compare_evaluation_reports
 
           archive = Path("colab_gpu_inference/agron2_gpu_inference.zip")
           with zipfile.ZipFile(archive) as package:
@@ -172,6 +173,22 @@ jobs:
                       "m01-evaluation-results/human_review_queue.json",
                   )
 
+                  baseline_reports = {
+                      name: json.loads(
+                          (Path("evaluation/results") / f"agron2_initial_{name}.json")
+                          .read_text(encoding="utf-8")
+                      )
+                      for name in reports
+                  }
+                  comparison_report = compare_evaluation_reports(
+                      baseline_reports,
+                      reports,
+                  )
+                  save_benchmark_report(
+                      comparison_report,
+                      "m01-evaluation-results/baseline_comparison.json",
+                  )
+
                   performance_report = benchmark_inference(
                       generator,
                       ["Explain photosynthesis in simple terms."],
@@ -214,6 +231,7 @@ jobs:
           evaluation/human_review.py
           tests/test_evaluation_suite.py tests/test_evaluation_manifest.py
           tests/test_evaluation_performance.py tests/test_evaluation_human_review.py
+          tests/test_evaluation_comparison.py
 
       - name: Type-check configuration and logging boundaries
         run: mypy
