@@ -403,10 +403,10 @@
 
 ## M05 — Curated and versioned training data
 
-**Status: ACTIVE — sole active milestone.** See [M05_WORK_PLAN.md](M05_WORK_PLAN.md) and [M05_SOURCE_GOVERNANCE_AUDIT.md](M05_SOURCE_GOVERNANCE_AUDIT.md). No source has been newly approved and no training is authorized.
+**Status: ACTIVE — sole active milestone.** See [M05_WORK_PLAN.md](M05_WORK_PLAN.md) and [M05_SOURCE_GOVERNANCE_AUDIT.md](M05_SOURCE_GOVERNANCE_AUDIT.md). Full CPU CI passed in [run #137](https://github.com/Njap-png/Agron2/actions/runs/49760900497). Canonical source IDs were added to seven acquisition manifests; this is metadata reconciliation only. No source has been newly approved and no training is authorized.
 
 ### M05.1 Source governance
-- [ ] Create a dataset source registry.
+- [x] Create a dataset source registry. (Existing registry audited; see M05_SOURCE_GOVERNANCE_AUDIT.md.)
 - [ ] Record source, license, permitted use, collection date, and provenance.
 - [ ] Reject data with unclear or incompatible rights.
 - [ ] Define privacy and sensitive-data handling rules.
@@ -438,6 +438,8 @@
 - [ ] Produce a data quality report before training.
 
 **Exit gate:** Every training dataset has documented provenance, permissions, statistics, quality checks, version, and leakage-resistant splits.
+
+**Evidence update (2026-12-16):** The source registry exists and has been audited. Canonical `source_id` fields are now present in the seven existing acquisition manifests used by the tokenizer provenance audit. Source revisions, record-level provenance, rights/content/access approvals, privacy filtering, quality statistics, versioned rebuilds, and leakage-resistant splits remain incomplete; therefore the remaining checklist items stay unchecked.
 
 ## M04 — Evaluation and quality assurance
 
