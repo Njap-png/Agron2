@@ -64,6 +64,25 @@ M03 is DONE. The documentation/checklist closeout commit `0d4ba366d2e2b55615fd3e
 - Data governance/provenance remains unresolved. No corpus expansion or training is authorized by M04.
 - The current CI runner is CPU-only and Python 3.11; CUDA and other Python versions remain unverified unless separate runners are actually used.
 
-## Current milestone state
+## Progress recorded
 
-M04 is ACTIVE. No implementation changes have been made yet. The next action is to complete the test/benchmark inventory and specify the versioned evaluation/report schemas before changing code.
+M04 remains ACTIVE; the exit gate has not yet been declared passed.
+
+- Completed the initial test inventory and historical benchmark assessment: see M04_TEST_INVENTORY.md and M04_BASELINE_ASSESSMENT.md.
+- Added evaluation/benchmark_manifest.json (v1.0.0) with stable suite IDs, case counts, scoring caveats, and explicit not-implemented capability areas. The case prompts and expected checks remain version-controlled in the evaluator default case definitions.
+- Added evaluation/run_metadata.py and attached provenance metadata to each EvaluationSuite report: source revision, model/tokenizer/config fingerprints where available, generation settings, and runtime environment.
+- Added evaluation/performance.py for repeated end-to-end measurements on an already loaded generator. Cold-start and time-to-first-token are explicitly unavailable with the current API.
+- Added evaluation/human_review.py and evaluation/HUMAN_REVIEW_RUBRIC.md for blind, unscored review queues; no human ratings have been collected.
+- Added evaluation/comparison.py for descriptive baseline deltas without unsupported statistical or release-threshold claims.
+- Added focused tests for the manifest, provenance, performance, review queue, and comparison contracts.
+- Expanded CI to run the evaluation contract tests, lint the new evaluation paths, generate fresh evaluation/performance/comparison/review artifacts, and run Gitleaks secret scanning.
+- CI for the latest complete change set is pending; no M04 tests are claimed as passed until the final head run completes.
+
+## Remaining M04 acceptance work
+
+1. Verify targeted and full CI on the latest commit; fix all failures.
+2. Inspect the generated M04 artifact bundle for evaluation reports, human-review queue, baseline comparison, and CPU inference measurements.
+3. Confirm the benchmark manifest and report schema are consistent with all evaluator outputs and that historical baseline files remain unchanged.
+4. Document the supported runtime as Python 3.11 CPU-tested; CUDA is optional and unverified on the current runner.
+5. Complete the M04 report with exact test counts, run URL, commit, measured performance values, and explicit human-review status.
+6. Mark checklist items DONE only where the evidence exists; keep unsupported tool/memory/agent benchmarks marked not implemented.
