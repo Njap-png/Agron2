@@ -105,3 +105,11 @@ The processed-data builder and read-only dataset validator now reject acquisitio
 ## Explicit record-level provenance coverage (2026-12-16)
 
 Auditing all seven acquired dataset manifests showed that none currently contains a `source_document_ids` array. This is a real lineage gap: canonical `source_id` values identify the dataset family but do not identify individual upstream records. The validator and processed-data builder now report source-record totals, mapped/unmapped record counts and coverage ratio; null or absent upstream IDs remain explicitly unmapped. A regression test verifies that partial mappings are reported honestly without fabricating IDs. This does not retroactively modify the existing processed corpus.
+
+
+## Historical source-revision audit (2026-12-16)
+
+- Added `M05_REVISION_LINEAGE_AUDIT.md` after inspecting all seven acquired dataset manifests, the original GSM8K manifest in Git history, the current downloader, and the physics-reasoning importer.
+- All seven historical acquisition manifests lack an immutable upstream `source_revision`. The GSM8K manifest at commit `2986b75fb1feb86090f7392b5b0bd8ea9d8ca09c` (2026-11-12) also lacks that field, confirming the omission predates the December source-ID additions.
+- The downloader's current `--revision` requirement protects future downloads/resumes, but cannot reconstruct old revisions. The physics reasoning archive SHA-256 identifies local bytes only, not an upstream commit.
+- Disposition: historical revisions remain UNKNOWN; do not substitute current upstream revisions or fabricate hashes. M05 remains ACTIVE and no source is approved by this audit.

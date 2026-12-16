@@ -100,3 +100,8 @@ The validator and processed-data builder now fail closed when a supplied `source
 ## Record-level provenance coverage reporting — 2026-12-16
 
 The seven acquired source manifests were inspected; all lack `source_document_ids`. Dataset-level `source_id` mappings are present but cannot substitute for record-level lineage. Both validation and future processed builds now expose the number of records with and without upstream document IDs and a coverage ratio. Partial mapping entries are retained as null and counted as unmapped; no synthetic IDs are created. The existing historical processed manifest is not rewritten.
+
+
+## Historical revision investigation (2026-12-16)
+
+A separate read-only audit of all seven acquired manifests and repository history is recorded in `M05_REVISION_LINEAGE_AUDIT.md`. All seven manifests lack an immutable upstream `source_revision`. The GSM8K manifest as committed on 2026-11-12 (Agron2 commit `2986b75fb1feb86090f7392b5b0bd8ea9d8ca09c`) already lacked the field; December commits added source IDs, not upstream revisions. The downloader now requires a full Hugging Face commit hash for new downloads and rejects resume against a different revision, but this cannot recover the historical value. The Physics Reasoning Dataset archive hash is only a local content fingerprint. Historical revisions therefore remain UNKNOWN; no current revision is backfilled and all existing HOLD/EXCLUDED decisions remain unchanged.
