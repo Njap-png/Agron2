@@ -2,7 +2,7 @@
 
 **Inventory revision:** M04 initial audit  
 **Repository:** Njap-png/Agron2, branch main  
-**Current test modules:** 245 files matching tests/test_*.py.  
+**Current test modules:** 247 files matching tests/test_*.py.  
 **Last verified full suite before M04 changes:** 6,567 passed, 2 skipped, 112 warnings, 2 subtests passed in [CI run #81](https://github.com/Njap-png/Agron2/actions/runs/49730694911).
 
 ## Critical-path coverage map
@@ -31,6 +31,7 @@ The current GitHub Actions workflow runs Python 3.11 on Ubuntu CPU and includes:
 - mypy on configured boundaries.
 - Bandit high-severity scan.
 - pip-audit dependency audit.
+- Gitleaks repository-history secret scanning.
 
 CUDA-specific tests are skipped on the CPU runner. A multi-Python-version matrix is not configured. The workflow does not establish broad independent secret scanning. These are tracked gaps, not completed claims.
 
@@ -39,7 +40,9 @@ CUDA-specific tests are skipped on the CPU runner. A multi-Python-version matrix
 - evaluation/benchmark_manifest.json: fixed v1.0.0 benchmark inventory and scoring caveats.
 - evaluation/run_metadata.py: model/tokenizer/config/generation/environment provenance.
 - evaluation/performance.py: repeated loaded-generator CPU/optional-CUDA latency and throughput measurements; explicitly excludes cold-start and TTFT.
-- tests/test_evaluation_manifest.py, tests/test_evaluation_performance.py: contract and regression coverage.
-- CI now runs the evaluation contract tests, lints the new evaluation paths, and captures a CPU inference performance report as an artifact.
+- evaluation/human_review.py and evaluation/HUMAN_REVIEW_RUBRIC.md: blind review queue and scoring procedure.
+- evaluation/comparison.py: descriptive baseline deltas without arbitrary release thresholds.
+- tests/test_evaluation_manifest.py, tests/test_evaluation_performance.py, tests/test_evaluation_human_review.py, and tests/test_evaluation_comparison.py: contract and regression coverage.
+- CI now runs the evaluation contract tests, lints the new evaluation paths, scans repository history for secrets, and captures CPU inference, comparison, and blind-review reports as an artifact.
 
 This inventory is a map of existing tests, not a claim that all 245 modules have equal depth or cover every production path.
