@@ -1,14 +1,15 @@
 {
-    "dataset_name": "alpaca_cleaned",
-    "repository": "yahma/alpaca-cleaned",
-    "subject": "english",
-    "output_file": "data\\raw\\english\\alpaca_cleaned.txt",
-    "examples_saved": 1003,
-    "status": "completed",
-    "created_at": "2026-11-04T07:26:46.236987+00:00",
-    "last_updated": "2026-11-12T06:52:36.647287+00:00",
-    "configuration": null,
-    "split": "train",
-    "license": "Check source dataset card before redistribution.",
-    "dataset_card": "https://huggingface.co/datasets/yahma/alpaca-cleaned"
+  "dataset_name": "alpaca_cleaned",
+  "repository": "yahma/alpaca-cleaned",
+  "subject": "english",
+  "output_file": "data\\raw\\english\\alpaca_cleaned.txt",
+  "examples_saved": 1003,
+  "status": "completed",
+  "created_at": "2026-11-04T07:26:46.236987+00:00",
+  "last_updated": "2026-11-12T06:52:36.647287+00:00",
+  "configuration": null,
+  "split": "train",
+  "license": "Check source dataset card before redistribution.",
+  "dataset_card": "https://huggingface.co/datasets/yahma/alpaca-cleaned",
+  "source_id": "alpaca_cleaned"
 }
