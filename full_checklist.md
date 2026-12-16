@@ -439,7 +439,7 @@
 
 ## M04 — Evaluation and quality assurance
 
-**Status: ACTIVE — work plan:** [M04_WORK_PLAN.md](M04_WORK_PLAN.md). M03 closeout CI passed in [run #81](https://github.com/Njap-png/Agron2/actions/runs/49730694911).
+**Status: DONE — scoped work-plan exit gate passed.** See [M04_WORK_PLAN.md](M04_WORK_PLAN.md), [M04_EVALUATION_QUALITY_REPORT.md](M04_EVALUATION_QUALITY_REPORT.md), and [CI run #116](https://github.com/Njap-png/Agron2/actions/runs/49752554739). The broader wishlist below retains unchecked items for capabilities not implemented or not measurable yet (including human review execution, CUDA/multi-Python coverage, tool/memory/agent benchmarks, long-context, science/logic and time-to-first-token); these are not represented as completed.
 
 ### M04.1 Software quality tests
 - [ ] Inventory existing tests and identify untested critical paths.
@@ -709,7 +709,8 @@ Use these labels in notes and reports:
 - [x] Model and SFT configuration files exist, but no usable trained model or reproducible production training run is claimed.
 - [x] M03 reliable core model and inference architecture completed with CI evidence.
 - [x] M04 evaluation and quality assurance completed; report and CI run #116 recorded.
-- [ ] Next engineering action: M05 curated and versioned training data.
+- [x] M05 curated and versioned training data activated as the sole active milestone; work plan recorded.
+- [ ] Next engineering action: M05.1 source governance and registry audit.
 
 ---
 
@@ -829,7 +830,7 @@ Only one row may be ACTIVE at a time.
 | M02 — Engineering foundation | DONE | Evidence recorded in M02_ENGINEERING_FOUNDATION.md and CI run |
 | M03 — Reliable core model and inference | DONE | Closeout evidence recorded in M03_RELIABLE_CORE_MODEL.md and CI run #81 |
 | M04 — Evaluation and quality assurance | DONE | Closeout report M04_EVALUATION_QUALITY_REPORT.md; CI run #116 passed |
-| M05 — Curated and versioned training data | NOT STARTED | Wait for prerequisites |
+| M05 — Curated and versioned training data | ACTIVE | Sole active milestone; work plan M05_WORK_PLAN.md; no training authorized |
 | M06 — Scalable training infrastructure | NOT STARTED | Wait for validated correctness and data |
 | M07 — Pretrained language model | NOT STARTED | Wait for M03–M06 prerequisites |
 | M08 — Instruction tuning and alignment | NOT STARTED | Wait for a validated base model |
