@@ -90,3 +90,8 @@ The initial evidence matrix is recorded in M05_SOURCE_GOVERNANCE_AUDIT.md. Next:
 - The historical `processed_dataset_expanded_manifest.json` was deliberately left unchanged. It predates this mapping, lacks the complete source-file provenance structure, and must not be rewritten in place. A new versioned processed build is still required after eligibility and policy decisions are resolved.
 - Full CI run #137 passed all 15 workflow steps after the unused-import correction. The source-ID manifest updates have their own CI run pending verification; see the latest run for the current branch before relying on them.
 - No raw data, processed corpus, tokenizer, model weights, or rights decisions were changed. No dataset was approved and no training was started.
+
+
+## GSM8K license-notice reconciliation (2026-12-16)
+
+Inspected `data/licenses/gsm8k/LICENSE` and confirmed that the MIT copyright and permission notice is present. Corrected the GSM8K provenance review and source registry to remove the stale notice-pending hold reason. GSM8K remains on HOLD because its historical acquisition revision was not pinned and document-level content review is incomplete. This is a documentation/evidence correction only; no source is approved and no data or training artifacts were changed.
