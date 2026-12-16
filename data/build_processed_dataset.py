@@ -144,6 +144,8 @@ def build_processed_dataset(
     prepared = {}
     source_files = {}
     total_examples = 0
+    total_source_records = 0
+    mapped_source_document_ids = 0
     total_improved = 0
     total_excluded = 0
     total_warnings = 0
@@ -188,6 +190,12 @@ def build_processed_dataset(
                     "Acquisition source_document_ids count must match parsed "
                     f"record count for {relative_path}: "
                     f"{len(source_document_ids)} != {len(records)}"
+                )
+
+            total_source_records += len(records)
+            if source_document_ids is not None:
+                mapped_source_document_ids += sum(
+                    value is not None for value in source_document_ids
                 )
 
             for number, original_record in enumerate(records, start=1):
@@ -281,6 +289,15 @@ def build_processed_dataset(
         "unchanged_examples": total_examples - total_improved,
         "excluded_examples": total_excluded,
         "warning_count": total_warnings,
+        "source_records": total_source_records,
+        "records_with_source_document_id": mapped_source_document_ids,
+        "records_without_source_document_id": (
+            total_source_records - mapped_source_document_ids
+        ),
+        "source_document_id_coverage": (
+            mapped_source_document_ids / total_source_records
+            if total_source_records else 0.0
+        ),
     }
 
     for subject, details in prepared.items():
