@@ -69,6 +69,7 @@ def load_source_provenance(source_path, relative_path):
 
     return {
         "source_file": str(relative_path),
+        "source_id": acquisition.get("source_id") if acquisition else None,
         "dataset_name": acquisition.get("dataset_name") if acquisition else source_path.stem,
         "repository": acquisition.get("repository") if acquisition else None,
         "source_revision": acquisition.get("source_revision") if acquisition else None,
