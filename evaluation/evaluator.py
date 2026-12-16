@@ -2,6 +2,8 @@
 
 from pathlib import Path
 
+from evaluation.run_metadata import build_run_metadata
+
 from evaluation.english_conversation import EnglishConversationEvaluator
 from evaluation.instruction_following import InstructionFollowingEvaluator
 from evaluation.mathematics_reasoning import MathematicsReasoningEvaluator
@@ -59,6 +61,11 @@ class EvaluationSuite:
         for name in names:
             evaluator = self.evaluators[name]()
             report = evaluator.evaluate(generator)
+            report = dict(report)
+            report["run_metadata"] = build_run_metadata(
+                generator,
+                generation_config=getattr(evaluator, "generation_config", None),
+            )
 
             output_path = self.output_dir / f"agron2_{name}.json"
             evaluator.save_report(report, output_path)
