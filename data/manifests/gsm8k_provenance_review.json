@@ -56,12 +56,12 @@
     "provenance_status": "verified_against_pinned_snapshot",
     "license_terms_status": "verified_mit",
     "overall_approval_status": "candidate",
-    "training_eligibility": "hold",
+    "training_eligibility": "hold_pending_historical_revision_and_content_review",
     "reasons_for_hold": [
-      "Historical acquisition revision was not recorded.",
-      "The MIT license notice has not yet been added to the project at the planned dataset-adjacent location."
+      "The original downloader did not pin the source revision, so the historical acquisition revision remains unproven."
     ],
-    "commercial_use_note": "The verified MIT license permits commercial use subject to its conditions, including preservation of the required notices."
+    "commercial_use_note": "The verified MIT license permits commercial use subject to its conditions, including preservation of the required notices.",
+    "note": "The MIT license notice is present at data/licenses/gsm8k/LICENSE and matches the required copyright and permission notice. The notice-preservation condition is satisfied; this does not resolve historical revision or document-level content review."
   },
   "references": {
     "hugging_face_pinned_dataset_card": "https://huggingface.co/datasets/openai/gsm8k/blob/740312add88f781978c0658806c59bc2815b9866/README.md",
