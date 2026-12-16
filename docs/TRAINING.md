@@ -31,7 +31,9 @@ The full pretraining configuration is `configs/pretraining_config.json`. It expe
 
 ## Supervised fine-tuning
 
-The SFT configuration is `configs/sft_config.json`. The current `data/manifests/sft_split_manifest.json` fingerprints disagree with the tracked processed files. The trainer correctly rejects mismatched fingerprints. Do not disable verification or regenerate hashes until data rights and source membership are resolved.
+The SFT configuration is `configs/sft_config.json`. The trainer verifies the split manifest fingerprints and now also requires `data/manifests/sft_training_eligibility.json`. That attestation must bind the exact processed dataset manifest and source registry hashes, list every used source, and record approved license/provenance evidence, immutable source revisions, and approved record counts. Every source must have approved license, content, and access reviews plus explicit `training_eligibility: eligible` and `approved_revision` registry fields.
+
+The current processed manifest predates the explicit source-ID mapping and the SFT split-manifest fingerprints disagree with tracked files. Therefore SFT remains blocked. Do not create an eligibility attestation, regenerate hashes, or bypass verification until the source rights and record-level lineage are resolved.
 
 ## Reproducibility record
 
