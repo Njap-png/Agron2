@@ -70,6 +70,14 @@ M04 is DONE. Its report is M04_EVALUATION_QUALITY_REPORT.md; full CPU CI passed 
 - Dataset quality, privacy, safety, and benchmark contamination require record-level checks, not only file-level manifests.
 - M05 is data engineering and governance only. It authorizes no pretraining, SFT, tokenizer retraining, paid compute, or unreviewed dataset acquisition.
 
+## Progress recorded
+
+- Completed the initial source registry/tokenizer provenance inventory; see M05_SOURCE_GOVERNANCE_AUDIT.md.
+- Registry v1.0.0 contains 12 candidate/source entries. Five not-yet-acquired candidates remain pending (Common Pile, The Stack, MITRE ATT&CK, NIST publications, OWASP); seven current tokenizer corpus source entries have no training eligibility established.
+- Tokenizer provenance audit: six local corpus files pass size/SHA-256 integrity checks, but source rights remain unresolved; four pending, one excluded (Alpaca Cleaned), one held (GSM8K), one acquisition incomplete (PhysGym).
+- Confirmed critical source gaps: Nan-Do underlying CodeSearchNet licenses/attribution and record IDs unresolved; Heimdall independent review absent; GSM8K historical revision caveat and license-notice discrepancy; JavaScript processed-manifest mapping absent; SFT manifest fingerprints drift.
+- No raw/processed dataset was modified, no new corpus downloaded, and no training was started.
+
 ## First concrete task
 
-Build a source-by-source evidence matrix from the existing registry, acquisition manifests, provenance reviews, and tokenizer audit. Reconcile discrepancies and classify each source as VERIFIED_ELIGIBLE, HOLD, or EXCLUDED for the intended use. Do not change data files during this first audit.
+The initial evidence matrix is recorded in M05_SOURCE_GOVERNANCE_AUDIT.md. Next: reconcile registry/acquisition/provenance metadata and implement regression coverage proving that HOLD/EXCLUDED sources cannot enter a training-eligible corpus. Keep unresolved sources on HOLD; do not infer approval.
