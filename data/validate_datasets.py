@@ -224,6 +224,12 @@ def main():
             provenance = load_file_provenance(path, relative_path)
             content = path.read_text(encoding="utf-8")
             records = parse_records(content)
+            source_ids = provenance["source_document_ids"]
+            if source_ids is not None and len(source_ids) != len(records):
+                raise ValueError(
+                    "source_document_ids count must match parsed record count "
+                    f"for {relative_path}: {len(source_ids)} != {len(records)}"
+                )
 
             file_report = {
                 **provenance,
