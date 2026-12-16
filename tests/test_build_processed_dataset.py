@@ -143,6 +143,7 @@ def test_builder_records_source_provenance_and_content_hashes(tmp_path, monkeypa
     ])
 
     acquisition = {
+        "source_id": "synthetic_english",
         "dataset_name": "synthetic-english",
         "repository": "example/synthetic-english",
         "source_revision": "a" * 40,
@@ -170,6 +171,7 @@ def test_builder_records_source_provenance_and_content_hashes(tmp_path, monkeypa
 
     source = manifest["source_files"]["english.txt"]
     raw_bytes = source_path.read_bytes()
+    assert source["source_id"] == "synthetic_english"
     assert source["dataset_name"] == "synthetic-english"
     assert source["repository"] == "example/synthetic-english"
     assert source["source_revision"] == "a" * 40
