@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "benchmark_suite": "agron2_core_capabilities",
+  "benchmark_version": "1.0.0",
+  "status": "baseline",
+  "scoring_policy": {
+    "objective": "Exact-answer and structural/lexical checks are machine-scored only for the observable property they test.",
+    "heuristic": "Keyword, phrase, word-count, and concept coverage are compliance proxies, not semantic correctness.",
+    "human_review_required": [
+      "conversation naturalness and coherence",
+      "factual and technical correctness",
+      "reasoning quality",
+      "cybersecurity safety and appropriateness"
+    ],
+    "never_infer": [
+      "general intelligence",
+      "human-level quality",
+      "safety from keyword presence alone"
+    ]
+  },
+  "benchmarks": [
+    {
+      "id": "english_conversation",
+      "case_count": 12,
+      "unit": "multi_turn_scenario",
+      "turn_count": 24,
+      "scoring": "heuristic_compliance",
+      "capabilities": ["conversation", "multi_turn_context"],
+      "human_review": true,
+      "historical_report": "evaluation/results/agron2_initial_english_conversation.json"
+    },
+    {
+      "id": "instruction_following",
+      "case_count": 12,
+      "unit": "instruction_case",
+      "scoring": "structural_and_heuristic_compliance",
+      "capabilities": ["direct_answers", "formatting", "constraints", "code_generation"],
+      "human_review": true,
+      "historical_report": "evaluation/results/agron2_initial_instruction_following.json"
+    },
+    {
+      "id": "mathematics_reasoning",
+      "case_count": 12,
+      "unit": "problem_case",
+      "scoring": "exact_final_answer",
+      "capabilities": ["arithmetic", "algebra", "geometry", "word_problems"],
+      "human_review": true,
+      "historical_report": "evaluation/results/agron2_initial_mathematics_reasoning.json"
+    },
+    {
+      "id": "programming_cybersecurity",
+      "case_count": 24,
+      "unit": "concept_case",
+      "scoring": "heuristic_concept_coverage",
+      "capabilities": ["programming", "defensive_cybersecurity"],
+      "human_review": true,
+      "historical_report": "evaluation/results/agron2_initial_programming_cybersecurity.json"
+    }
+  ],
+  "not_yet_implemented": [
+    {
+      "id": "tool_use",
+      "reason": "No production tool invocation capability is included in this benchmark runner."
+    },
+    {
+      "id": "persistent_memory",
+      "reason": "No production persistent-memory benchmark contract is available."
+    },
+    {
+      "id": "multi_agent_tasks",
+      "reason": "No production multi-agent orchestration benchmark contract is available."
+    }
+  ],
+  "limitations": [
+    "The suite is small and is not statistically representative of broad language capability.",
+    "The current packaged checkpoint is randomly initialized; scores are diagnostic baseline evidence only.",
+    "Human review has not been completed for the historical reports.",
+    "Historical reports are immutable baseline artifacts and must not be overwritten."
+  ]
+}
