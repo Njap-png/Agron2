@@ -864,3 +864,6 @@ M01 begins with repository discovery and verification, not feature development.
 - [ ] A10 — Publish the technical audit report and prioritized repair plan.
 
 **M01 completion condition:** A01–A10 are evidenced, critical defects and dependencies are ranked, the current system status is accurate, and the next milestone can be planned from verified facts. No large-scale training or broad feature expansion begins during M01.
+
+
+M05 follow-up evidence (2026-12-16): GSM8K's existing MIT notice file was verified and its stale notice-pending hold reason corrected in the provenance review and source registry. Historical acquisition revision and content review remain open. No rights approval or training eligibility is implied.
