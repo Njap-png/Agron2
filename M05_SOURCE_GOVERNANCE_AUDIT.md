@@ -90,3 +90,8 @@ This is an identity-mapping repair only. It does not establish historical source
 ## GSM8K notice reconciliation — 2026-12-16
 
 The tracked `data/licenses/gsm8k/LICENSE` file was inspected and contains the MIT copyright notice and permission notice required by the recorded license. The provenance review previously listed notice placement as a hold reason despite also recording the notice file and `notice_preservation_status: preserved`. That stale reason has been removed. GSM8K remains on HOLD because the original downloader did not pin its revision and document-level content review is still pending; this correction does not grant training eligibility.
+
+
+## Record-ID mapping integrity update — 2026-12-16
+
+The validator and processed-data builder now fail closed when a supplied `source_document_ids` list does not have exactly one entry per parsed record. This prevents silently partial record-level lineage. The new regression test asserts that no output directory or manifest is created on mismatch. The guard does not manufacture upstream IDs; sources without complete identifiers remain unresolved and must not be represented as fully traceable.
