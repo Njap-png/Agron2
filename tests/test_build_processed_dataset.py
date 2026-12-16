@@ -346,3 +346,42 @@ def test_builder_rejects_incomplete_source_document_id_mapping(tmp_path, monkeyp
 
     assert not (tmp_path / "processed").exists()
     assert not (tmp_path / "manifest.json").exists()
+
+
+def test_builder_reports_missing_record_level_provenance_without_inventing_ids(
+    tmp_path,
+):
+    raw_dir = tmp_path / "raw"
+    source_path = write_source(raw_dir, "english.txt", [
+        "User: Explain a useful programming concept.\\nAssistant: A variable stores a value.",
+        "User: Explain another useful programming concept.\\nAssistant: A function groups reusable instructions.",
+    ])
+    acquisition_dir = tmp_path / "acquisition_manifests"
+    acquisition_dir.mkdir()
+    (acquisition_dir / "english.json").write_text(
+        json.dumps({
+            "source_id": "synthetic_english",
+            "source_document_ids": ["upstream-doc-001", None],
+            "output_file": str(source_path.resolve()),
+        }),
+        encoding="utf-8",
+    )
+
+    original_manifest_dir = processed_builder.MANIFEST_DIR
+    processed_builder.MANIFEST_DIR = acquisition_dir
+    try:
+        manifest = build_processed_dataset(
+            raw_dir=raw_dir,
+            output_dir=tmp_path / "processed",
+            manifest_path=tmp_path / "manifest.json",
+            subjects={"english": ["english.txt"]},
+            improvements={},
+        )
+    finally:
+        processed_builder.MANIFEST_DIR = original_manifest_dir
+
+    assert manifest["summary"]["source_records"] == 2
+    assert manifest["summary"]["records_with_source_document_id"] == 1
+    assert manifest["summary"]["records_without_source_document_id"] == 1
+    assert manifest["summary"]["source_document_id_coverage"] == 0.5
+    assert manifest["subjects"]["english"]["sources"][1]["source_document_id"] is None
