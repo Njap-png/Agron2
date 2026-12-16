@@ -439,6 +439,8 @@
 
 ## M04 — Evaluation and quality assurance
 
+**Status: ACTIVE — work plan:** [M04_WORK_PLAN.md](M04_WORK_PLAN.md). M03 closeout CI passed in [run #81](https://github.com/Njap-png/Agron2/actions/runs/49730694911).
+
 ### M04.1 Software quality tests
 - [ ] Inventory existing tests and identify untested critical paths.
 - [ ] Add unit tests for tokenizer, model, loss, generation, and checkpointing.
