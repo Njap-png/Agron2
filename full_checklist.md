@@ -867,3 +867,5 @@ M01 begins with repository discovery and verification, not feature development.
 
 
 M05 follow-up evidence (2026-12-16): GSM8K's existing MIT notice file was verified and its stale notice-pending hold reason corrected in the provenance review and source registry. Historical acquisition revision and content review remain open. No rights approval or training eligibility is implied.
+
+M05 implementation evidence (2026-12-16): Added a fail-closed cardinality check so supplied source-document ID arrays must map one-to-one to parsed records in both validation and processed-data building. Added a regression test confirming mismatches fail before output creation. Rights review, missing upstream IDs, immutable revisions, and dataset approvals remain open.
