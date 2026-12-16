@@ -199,6 +199,8 @@ def main():
     }
 
     global_hashes = {}
+    total_source_document_ids = 0
+    mapped_source_document_ids = 0
     total_records = 0
     total_valid = 0
     total_issues = 0
@@ -250,6 +252,9 @@ def main():
                     "record": index,
                     "source_document_id": source_document_id,
                 })
+                total_source_document_ids += 1
+                if source_document_id is not None:
+                    mapped_source_document_ids += 1
                 result = inspect_record(record)
 
                 subject_report["records"] += 1
@@ -313,6 +318,14 @@ def main():
         "warnings": total_issues,
         "duplicate_records": duplicate_count,
         "missing_files": len(report["missing_files"]),
+        "records_with_source_document_id": mapped_source_document_ids,
+        "records_without_source_document_id": (
+            total_source_document_ids - mapped_source_document_ids
+        ),
+        "source_document_id_coverage": (
+            mapped_source_document_ids / total_source_document_ids
+            if total_source_document_ids else 0.0
+        ),
     }
 
     REPORT_PATH.write_text(
