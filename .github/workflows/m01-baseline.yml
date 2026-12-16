@@ -98,6 +98,7 @@ jobs:
           from core.generation.text_generator import AgronTextGenerator
           from evaluation.evaluator import EvaluationSuite
           from evaluation.performance import benchmark_inference, save_benchmark_report
+          from evaluation.human_review import build_human_review_queue, save_human_review_queue
 
           archive = Path("colab_gpu_inference/agron2_gpu_inference.zip")
           with zipfile.ZipFile(archive) as package:
@@ -165,6 +166,12 @@ jobs:
                   for name, report in reports.items():
                       print("Evaluation:", name, report["summary"])
 
+                  review_queue = build_human_review_queue(reports)
+                  save_human_review_queue(
+                      review_queue,
+                      "m01-evaluation-results/human_review_queue.json",
+                  )
+
                   performance_report = benchmark_inference(
                       generator,
                       ["Explain photosynthesis in simple terms."],
@@ -196,7 +203,8 @@ jobs:
           python -m pytest -q
           tests/test_evaluation_suite.py
           tests/test_evaluation_manifest.py
-          tests/test_evaluation_performance.py
+          tests/test_evaluation_performance.py tests/test_evaluation_human_review.py
+          tests/test_evaluation_human_review.py
 
       - name: Lint Python sources
         run: >-
@@ -204,6 +212,7 @@ jobs:
           core/learning/supervised.py training/pretraining training/sft_trainer.py
           training/sft_dataset.py training/sft_model_loader.py main.py
           evaluation/evaluator.py evaluation/run_metadata.py evaluation/performance.py
+          evaluation/human_review.py
           tests/test_evaluation_suite.py tests/test_evaluation_manifest.py
           tests/test_evaluation_performance.py
 
