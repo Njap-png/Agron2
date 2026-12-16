@@ -179,6 +179,17 @@ def build_processed_dataset(
             if not records:
                 raise ValueError(f"No records found in source dataset: {source_path}")
 
+            source_document_ids = source_provenance["source_document_ids"]
+            if (
+                source_document_ids is not None
+                and len(source_document_ids) != len(records)
+            ):
+                raise ValueError(
+                    "Acquisition source_document_ids count must match parsed "
+                    f"record count for {relative_path}: "
+                    f"{len(source_document_ids)} != {len(records)}"
+                )
+
             for number, original_record in enumerate(records, start=1):
                 validation = inspect_record(original_record)
 
