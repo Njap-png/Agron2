@@ -707,7 +707,9 @@ Use these labels in notes and reports:
 - [x] Existing architecture/checklist claims were independently inspected during M01; unresolved defects remain tracked in the audit and technical-debt records.
 - [x] The evaluation evidence shows weak conversational results and corrupted/repetitive generations; generation quality remains an M03 priority.
 - [x] Model and SFT configuration files exist, but no usable trained model or reproducible production training run is claimed.
-- [x] Next engineering action: M03 reliable core model and inference architecture.
+- [x] M03 reliable core model and inference architecture completed with CI evidence.
+- [x] M04 evaluation and quality assurance completed; report and CI run #116 recorded.
+- [ ] Next engineering action: M05 curated and versioned training data.
 
 ---
 
@@ -825,8 +827,8 @@ Only one row may be ACTIVE at a time.
 |---|---|---|
 | M01 — Repository baseline and technical audit | DONE | Evidence recorded in M01 audit and baseline artifacts |
 | M02 — Engineering foundation | DONE | Evidence recorded in M02_ENGINEERING_FOUNDATION.md and CI run |
-| M03 — Reliable core model and inference | ACTIVE | Current milestone; do not begin M04 until M03 exit gate passes |
-| M04 — Evaluation and quality assurance | NOT STARTED | Build/extend as M03 requires; formal milestone closeout remains ordered |
+| M03 — Reliable core model and inference | DONE | Closeout evidence recorded in M03_RELIABLE_CORE_MODEL.md and CI run #81 |
+| M04 — Evaluation and quality assurance | DONE | Closeout report M04_EVALUATION_QUALITY_REPORT.md; CI run #116 passed |
 | M05 — Curated and versioned training data | NOT STARTED | Wait for prerequisites |
 | M06 — Scalable training infrastructure | NOT STARTED | Wait for validated correctness and data |
 | M07 — Pretrained language model | NOT STARTED | Wait for M03–M06 prerequisites |
