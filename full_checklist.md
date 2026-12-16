@@ -484,7 +484,7 @@
 
 ## M03 — Reliable core model and inference architecture
 
-**Status: DONE — evidence:** [M03_RELIABLE_CORE_MODEL.md](M03_RELIABLE_CORE_MODEL.md); [full CPU CI run #80](https://github.com/Njap-png/Agron2/actions/runs/49729284644).
+**Status: DONE — evidence:** [M03_RELIABLE_CORE_MODEL.md](M03_RELIABLE_CORE_MODEL.md); [full CPU CI run #80](https://github.com/Njap-png/Agron2/actions/runs/49729284644); [M03 closeout CI run #81](https://github.com/Njap-png/Agron2/actions/runs/49730694911).
 
 ### M03.1 Configuration and interfaces
 - [x] Define typed, validated model configuration.
