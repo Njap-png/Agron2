@@ -204,7 +204,6 @@ jobs:
           tests/test_evaluation_suite.py
           tests/test_evaluation_manifest.py
           tests/test_evaluation_performance.py tests/test_evaluation_human_review.py
-          tests/test_evaluation_human_review.py
 
       - name: Lint Python sources
         run: >-
@@ -214,7 +213,7 @@ jobs:
           evaluation/evaluator.py evaluation/run_metadata.py evaluation/performance.py
           evaluation/human_review.py
           tests/test_evaluation_suite.py tests/test_evaluation_manifest.py
-          tests/test_evaluation_performance.py
+          tests/test_evaluation_performance.py tests/test_evaluation_human_review.py
 
       - name: Type-check configuration and logging boundaries
         run: mypy
