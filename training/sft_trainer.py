@@ -22,6 +22,7 @@ from training.sft_manifest import (
     load_sft_manifest,
     build_sft_manifest,
 )
+from training.sft_data_eligibility import validate_sft_training_eligibility
 from training.sft_model_loader import load_sft_model
 
 
@@ -341,6 +342,18 @@ class SFTTrainer:
     def _load_verified_manifest(self):
         if not self.manifest_path.is_file():
             raise FileNotFoundError(self.manifest_path)
+
+        validate_sft_training_eligibility(
+            processed_manifest_path=self._project_path(
+                DEFAULT_FILE_PATHS["processed_dataset_manifest"]
+            ),
+            source_registry_path=self._project_path(
+                DEFAULT_FILE_PATHS["source_registry"]
+            ),
+            eligibility_manifest_path=self._project_path(
+                DEFAULT_FILE_PATHS["training_data_eligibility"]
+            ),
+        )
 
         absolute_file_paths = {
             name: self._project_path(file_path)
