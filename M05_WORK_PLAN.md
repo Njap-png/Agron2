@@ -81,3 +81,12 @@ M04 is DONE. Its report is M04_EVALUATION_QUALITY_REPORT.md; full CPU CI passed 
 ## First concrete task
 
 The initial evidence matrix is recorded in M05_SOURCE_GOVERNANCE_AUDIT.md. Next: reconcile registry/acquisition/provenance metadata and implement regression coverage proving that HOLD/EXCLUDED sources cannot enter a training-eligible corpus. Keep unresolved sources on HOLD; do not infer approval.
+
+
+## Follow-up implementation evidence (2026-12-16)
+
+- Added canonical `source_id` values to all seven existing acquisition manifests that correspond to the tokenizer provenance audit: Alpaca Cleaned, GSM8K, Nan-Do Python, Nan-Do JavaScript, Heimdall Cybersecurity, PhysGym, and Physics Reasoning Dataset. These IDs are metadata links to the existing registry, not rights approvals or revision claims.
+- The processed-data builder and validator already propagate `source_id` when present in acquisition manifests; the new manifest metadata now allows future reproducible builds to retain those identifiers.
+- The historical `processed_dataset_expanded_manifest.json` was deliberately left unchanged. It predates this mapping, lacks the complete source-file provenance structure, and must not be rewritten in place. A new versioned processed build is still required after eligibility and policy decisions are resolved.
+- Full CI run #137 passed all 15 workflow steps after the unused-import correction. The source-ID manifest updates have their own CI run pending verification; see the latest run for the current branch before relying on them.
+- No raw data, processed corpus, tokenizer, model weights, or rights decisions were changed. No dataset was approved and no training was started.
