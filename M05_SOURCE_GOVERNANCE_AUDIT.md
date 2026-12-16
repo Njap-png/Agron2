@@ -95,3 +95,8 @@ The tracked `data/licenses/gsm8k/LICENSE` file was inspected and contains the MI
 ## Record-ID mapping integrity update — 2026-12-16
 
 The validator and processed-data builder now fail closed when a supplied `source_document_ids` list does not have exactly one entry per parsed record. This prevents silently partial record-level lineage. The new regression test asserts that no output directory or manifest is created on mismatch. The guard does not manufacture upstream IDs; sources without complete identifiers remain unresolved and must not be represented as fully traceable.
+
+
+## Record-level provenance coverage reporting — 2026-12-16
+
+The seven acquired source manifests were inspected; all lack `source_document_ids`. Dataset-level `source_id` mappings are present but cannot substitute for record-level lineage. Both validation and future processed builds now expose the number of records with and without upstream document IDs and a coverage ratio. Partial mapping entries are retained as null and counted as unmapped; no synthetic IDs are created. The existing historical processed manifest is not rewritten.
