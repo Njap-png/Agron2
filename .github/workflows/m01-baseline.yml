@@ -1,4 +1,4 @@
-name: M01 repository baseline
+name: Agron2 quality assurance
 
 on:
   push:
@@ -162,7 +162,7 @@ jobs:
                   print("Generated tokens:", result.generated_tokens)
                   print("Generated text:", repr(result.text))
                   reports = EvaluationSuite(
-                      output_dir="m01-evaluation-results"
+                      output_dir="m04-evaluation-results"
                   ).evaluate(generator)
                   for name, report in reports.items():
                       print("Evaluation:", name, report["summary"])
@@ -170,7 +170,7 @@ jobs:
                   review_queue = build_human_review_queue(reports)
                   save_human_review_queue(
                       review_queue,
-                      "m01-evaluation-results/human_review_queue.json",
+                      "m04-evaluation-results/human_review_queue.json",
                   )
 
                   baseline_reports = {
@@ -186,7 +186,7 @@ jobs:
                   )
                   save_benchmark_report(
                       comparison_report,
-                      "m01-evaluation-results/baseline_comparison.json",
+                      "m04-evaluation-results/baseline_comparison.json",
                   )
 
                   performance_report = benchmark_inference(
@@ -202,7 +202,7 @@ jobs:
                   )
                   save_benchmark_report(
                       performance_report,
-                      "m01-evaluation-results/inference_performance.json",
+                      "m04-evaluation-results/inference_performance.json",
                   )
                   print("Inference performance:", performance_report["summary"])
           PY
@@ -210,8 +210,8 @@ jobs:
       - name: Preserve baseline evaluation reports
         uses: actions/upload-artifact@v4
         with:
-          name: m01-evaluation-reports
-          path: m01-evaluation-results/
+          name: m04-evaluation-reports
+          path: m04-evaluation-results/
           if-no-files-found: error
           retention-days: 30
 
