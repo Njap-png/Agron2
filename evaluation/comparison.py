@@ -32,8 +32,8 @@ def compare_evaluation_reports(
     """Compare shared summary metrics without inventing release thresholds."""
     if not isinstance(baseline_reports, Mapping) or not isinstance(candidate_reports, Mapping):
         raise TypeError("baseline_reports and candidate_reports must be mappings.")
-    if not baseline_reports or not candidate_reports:
-        raise ValueError("Both baseline and candidate reports are required.")
+    if not baseline_reports and not candidate_reports:
+        raise ValueError("At least one baseline or candidate report is required.")
 
     comparisons = {}
     for benchmark_id in sorted(set(baseline_reports) | set(candidate_reports)):
