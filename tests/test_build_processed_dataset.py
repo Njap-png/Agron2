@@ -9,6 +9,33 @@ import data.validate_datasets as dataset_validator
 from data.build_processed_dataset import build_processed_dataset
 
 
+
+
+def write_approved_test_source_registry(path):
+    """Create an isolated approved source registry for builder unit tests."""
+    registry = {
+        "policy": {
+            "commercial_use_assumption": "test-only; no project policy decision",
+            "core_license_policy": ["CC0-1.0"],
+            "review_required_for": [],
+            "default_decision": "exclude_until_reviewed",
+            "document_level_review_required": True,
+            "preserve_attribution": True,
+            "preserve_source_provenance": True,
+            "respect_opt_out_and_removal_requests": True,
+        },
+        "sources": [{
+            "source_id": "synthetic_english",
+            "approval_status": "approved",
+            "license_review_status": "approved",
+            "content_review_status": "approved",
+            "access_review_status": "approved",
+            "training_eligibility": "eligible",
+        }],
+    }
+    path.write_text(json.dumps(registry), encoding="utf-8")
+
+
 def write_source(root, relative_path, records):
     path = root / relative_path
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -137,6 +164,9 @@ def test_builder_records_source_provenance_and_content_hashes(tmp_path, monkeypa
     manifest_path = tmp_path / "processed_manifest.json"
     acquisition_dir = tmp_path / "acquisition_manifests"
     acquisition_dir.mkdir()
+    registry_path = tmp_path / "test_source_registry.json"
+    write_approved_test_source_registry(registry_path)
+    monkeypatch.setattr(processed_builder, "SOURCE_REGISTRY_PATH", registry_path)
 
     source_path = write_source(raw_dir, "english.txt", [
         "User: Explain a useful programming concept.\nAssistant: A variable stores a value.",
@@ -320,6 +350,9 @@ def test_builder_rejects_incomplete_source_document_id_mapping(tmp_path, monkeyp
     raw_dir = tmp_path / "raw"
     acquisition_dir = tmp_path / "acquisition_manifests"
     acquisition_dir.mkdir()
+    registry_path = tmp_path / "test_source_registry.json"
+    write_approved_test_source_registry(registry_path)
+    monkeypatch.setattr(processed_builder, "SOURCE_REGISTRY_PATH", registry_path)
     source_path = write_source(raw_dir, "english.txt", [
         "User: Explain a useful programming concept.\nAssistant: A variable stores a value.",
         "User: Explain another useful programming concept.\nAssistant: A function groups reusable instructions.",
@@ -349,7 +382,7 @@ def test_builder_rejects_incomplete_source_document_id_mapping(tmp_path, monkeyp
 
 
 def test_builder_reports_missing_record_level_provenance_without_inventing_ids(
-    tmp_path,
+    tmp_path, monkeypatch,
 ):
     raw_dir = tmp_path / "raw"
     source_path = write_source(raw_dir, "english.txt", [
@@ -358,6 +391,9 @@ def test_builder_reports_missing_record_level_provenance_without_inventing_ids(
     ])
     acquisition_dir = tmp_path / "acquisition_manifests"
     acquisition_dir.mkdir()
+    registry_path = tmp_path / "test_source_registry.json"
+    write_approved_test_source_registry(registry_path)
+    monkeypatch.setattr(processed_builder, "SOURCE_REGISTRY_PATH", registry_path)
     (acquisition_dir / "english.json").write_text(
         json.dumps({
             "source_id": "synthetic_english",
