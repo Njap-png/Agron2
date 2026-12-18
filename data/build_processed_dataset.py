@@ -7,14 +7,46 @@ from pathlib import Path
 
 try:
     from .validate_datasets import SUBJECTS, inspect_record, parse_records
+    from training.pretraining.manifest import load_source_registry
 except ImportError:
     from validate_datasets import SUBJECTS, inspect_record, parse_records
+    from training.pretraining.manifest import load_source_registry
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 RAW_DIR = PROJECT_ROOT / "data" / "raw"
 PROCESSED_DIR = PROJECT_ROOT / "data" / "processed_expanded"
 MANIFEST_DIR = PROJECT_ROOT / "data" / "manifests"
+SOURCE_REGISTRY_PATH = MANIFEST_DIR / "pretraining_source_registry.json"
+
+
+def require_training_eligible_source(source_id, registry_path=SOURCE_REGISTRY_PATH):
+    """Reject unknown, held, candidate, rejected, or evaluation-only sources."""
+    if not isinstance(source_id, str) or not source_id.strip():
+        raise ValueError("Training corpus source must have a canonical source_id.")
+
+    registry = load_source_registry(registry_path)
+    source = next(
+        (item for item in registry["sources"] if item["source_id"] == source_id),
+        None,
+    )
+    if source is None:
+        raise ValueError(f"Source {source_id!r} is absent from the source registry.")
+
+    required_approvals = {
+        "approval_status": "approved",
+        "license_review_status": "approved",
+        "content_review_status": "approved",
+        "access_review_status": "approved",
+        "training_eligibility": "eligible",
+    }
+    for field, expected in required_approvals.items():
+        if source.get(field) != expected:
+            raise ValueError(
+                f"Training blocked for source {source_id!r}: "
+                f"{field} must be {expected!r} (found {source.get(field)!r})."
+            )
+    return True
 
 
 def load_source_provenance(source_path, relative_path):
@@ -122,6 +154,7 @@ def build_processed_dataset(
     manifest_path=MANIFEST_DIR / "processed_dataset_expanded_manifest.json",
     subjects=None,
     improvements=None,
+    source_registry_path=SOURCE_REGISTRY_PATH,
 ):
     """Build a validated corpus without overwriting existing outputs."""
 
@@ -173,6 +206,10 @@ def build_processed_dataset(
                 source_path,
                 relative_path,
             )
+            if source_provenance["source_id"] is not None:
+                require_training_eligible_source(
+                    source_provenance["source_id"], source_registry_path
+                )
             source_files[str(relative_path)] = source_provenance
 
             content = source_path.read_text(encoding="utf-8")
