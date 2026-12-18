@@ -383,6 +383,7 @@ def _validate_document(document, source_records, registry_policy):
             "license_review_status": "approved",
             "content_review_status": "approved",
             "access_review_status": "approved",
+            "training_eligibility": "eligible",
         }
         for field, expected in source_approvals.items():
             if source_record.get(field) != expected:

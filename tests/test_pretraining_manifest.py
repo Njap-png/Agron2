@@ -33,6 +33,7 @@ def approved_registry(registry):
         "access_review_status",
     ):
         source[field] = "approved"
+    source["training_eligibility"] = "eligible"
 
     return result
 
@@ -400,6 +401,19 @@ def test_approved_license_requires_https_url(approved_registry):
     )
 
     with pytest.raises(ValueError, match="HTTPS"):
+        add_document(create_manifest(), document, approved_registry)
+
+
+def test_approved_document_requires_explicit_training_eligibility(
+    approved_registry,
+):
+    source = approved_registry["sources"][0]
+    source["training_eligibility"] = "held_pending_content_and_document_review"
+    document = make_document(
+        source["source_id"], status="approved", split="train"
+    )
+
+    with pytest.raises(ValueError, match="training_eligibility"):
         add_document(create_manifest(), document, approved_registry)
 
 
