@@ -156,9 +156,12 @@ def build_processed_dataset(
     manifest_path=MANIFEST_DIR / "processed_dataset_expanded_manifest.json",
     subjects=None,
     improvements=None,
-    source_registry_path=SOURCE_REGISTRY_PATH,
+    source_registry_path=None,
 ):
     """Build a validated corpus without overwriting existing outputs."""
+
+    if source_registry_path is None:
+        source_registry_path = SOURCE_REGISTRY_PATH
 
     raw_dir = Path(raw_dir)
     output_dir = Path(output_dir)
