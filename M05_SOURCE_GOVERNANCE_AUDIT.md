@@ -128,3 +128,12 @@ The old artifacts are preserved unchanged. This audit does not delete, rewrite, 
 The existing SFT eligibility gate remains fail-closed: no `sft_training_eligibility.json` attestation exists, the processed manifest lacks the required source-file provenance structure, and source eligibility is not established. The split manifest's existing fingerprints cover six dataset files, tokenizer, tokenizer metadata, model config, and the processed manifest; they do not include the later source registry/eligibility-attestation inputs required by the current gate. No fingerprint was regenerated because doing so would not resolve rights, lineage, or benchmark contamination.
 
 No raw/processed data, tokenizer, split manifest, or training artifact was modified. No dataset was acquired and no training was started.
+
+
+## Read-only quality and privacy audit capability — 2026-12-18
+
+Added a separate, deterministic audit utility at `data/quality_audit.py`. Exact duplicates are identified using normalized full-record hashes; near duplicates use word 3-shingle Jaccard similarity with a documented default threshold of 0.85. Conservative pattern checks flag email addresses, US SSNs, phone-like strings, AWS access-key IDs, GitHub tokens, and private-key markers.
+
+The report contains record locations, source IDs where available, input-file SHA-256 values, and finding categories only. It never copies matched sensitive values or snippets into the report and never mutates, deletes, redacts, or approves source records. Pattern findings are review candidates, not determinations. Near-duplicate and sensitive-data checks have documented false-negative/false-positive limitations and require human review.
+
+This is an implementation capability only. Raw corpus files are not present in the public repository tree, so the new audit has not been run against the current corpus and no new duplicate/privacy counts are asserted. The historical `quality_report.json` remains unchanged. No rights, provenance, training eligibility, or split-contamination blocker is cleared.

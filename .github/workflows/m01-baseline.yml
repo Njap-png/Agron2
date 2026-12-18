@@ -222,7 +222,7 @@ jobs:
           tests/test_evaluation_suite.py
           tests/test_evaluation_manifest.py
           tests/test_evaluation_performance.py tests/test_evaluation_human_review.py
-          tests/test_evaluation_comparison.py tests/test_sft_data_eligibility.py
+          tests/test_evaluation_comparison.py tests/test_quality_audit.py tests/test_sft_data_eligibility.py
           tests/test_build_processed_dataset.py
 
       - name: Lint Python sources
@@ -231,7 +231,7 @@ jobs:
           core/learning/supervised.py training/pretraining training/sft_trainer.py
           training/sft_manifest.py training/sft_data_eligibility.py
           training/sft_dataset.py training/sft_model_loader.py
-          data/build_processed_dataset.py data/validate_datasets.py main.py
+          data/build_processed_dataset.py data/validate_datasets.py data/quality_audit.py main.py
           evaluation/evaluator.py evaluation/run_metadata.py evaluation/performance.py
           evaluation/human_review.py evaluation/comparison.py
           tests/test_evaluation_suite.py tests/test_evaluation_manifest.py

@@ -130,3 +130,15 @@ Because PhysGym is explicitly reserved for evaluation only, this historical spli
 The current SFT gate correctly remains closed: the required eligibility attestation is absent, old processed provenance is incomplete, and the old split fingerprints do not include the current registry/eligibility inputs. Do not refresh hashes as a substitute for approvals. No dataset files or split artifacts were changed; no training or acquisition occurred.
 
 CI evidence: full quality workflow **#173 passed all 15 main steps** after the Fréchet-distance numerical edge-case correction. [Run #173](https://github.com/Njap-png/Agron2/actions/runs/50275468831). This verifies code/test integrity for that commit; it does not clear the data-governance or split-contamination blockers.
+
+
+## Read-only quality and privacy audit implementation (2026-12-18)
+
+Added `data/quality_audit.py` and focused tests. The tool:
+- Computes exact duplicate matches from normalized full-record text.
+- Flags near duplicates using deterministic word 3-shingle Jaccard similarity (default threshold 0.85), with the method and threshold recorded in the report.
+- Detects candidate email addresses, US SSNs, phone-number-like strings, AWS access-key IDs, GitHub tokens, and private-key markers. It stores only finding categories and record locations, never matched values or snippets.
+- Includes input-file SHA-256 values and record/source identifiers where available; refuses a supplied record-ID list with mismatched cardinality.
+- Is read-only with respect to source records. It does not delete, redact, approve, or mark records eligible. Findings require human review; false negatives and false positives remain possible.
+- Writes a separate `quality_privacy_audit.json` report. The historical `quality_report.json` is not overwritten.
+- The audit is not yet run against the repository's raw corpus because the raw files are not present in the public repository tree. Therefore no current corpus duplicate/privacy counts are claimed. This implementation does not resolve rights, record-level lineage gaps, or the historical PhysGym split contamination.
