@@ -20,8 +20,10 @@ MANIFEST_DIR = PROJECT_ROOT / "data" / "manifests"
 SOURCE_REGISTRY_PATH = MANIFEST_DIR / "pretraining_source_registry.json"
 
 
-def require_training_eligible_source(source_id, registry_path=SOURCE_REGISTRY_PATH):
+def require_training_eligible_source(source_id, registry_path=None):
     """Reject unknown, held, candidate, rejected, or evaluation-only sources."""
+    if registry_path is None:
+        registry_path = SOURCE_REGISTRY_PATH
     if not isinstance(source_id, str) or not source_id.strip():
         raise ValueError("Training corpus source must have a canonical source_id.")
 
