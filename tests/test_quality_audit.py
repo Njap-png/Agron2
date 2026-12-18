@@ -26,8 +26,8 @@ def test_exact_duplicates_are_reported_with_locations_only():
 
 def test_near_duplicates_use_word_shingle_jaccard():
     report = audit_records([
-        record(1, "alpha beta gamma delta epsilon zeta eta theta iota kappa"),
-        record(2, "alpha beta gamma delta epsilon zeta eta theta iota lambda"),
+        record(1, "alpha beta gamma delta epsilon zeta eta theta iota kappa mu nu xi omicron pi"),
+        record(2, "alpha beta gamma delta epsilon zeta eta theta iota kappa mu nu xi omicron rho"),
     ])
 
     assert report["summary"]["near_duplicate_records"] == 1
