@@ -153,6 +153,17 @@ def test_pending_document_from_candidate_source_is_accepted(registry):
     assert manifest["documents"] == []
 
 
+def test_evaluation_only_source_cannot_enter_pretraining_manifest(registry):
+    manifest = create_manifest()
+    document = make_document(
+        "physgym",
+        document_id="physgym-evaluation-only-test",
+    )
+
+    with pytest.raises(ValueError, match="explicitly excluded from training"):
+        add_document(manifest, document, registry)
+
+
 def test_candidate_source_cannot_approve_document(registry):
     source_id = registry["sources"][0]["source_id"]
     manifest = create_manifest()

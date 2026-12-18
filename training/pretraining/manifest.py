@@ -270,6 +270,14 @@ def _validate_document(document, source_records, registry_policy):
     if source_record is None:
         raise ValueError(f"Unknown source_id: {document['source_id']}")
 
+    if source_record.get("training_eligibility") in {
+        "excluded",
+        "excluded_evaluation_only",
+    }:
+        raise ValueError(
+            f"Source {document['source_id']} is explicitly excluded from training."
+        )
+
     _validate_http_url(document["source_url"], "source_url")
 
     content_hash = document["content_sha256"]
