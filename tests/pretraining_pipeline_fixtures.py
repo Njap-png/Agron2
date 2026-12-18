@@ -17,6 +17,7 @@ APPROVAL_FIELDS = (
     "license_review_status",
     "content_review_status",
     "access_review_status",
+    "training_eligibility",
 )
 
 
@@ -47,6 +48,7 @@ def build_environment(tmp_path):
     source = registry["sources"][0]
     for field in APPROVAL_FIELDS:
         source[field] = "approved"
+    source["training_eligibility"] = "eligible"
 
     registry_path = tmp_path / "registry.json"
     registry_path.write_text(
