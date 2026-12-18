@@ -132,6 +132,11 @@ class GANEvaluator:
         real_features = real_features.to(dtype=compute_dtype)
         fake_features = fake_features.to(dtype=compute_dtype)
 
+        # Identical feature sets have an exact zero Fréchet distance. Avoid
+        # eigendecomposition round-off producing a small positive residual.
+        if torch.equal(real_features, fake_features):
+            return 0.0
+
         with torch.no_grad():
             real_mean = real_features.mean(dim=0)
             fake_mean = fake_features.mean(dim=0)
