@@ -120,3 +120,13 @@ Auditing all seven acquired dataset manifests showed that none currently contain
 - Registry disposition is now explicit: PhysGym is `excluded_evaluation_only`, consistent with its dataset card's evaluation-only characterization and lack of a predefined split.
 - Added a regression test confirming that the SFT eligibility validator rejects a source carrying this exclusion, even if an attestation is regenerated against the updated registry.
 - This does not complete PhysGym's rights/provenance review or repair the partial acquisition. Its existing records remain unsuitable for training; raw/processed corpora and split manifests were left untouched.
+
+## Historical SFT split contamination finding (2026-12-18)
+
+A read-only join of the historical processed-manifest source records with `data/manifests/sft_split_manifest.json` confirmed that the 97 PhysGym records are distributed across the old SFT split: **91 in train and 6 in validation**. The remaining 903 Physics Reasoning Dataset records are split 857 train / 46 validation. Total: 950 train and 50 validation.
+
+Because PhysGym is explicitly reserved for evaluation only, this historical split is **not safe for SFT** and its validation set is not an uncontaminated benchmark. Preserve the old manifest and processed files as historical artifacts; do not train from them or silently rewrite them. A replacement must be a new versioned build/split, after eligibility and source approvals, with PhysGym excluded from all training partitions and evaluation handling documented separately.
+
+The current SFT gate correctly remains closed: the required eligibility attestation is absent, old processed provenance is incomplete, and the old split fingerprints do not include the current registry/eligibility inputs. Do not refresh hashes as a substitute for approvals. No dataset files or split artifacts were changed; no training or acquisition occurred.
+
+CI evidence: full quality workflow **#173 passed all 15 main steps** after the Fréchet-distance numerical edge-case correction. [Run #173](https://github.com/Njap-png/Agron2/actions/runs/50275468831). This verifies code/test integrity for that commit; it does not clear the data-governance or split-contamination blockers.

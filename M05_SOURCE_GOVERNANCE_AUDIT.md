@@ -110,3 +110,21 @@ A separate read-only audit of all seven acquired manifests and repository histor
 ## PhysGym training exclusion control — 2026-12-16
 
 The PhysGym dataset card identifies its 97 problems as an evaluation dataset and provides no predefined train/test split. The source registry now records `training_eligibility: excluded_evaluation_only` and an explicit evaluation-only restriction. This is a conservative dataset-use boundary, not a rights approval: license, access, provenance, and acquisition reviews remain pending, and the acquisition manifest still reports an incomplete 97-example import. The SFT eligibility gate requires the exact value `eligible`, so an evaluation-only source cannot satisfy the training gate. Added a regression test proving that an evaluation-only registry value blocks SFT even when the attestation hash is refreshed. Existing raw/processed files and split manifests were not modified.
+
+## Historical SFT benchmark-contamination finding — 2026-12-18
+
+A read-only cross-reference of `data/manifests/processed_dataset_expanded_manifest.json` and `data/manifests/sft_split_manifest.json` found that the historical `science_physics` corpus contains 1,000 examples: 97 mapped to `science_physics/physgym.txt` and 903 to `science_physics/physics_reasoning_dataset.txt`. The historical split assigns 950 examples to train and 50 to validation. Matching each source record number against the split IDs shows:
+
+| Source | Train | Validation | Total |
+|---|---:|---:|---:|
+| PhysGym (evaluation-only) | 91 | 6 | 97 |
+| Physics Reasoning Dataset | 857 | 46 | 903 |
+| Total | 950 | 50 | 1,000 |
+
+This establishes that the old SFT split includes 91 PhysGym examples in training and six in validation. Since PhysGym is now explicitly `excluded_evaluation_only`, the historical SFT split is contaminated for any training use and its validation partition is also not a clean independent evaluation. Do not use this split for SFT or claim it is leakage-safe.
+
+The old artifacts are preserved unchanged. This audit does not delete, rewrite, or relabel the historical processed corpus or split. Any future eligible corpus and split must be generated as new versioned outputs after source rights/provenance approvals, with PhysGym excluded from all training partitions and any evaluation use separately controlled.
+
+The existing SFT eligibility gate remains fail-closed: no `sft_training_eligibility.json` attestation exists, the processed manifest lacks the required source-file provenance structure, and source eligibility is not established. The split manifest's existing fingerprints cover six dataset files, tokenizer, tokenizer metadata, model config, and the processed manifest; they do not include the later source registry/eligibility-attestation inputs required by the current gate. No fingerprint was regenerated because doing so would not resolve rights, lineage, or benchmark contamination.
+
+No raw/processed data, tokenizer, split manifest, or training artifact was modified. No dataset was acquired and no training was started.
